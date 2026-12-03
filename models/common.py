@@ -121,3 +121,89 @@ def steinour_isometric(oxides: dict, eta: float, include_na_k=True, c_feedstock_
     so4 = (oxides.get("SO3") or 0) * M["SO4"] / M["SO3"]  # SO3 wt% expressed as SO4
     s -= so4 / M["SO4"] + (oxides.get("P2O5") or 0) / M["P2O5"]
     return 10.0 * s * M["CO2"] * eta - c_feedstock_kg_t
+
+
+# --- configuration and priors ------------------------------------------------
+CONFIG = ROOT / "config.yaml"
+FIELD_OVERRIDES = DATA / "field" / "overrides.yaml"
+PRIVATE_FEEDSTOCK = RAW / "private" / "feedstock_private.json"
+
+
+def _table_row(table: str, parameter: str) -> dict:
+    import csv
+    path = DATA / ("andosol_parameters.csv" if table == "andosol" else "feedstock_parameters.csv")
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            if row["parameter"] == parameter:
+                return row
+    raise KeyError(f"{parameter!r} not found in {path.name}")
+
+
+def load_config(with_overrides: bool = True) -> dict:
+    """config.yaml with from_table priors filled in, plus field-data overrides if present."""
+    import yaml
+    cfg = yaml.safe_load(CONFIG.read_text())
+    for name, spec in cfg["priors"].items():
+        if "from_table" in spec:
+            table, parameter = spec["from_table"].split("|", 1)
+            row = _table_row(table, parameter)
+            lo, mo, hi = float(row["low"]), float(row["value"]), float(row["high"])
+            spec.setdefault("low", lo)
+            spec.setdefault("high", hi)
+            if spec["dist"] == "triangular":
+                spec.setdefault("mode", min(max(mo, lo), hi))
+    if with_overrides and FIELD_OVERRIDES.exists():
+        over = yaml.safe_load(FIELD_OVERRIDES.read_text()) or {}
+        for name, spec in (over.get("priors") or {}).items():
+            cfg["priors"][name] = spec
+        cfg["_field_overrides"] = sorted((over.get("priors") or {}).keys())
+    return cfg
+
+
+def load_private_feedstock() -> dict:
+    """NDA feedstock values (gitignored). Never write these to tracked files."""
+    if not PRIVATE_FEEDSTOCK.exists():
+        raise FileNotFoundError("data/raw/private/feedstock_private.json missing: run models/phase2_parameters.py")
+    return json.loads(PRIVATE_FEEDSTOCK.read_text())
+
+
+def prior_ppf(spec: dict, u):
+    """Inverse CDF of a prior: maps uniform u in (0,1) to the prior. One function serves plain
+    Monte Carlo and Sobol (SALib samples unit-uniform inputs that are passed through here)."""
+    import numpy as np
+    from scipy import stats
+    u = np.asarray(u, dtype=float)
+    d = spec["dist"]
+    if d == "fixed":
+        return np.full_like(u, float(spec["value"]))
+    if d == "uniform":
+        return spec["low"] + u * (spec["high"] - spec["low"])
+    if d == "loguniform":
+        a, b = np.log(spec["low"]), np.log(spec["high"])
+        return np.exp(a + u * (b - a))
+    if d == "triangular":
+        lo, mo, hi = spec["low"], spec["mode"], spec["high"]
+        if hi <= lo:
+            return np.full_like(u, lo)
+        return stats.triang(c=(mo - lo) / (hi - lo), loc=lo, scale=hi - lo).ppf(u)
+    if d == "normal":
+        m, s = spec["mean"], spec["sd"]
+        a = (spec.get("low", -np.inf) - m) / s
+        b = (spec.get("high", np.inf) - m) / s
+        return stats.truncnorm(a, b, loc=m, scale=s).ppf(u)
+    if d == "lognormal":
+        mu, sg = np.log(spec["median"]), np.log(spec["gsd"])
+        a = (np.log(spec["low"]) - mu) / sg if "low" in spec else -np.inf
+        b = (np.log(spec["high"]) - mu) / sg if "high" in spec else np.inf
+        return np.exp(stats.truncnorm(a, b, loc=mu, scale=sg).ppf(u))
+    raise ValueError(f"unknown distribution {d!r}")
+
+
+def sample_priors(cfg: dict, names, n: int, rng) -> dict:
+    """Independent Monte Carlo draws for the named priors."""
+    return {k: prior_ppf(cfg["priors"][k], rng.random(n)) for k in names}
+
+
+def salib_problem(names) -> dict:
+    """SALib problem on unit-uniform inputs; transform each column with prior_ppf."""
+    return {"num_vars": len(names), "names": list(names), "bounds": [[1e-9, 1 - 1e-9]] * len(names)}

@@ -37,6 +37,13 @@ Each entry says what was assumed, why, and whether it is conservative. "Conserva
 
 - **A22. Feedstock trace elements and analytical uncertainty.** The quarry analysis has no Zr, Nb or Th. Priors (triangular, ppm): Zr 250-300-400, Nb 45-60-85, Th 3.5-5.0-8.0, from São Miguel basalts (Beier et al. 2008, 513DS-1 at the low end; the quarry rock is more evolved, so values are likely higher). Relative uncertainty of the feedstock major-element analysis plus stockpile representativeness is taken as 5% (1 sigma). Both are guesses until the Feedstock Module trace-element analysis is done.
 
+- **A23. Soil water content.** Volumetric water content near field capacity 0.45-0.65 m3/m3 for Andosol topsoils (our assumption; Andosols hold much water, Fontes et al. 2004 give hydraulic properties for Terceira but we did not take a number from them). It sets pore-water volume and so the travel time of cations through the 0-60 cm column.
+- **A24. Acidity from nitrogen fertiliser.** 1-2 mol H+ per mol N applied (2 if all ammonium is nitrified and the nitrate leaches; less where plants take up nitrate). Our assumption from standard soil chemistry, used for Method C and the N scenarios.
+- **A25. Coastal ocean inputs.** Azores surface water 15-24 degC and salinity 35.9-36.5, atmospheric pCO2 420-440 uatm for 2026-2030. Our assumptions pending the OceanSODA-ETHZ grid cell that the River and Ocean Losses Module names; ocean total alkalinity comes from the Lee et al. (2006) salinity-temperature relation as written in models/model3_downstream.py, flagged there as not re-checked against the paper.
+- **A26. Emission factors.** Road haulage 0.06-0.15 kg CO2e per t km including the empty return, loading and spreading 0.3-1.0 L diesel per t, diesel 2.68 kg CO2 per L, quarry fines 0-5 kg CO2e per t by allocation, monitoring 0.005-0.05 t CO2e per ha per yr. All are placeholders to be replaced by factors from the database chosen under the GHG Accounting Module v1.1, which requires documented sources.
+- **A27. Biochar soil effects.** Extra exchange capacity 0-0.05 cmolc/kg soil per t/ha of biochar and liming value 0-0.10 t CaCO3-eq per t biochar. Our assumptions; both are swept.
+- **A28. Costs.** Laboratory and installation costs in config.yaml (costs_eur) are indicative ranges we set for planning, not quotes. Value of information per euro uses the mid-points and is only as good as these.
+
 ## Phase 3 onwards
 
 Added as models are built.

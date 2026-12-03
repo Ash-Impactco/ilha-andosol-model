@@ -7,8 +7,8 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | Phase | Status | Main files |
 |---|---|---|
 | 0 Setup | done; venv, git (local only, no remote), folders | requirements.txt, .gitignore, config.yaml |
-| 1 Protocol | table done (33 rows); fact check and feedstock-module scoring in progress | report/protocol_requirements.md |
-| 2 Parameters | first version done; being rebuilt to new column set and priors | models/phase2_parameters.py, data/*.csv, config.yaml |
+| 1 Protocol | done: table, fact check, feedstock-module score, 10 questions | report/protocol_requirements.md |
+| 2 Parameters | done: tables, private overlay, config.yaml priors, loader and sampler | models/phase2_parameters.py, data/*.csv, config.yaml |
 | 3 Model 1 | not started | models/model1_detectability.py |
 | 4 Model 2 | not started | models/model2_cation_fate.py |
 | 5 Model 3 | not started | models/model3_downstream.py |
