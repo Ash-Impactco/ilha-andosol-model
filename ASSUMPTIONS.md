@@ -46,4 +46,7 @@ Each entry says what was assumed, why, and whether it is conservative. "Conserva
 
 ## Phase 3 onwards
 
+- **A29. Sampling noise in Model 1.** Soil heterogeneity is log-normal with the coefficient of variation swept 5-30%; the tracer (Ti) and cation (Ca+Mg) deviations of a sample are correlated (r = 0.5, swept 0, 0.5 and 0.8); post-application samples carry extra variance of 100% (central) or 50% of the baseline variance, following Suhrhoff et al. (2025); uneven spreading adds a per-sample coefficient of variation of 15% in the local application amount (swept 0-30%; catch trays at spreading will measure it). The correlation matters most: at 100 t/ha and 30 samples the minimum detectable dissolution fraction moves 0.2-0.35 (trachytic) and 0.4-0.65 (basaltic) across these choices (code result).
+- **A30. Feedstock endmember error in Model 1.** 10% (1 sigma) on the feedstock Ti and Ca+Mg used in the mass balance, the upper end of Suhrhoff et al. (2025) (5-10%). It sets a floor on detectability that more soil samples cannot remove; 5% is run as a sensitivity case. Replicate feedstock analyses reduce it.
+
 Added as models are built.

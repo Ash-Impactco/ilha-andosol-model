@@ -1,4 +1,32 @@
 {
+  "model1": {
+    "app_cv": 0.15,
+    "appendix3_samples_per_treatment": 35,
+    "fs_rel_err": 0.1,
+    "mdtau_100t_basaltic_range_sens": [
+      0.4,
+      0.65
+    ],
+    "mdtau_100t_trachytic_range_sens": [
+      0.2,
+      0.35
+    ],
+    "mdtau_basaltic_100t_n30": 0.5,
+    "mdtau_basaltic_1t_n100": null,
+    "mdtau_basaltic_40t_n30": null,
+    "mdtau_trachytic_100t_n30": 0.39,
+    "mdtau_trachytic_1t_n100": null,
+    "mdtau_trachytic_40t_n30": 0.46,
+    "power_tau025_basaltic_40t_n30": 0.03,
+    "power_tau025_trachytic_40t_n30": 0.37,
+    "power_tau05_basaltic_100t_n30": 0.81,
+    "power_tau05_trachytic_100t_n30": 0.99,
+    "prior_power_share_ge80_basaltic": 0.0,
+    "prior_power_share_ge80_trachytic": 0.0,
+    "rho_ij": 0.5,
+    "ti_contrast_p50_basaltic": 1.2,
+    "ti_contrast_p50_trachytic": 4.0
+  },
   "phase2": {
     "b_eta1_CaMg": [
       0.217,
