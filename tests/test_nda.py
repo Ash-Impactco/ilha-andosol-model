@@ -1,0 +1,153 @@
+"""NDA guard: no quarry, company or personal names and no raw feedstock values in anything
+that is tracked by git (or about to be), in the explorer HTML or in the PDF report.
+
+The list of forbidden strings and the raw values are read at run time from data/raw/
+(gitignored), so this file itself contains none of them. If data/raw is absent (for
+example on a fresh clone without the private inputs) the test is skipped.
+"""
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+FORBIDDEN = RAW / "private" / "forbidden_strings.txt"
+OXIDES = RAW / "local" / "quarry_oxides.txt"
+TEXT_SUFFIXES = {".md", ".py", ".csv", ".json", ".yaml", ".yml", ".txt", ".html", ".js", ".css", ".gitignore", ".cfg", ".toml", ".svg"}
+
+
+def _candidate_files():
+    out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    files = [ROOT / f for f in out if f]
+    extra = [ROOT / "report" / "interactive" / "explorer.html"]
+    return [f for f in files + extra if f.exists() and f.is_file()]
+
+
+def _forbidden_patterns():
+    pats = []
+    for s in FORBIDDEN.read_text(encoding="utf-8").splitlines():
+        s = s.strip()
+        if not s:
+            continue
+        if re.match(r"^[\w ]+$", s):
+            pats.append((s, re.compile(r"(?<!\w)" + re.escape(s) + r"(?!\w)")))
+        else:
+            pats.append((s, re.compile(re.escape(s))))
+    return pats
+
+
+def _raw_value_patterns():
+    """Distinctive raw oxide values exactly as written in the NDA analysis (4+ characters)."""
+    txt = OXIDES.read_text(encoding="utf-8")
+    first = txt.split("| **Oxide Name**")[1] if "| **Oxide Name**" in txt else txt
+    vals = set(re.findall(r"\|\s*([0-9]+\.[0-9]{2})\s*\|", first))
+    vals = {v for v in vals if len(v) >= 4 and v not in {"0.00", "1.00", "2.00", "0.05", "0.10"}}
+    return [(v, re.compile(r"(?<![\d.])" + re.escape(v) + r"(?![\d])")) for v in sorted(vals)]
+
+
+def _oxide_context_patterns():
+    """Raw values rounded to one decimal and written next to their oxide name, which the
+    exact-value patterns above would miss. Also the supplier's declared organic carbon."""
+    import math
+    txt = OXIDES.read_text(encoding="utf-8")
+    first = txt.split("| **Oxide Name**")[1] if "| **Oxide Name**" in txt else txt
+    pats = []
+    seen = set()
+    for oxide, value in re.findall(r"\|\s*[^|]+\|\s*([A-Za-z0-9]+)\s*\|\s*([\d.]+)\s*\|", first):
+        if oxide in seen or not re.match(r"^[A-Z][a-z]?\d?O\d?$|^[A-Z][a-z]?\d?[A-Z][a-z]?\d?O\d$", oxide):
+            continue
+        seen.add(oxide)
+        v = float(value)
+        if v < 0.5:
+            continue
+        variants = {f"{v:.2f}", f"{v:.1f}", f"{math.floor(v * 10) / 10:.1f}", f"{math.ceil(v * 10) / 10:.1f}"}
+        name = re.sub(r"\d", lambda m: f"[{m.group()}{chr(0x2080 + int(m.group()))}]", oxide)
+        for var in variants:
+            num = r"(?<![\d.])" + re.escape(var) + r"(?![\d])"
+            pats.append((f"{oxide}~{var}", re.compile(name + r"[^\n\d]{0,20}" + num)))
+            pats.append((f"{var}~{oxide}", re.compile(num + r"[^\n\d]{0,12}" + name)))
+    dop = RAW / "local" / "quarry_dop.txt"
+    if dop.exists():
+        m = re.search(r"C TOC\s*([0-9.]+)\s*%", dop.read_text(encoding="utf-8"))
+        if m:
+            num = r"(?<![\d.])" + re.escape(m.group(1)) + r"(?![\d])"
+            pats.append(("TOC~declared", re.compile(r"(?i)\bTOC\b[^\n\d]{0,25}" + num)))
+    return pats
+
+
+def _history_texts():
+    """Every blob reachable from any ref, plus all commit messages."""
+    objs = subprocess.run(["git", "rev-list", "--all", "--objects"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
+    blobs = {}
+    for line in objs:
+        parts = line.split(" ", 1)
+        if len(parts) == 2 and parts[1]:
+            blobs.setdefault(parts[0], parts[1])
+    texts = []
+    for sha, path in blobs.items():
+        r = subprocess.run(["git", "cat-file", "-p", sha], cwd=ROOT, capture_output=True)
+        if r.returncode == 0 and b"\0" not in r.stdout[:4096]:
+            texts.append((f"history:{path}@{sha[:8]}", r.stdout.decode("utf-8", errors="ignore")))
+    msgs = subprocess.run(["git", "log", "--all", "--format=%H%n%B"], cwd=ROOT, capture_output=True, text=True).stdout
+    texts.append(("history:commit-messages", msgs))
+    return texts
+
+
+def _all_patterns():
+    pats = _forbidden_patterns()
+    if OXIDES.exists():
+        pats += _raw_value_patterns() + _oxide_context_patterns()
+    return pats
+
+
+def _scan(texts, patterns):
+    hits = []
+    for name, text in texts:
+        for label, pat in patterns:
+            m = pat.search(text)
+            if m:
+                line = text[:m.start()].count("\n") + 1
+                hits.append(f"{name}:{line}: '{label}'")
+    return hits
+
+
+@pytest.mark.skipif(not FORBIDDEN.exists(), reason="private forbidden-strings list not present")
+def test_no_forbidden_names_or_raw_values_in_tracked_files():
+    texts = []
+    for f in _candidate_files():
+        if f.suffix.lower() in TEXT_SUFFIXES or f.name == ".gitignore":
+            texts.append((str(f.relative_to(ROOT)), f.read_text(encoding="utf-8", errors="ignore")))
+    hits = _scan(texts, _all_patterns())
+    assert not hits, "NDA check failed:\n" + "\n".join(hits)
+
+
+@pytest.mark.skipif(not FORBIDDEN.exists(), reason="private forbidden-strings list not present")
+def test_no_forbidden_names_or_raw_values_in_git_history():
+    hits = _scan(_history_texts(), _all_patterns())
+    assert not hits, "NDA check failed in git history:\n" + "\n".join(hits[:40])
+
+
+@pytest.mark.skipif(not FORBIDDEN.exists(), reason="private forbidden-strings list not present")
+def test_no_forbidden_names_or_raw_values_in_pdf():
+    pdfs = list((ROOT / "report").glob("*.pdf"))
+    if not pdfs:
+        pytest.skip("no PDF report built yet")
+    import pdfplumber
+    texts = []
+    for p in pdfs:
+        with pdfplumber.open(p) as pdf:
+            texts.append((p.name, "\n".join((pg.extract_text() or "") for pg in pdf.pages)))
+    hits = _scan(texts, _all_patterns())
+    assert not hits, "NDA check failed in PDF:\n" + "\n".join(hits)
+
+
+def test_raw_data_is_ignored_and_no_remote():
+    r = subprocess.run(["git", "check-ignore", "-q", "data/raw/local/quarry_oxides.txt"], cwd=ROOT)
+    assert r.returncode == 0, "data/raw is not gitignored"
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout
+    assert "data/raw/" not in tracked
+    remotes = subprocess.run(["git", "remote"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    assert remotes == "", "a git remote is configured; this project must never be pushed"

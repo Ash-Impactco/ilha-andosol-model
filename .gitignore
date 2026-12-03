@@ -1,0 +1,9 @@
+data/raw/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/derived/private/
+outputs/
+*.egg-info/
+.pytest_cache/

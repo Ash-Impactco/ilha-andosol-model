@@ -1,0 +1,21 @@
+feedstock,include_Na_K,eta,t_CO2_per_t_min,t_CO2_per_t_max
+São Miguel quarry basalt (anonymised),False,eta=1 (carbonate mineral),0.144,0.145
+São Miguel quarry basalt (anonymised),False,eta=1.4,0.204,0.206
+São Miguel quarry basalt (anonymised),False,eta=1.5 (Renforth central),0.219,0.222
+São Miguel quarry basalt (anonymised),False,eta=1.7,0.25,0.252
+São Miguel quarry basalt (anonymised),False,eta=2 (Isometric maximum),0.295,0.298
+São Miguel quarry basalt (anonymised),True,eta=1 (carbonate mineral),0.177,0.178
+São Miguel quarry basalt (anonymised),True,eta=1.4,0.251,0.253
+São Miguel quarry basalt (anonymised),True,eta=1.5 (Renforth central),0.269,0.271
+São Miguel quarry basalt (anonymised),True,eta=1.7,0.306,0.309
+São Miguel quarry basalt (anonymised),True,eta=2 (Isometric maximum),0.362,0.365
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),False,eta=1 (carbonate mineral),0.217,0.217
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),False,eta=1.4,0.304,0.304
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),False,eta=1.5 (Renforth central),0.326,0.326
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),False,eta=1.7,0.369,0.369
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),False,eta=2 (Isometric maximum),0.434,0.434
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),True,eta=1 (carbonate mineral),0.242,0.242
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),True,eta=1.4,0.338,0.338
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),True,eta=1.5 (Renforth central),0.363,0.363
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),True,eta=1.7,0.411,0.411
+Published São Miguel basalt 513DS-1 (Beier et al. 2008; upper bracket),True,eta=2 (Isometric maximum),0.483,0.483
