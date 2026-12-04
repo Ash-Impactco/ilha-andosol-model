@@ -1,0 +1,14 @@
+#!/bin/sh
+# Non-disclosure guard: refuse a commit if the scan of tracked files, git history and the PDF fails.
+# Install with:  cp tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Without the private inputs in data/raw the scan cannot run and the tests are skipped (the commit goes ahead).
+root=$(git rev-parse --show-toplevel) || exit 1
+py="$root/.venv/bin/python"
+[ -x "$py" ] || py=python3
+cd "$root" || exit 1
+if ! "$py" -m pytest -q -p no:cacheprovider tests/test_nda.py >/dev/null 2>&1; then
+    echo "pre-commit: the non-disclosure scan failed. Run: $py -m pytest -q tests/test_nda.py" >&2
+    echo "pre-commit: nothing was committed." >&2
+    exit 1
+fi
+exit 0

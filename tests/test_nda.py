@@ -4,6 +4,12 @@ that is tracked by git (or about to be), in the explorer HTML or in the PDF repo
 The list of forbidden strings and the raw values are read at run time from data/raw/
 (gitignored), so this file itself contains none of them. If data/raw is absent (for
 example on a fresh clone without the private inputs) the test is skipped.
+
+Three kinds of value are looked for: distinctive values (1.0 and above) anywhere; any value
+next to its oxide name; and any value at all, however small, on a line that talks about the
+analysis values or about this scan. The last rule exists because a note explaining a false
+alarm once quoted the number that caused it (DECISIONS D11). A failure names the file, the
+line and the kind of match, never the matched text, so that a test log cannot leak either.
 """
 import re
 import subprocess
@@ -85,6 +91,27 @@ def _oxide_context_patterns():
     return pats
 
 
+META_LINE = re.compile(r"(?i)collid|raw[- ]values?|raw oxide|analysis values?")
+
+
+def _meta_patterns():
+    """Every two-decimal value of the analysis, however small. Used only on lines that talk about the analysis
+    values or about this scan (META_LINE): such a line must not quote one, not even as an example."""
+    txt = OXIDES.read_text(encoding="utf-8")
+    first = txt.split("| **Oxide Name**")[1] if "| **Oxide Name**" in txt else txt
+    vals = set(re.findall(r"\|\s*([0-9]+\.[0-9]{2})\s*\|", first)) - {"0.00", "1.00", "2.00"}
+    return [re.compile(r"(?<![\d.])" + re.escape(v) + r"(?![\d])") for v in sorted(vals)]
+
+
+def _kind(label):
+    """What sort of match a pattern label stands for; the label itself is never printed."""
+    if "~" in label:
+        return "value next to its oxide name"
+    if re.fullmatch(r"[0-9]+\.[0-9]+", label):
+        return "raw value"
+    return "name on the private list"
+
+
 def _history_texts():
     """Every blob reachable from any ref, plus all commit messages."""
     objs = subprocess.run(["git", "rev-list", "--all", "--objects"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
@@ -120,6 +147,7 @@ def _scan(texts, patterns):
     an unlabelled number in a model-output array cannot disclose an analysis value, and exact two-decimal
     matching there gives chance collisions (DECISIONS D11 addendum)."""
     context_or_name = [(lab, pat) for lab, pat in patterns if "~" in lab or not re.fullmatch(r"[0-9]+\.[0-9]+", lab)]
+    meta = _meta_patterns() if OXIDES.exists() else []
     hits = []
     for name, text in texts:
         blocks = DATA_BLOCK.findall(text) if name.endswith(".html") or ".html@" in name else []
@@ -128,14 +156,18 @@ def _scan(texts, patterns):
             m = pat.search(body)
             if m:
                 line = body[:m.start()].count("\n") + 1
-                hits.append(f"{name}:{line}: '{label}'")
+                hits.append(f"{name}:{line}: {_kind(label)}")
+        if meta and META_LINE.search(body):
+            for i, line in enumerate(body.split("\n"), 1):
+                if META_LINE.search(line) and any(pat.search(line) for pat in meta):
+                    hits.append(f"{name}:{i}: value quoted on a line about the analysis or this scan")
         for _, block, _ in blocks:
             for label, pat in context_or_name:
                 if pat.search(block):
-                    hits.append(f"{name}:data-block: '{label}'")
+                    hits.append(f"{name}:data-block: {_kind(label)}")
             k = OXIDE_KEY.search(block)
             if k:
-                hits.append(f"{name}:data-block: oxide-like key {k.group(0)[:30]!r}")
+                hits.append(f"{name}:data-block: oxide-like key")
     return hits
 
 

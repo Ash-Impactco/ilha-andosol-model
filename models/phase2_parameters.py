@@ -273,7 +273,7 @@ def main():
         "q_eta15_CaMg": pick("São Miguel quarry", False, "eta=1.5"), "q_eta15_all": pick("São Miguel quarry", True, "eta=1.5"),
         "q_eta2_CaMg": pick("São Miguel quarry", False, "eta=2"), "q_eta2_all": pick("São Miguel quarry", True, "eta=2"),
         "b_eta1_CaMg": pick("Published", False, "eta=1 "), "b_eta2_all": pick("Published", True, "eta=2"),
-        "na_k_share_of_charge": round((priv["eq_per_kg"]["Na"] + priv["eq_per_kg"]["K"]) / sum(priv["eq_per_kg"].values()), 3),
+        "na_k_share_of_charge": round((priv["eq_per_kg"]["Na"] + priv["eq_per_kg"]["K"]) / sum(priv["eq_per_kg"].values()), 2),   # two decimals: D11
         "earlier_estimate": [0.15, 0.38],
     }
     update_results("phase2", res, replace=True)

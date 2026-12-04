@@ -1,0 +1,9 @@
+layout,plot_side_m,plot_ha,plots_needed,plots_fit_upper_bound,fits,area_needed_ha
+planned_5x4_80m,80,0.64,20.0,12,False,15.5
+fits_10ha_4x3_80m,80,0.64,12.0,12,True,9.3
+earlier_rates_4x4_80m,80,0.64,16.0,12,False,12.4
+any (80 m plots),80,0.64,,12,,
+any (64 m plots),64,0.41,,19,,
+small_plots_5x6_48m,48,0.23,30.0,31,True,9.4
+biochar_2x2_4blocks_48m,48,0.23,16.0,31,True,5.0
+any (48 m plots),48,0.23,,31,,

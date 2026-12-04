@@ -162,8 +162,12 @@ def forward(inp, emu, eq_kg, se_tab, rate=40.0, n_kg=50.0, accounting="A_net", p
     eta = inp["eta_total"][:, None]
     stored = np.maximum(W - NS - bio - carb - noncarb, 0.0) * eta * T_PER_EQ
     physical = exp_share * W * eta * T_PER_EQ
-    e_app = rate * (inp["haul_km"] * inp["road_ef_kg_tkm"] + inp["spread_diesel_l_t"] * 2.68 + inp["feedstock_embodied_kg_t"]) / 1000.0
-    E = e_app[:, None] + inp["monitoring_t_ha_yr"][:, None] * years[None, :]
+    ones = np.ones((1, NY))
+    e_haulage = (rate * inp["haul_km"] * inp["road_ef_kg_tkm"] / 1000.0)[:, None] * ones            # one-off, t CO2e/ha
+    e_spreading = (rate * inp["spread_diesel_l_t"] * 2.68 / 1000.0)[:, None] * ones                 # one-off
+    e_feedstock = (rate * inp["feedstock_embodied_kg_t"] / 1000.0)[:, None] * ones                  # one-off
+    e_monitoring = inp["monitoring_t_ha_yr"][:, None] * years[None, :]                              # accrues each year
+    E = e_haulage + e_spreading + e_feedstock + e_monitoring
     se_tau = se_tab(parent, rate, np.repeat(inp["soil_cv"][:, None], NY, axis=1), tau)
     se_stored = se_tau * applied[:, None] * eta * T_PER_EQ
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -171,7 +175,8 @@ def forward(inp, emu, eq_kg, se_tab, rate=40.0, n_kg=50.0, accounting="A_net", p
     return dict(W_t=W * T_PER_EQ, potential_t=applied * T_PER_EQ, tau=tau, stored=stored, physical=physical, emissions=E,
                 net=stored - E, physical_net=physical - E, cert=stored - Z_P30 * se_stored - E,
                 cert_floor=np.maximum(stored - Z_P30 * se_stored, 0.0) - E, se_stored=se_stored,
-                credit_frac=credit_frac, ns_share=np.where(W > 1, NS / np.maximum(W, 1), 0.0))
+                credit_frac=credit_frac, ns_share=np.where(W > 1, NS / np.maximum(W, 1), 0.0),
+                e_haulage=e_haulage, e_spreading=e_spreading, e_feedstock=e_feedstock, e_monitoring=e_monitoring)
 
 
 def pct_table(out, keys, label):
@@ -245,12 +250,13 @@ def _labels(X, n_bins, seed):
     return lab
 
 
-def voi(cfg, inp, out_key_values, n_bins=10, seed=5, n_dummy=5):
+def voi(cfg, inp, out_key_values, n_bins=10, seed=5, n_dummy=20):
     """VOI_i = E[P30(Y | theta_i)] - P30(Y) (D12): bins of the informed inputs (quantile bins for one
     input, k-means clusters for several), P30 within each bin, averaged over bins. The same estimator
     applied to random dummy inputs (n_dummy draws, one and several dimensions) gives a noise floor: a
     measurement whose VOI is not above the floor for its dimensionality is indistinguishable from
-    learning nothing (D18)."""
+    learning nothing (D18). A P30 is not an expectation, so this quantity can also be negative: resolving
+    an input can lower the expected P30 when the prior P30 was favourable with respect to it."""
     y = out_key_values
     p30 = np.percentile(y, 30)
     rng = np.random.default_rng(seed + 100)
@@ -360,7 +366,8 @@ def main():
     anion_flux = float(res2.get("marine_anion_flux_eq_ha_yr_control", 6000.0))
     inp = draw_inputs(cfg, n, rng)
     rows, fan = [], None
-    keys = ["W_t", "tau", "credit_frac", "ns_share", "stored", "physical", "emissions", "net", "physical_net", "cert", "cert_floor", "se_stored"]
+    keys = ["W_t", "tau", "credit_frac", "ns_share", "stored", "physical", "emissions", "net", "physical_net", "cert", "cert_floor", "se_stored",
+            "e_haulage", "e_spreading", "e_feedstock", "e_monitoring"]
     for rate in cfg["design"]["rates_t_ha"]:
         for n_kg in cfg["scenarios"]["n_kg_ha_yr"]:
             accs = ACCOUNTING if (rate == 40 and n_kg == 50) else ["A_net", "B_insitu_net"]

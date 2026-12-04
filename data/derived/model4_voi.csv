@@ -1,0 +1,71 @@
+measurement,informs,cost_eur,voi_t_ha,noise_floor_t_ha,above_floor,voi_eur_trial,voi_per_eur,target
+"Monitoring logistics log (first year: trips, distances, sample shipping)",Monitoring emissions,200.0,0.04826557428210276,0.00042792612372566374,True,132.7303292757826,0.6636516463789129,net_y10_A_net
+Feedstock replicate analyses and XRD (3 each),Rock cation content,1120.0,0.0007965325441350313,0.00042792612372566374,True,2.190464496371336,0.0019557718717601214,net_y10_A_net
+Bulk density and field water content (20 rings),"Topsoil bulk density, Soil water content",300.0,0.00016867200612435962,0.001466877461428151,False,0.46384801684198895,0.001546160056139963,net_y10_A_net
+"Lysimeters: drainage and nitrate (32, one year)","Nitrate leaching share, Rainfall, Evapotranspiration, Surface runoff",49280.0,0.0012164150502158577,0.0013863168629155709,False,3.3451413880936087,6.788030414150992e-05,net_y10_A_net
+"Topsoil CEC, base saturation and pH (24 composite samples)","Topsoil CEC at pH 7, Topsoil base saturation, Topsoil pH (lab)",1260.0,7.636159771173823e-06,0.001224517381804291,False,0.020999439370728012,1.666622172280001e-05,net_y10_A_net
+"Soil heterogeneity pilot (30 cores, tracers)",Soil heterogeneity (CV),1800.0,-3.4562204043631084e-05,0.00042792612372566374,False,-0.09504606111998548,-5.2803367288880824e-05,net_y10_A_net
+Rock in soil columns (rate and pH feedback),"Rock dissolution rate, pH order of dissolution",5500.0,-0.0006682572095414452,0.001466877461428151,False,-1.8377073262389743,-0.0003341286047707226,net_y10_A_net
+Rock dissolution: batch reactor series,Rock dissolution rate,2750.0,-0.00042952544191587894,0.00042792612372566374,False,-1.181194965268667,-0.00042952544191587894,net_y10_A_net
+Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths),"Subsoil exchangeable bases, Subsoil variable charge",720.0,-0.0002657153147970215,0.001466877461428151,False,-0.7307171156918091,-0.0010148848829052903,net_y10_A_net
+Grazing offtake from farm records,Grazing removal,250.0,-0.00011086084900768789,0.00042792612372566374,False,-0.3048673347711417,-0.0012194693390845668,net_y10_A_net
+"Monitoring logistics log (first year: trips, distances, sample shipping)",Monitoring emissions,200.0,0.21855804357723763,0.0015502545599856976,True,601.0346198374035,3.0051730991870174,net_y30_A_net
+Bulk density and field water content (20 rings),"Topsoil bulk density, Soil water content",300.0,0.0021425562480450466,0.0028724675909059805,False,5.892029682123878,0.019640098940412926,net_y30_A_net
+Grazing offtake from farm records,Grazing removal,250.0,0.0006580390437369577,0.0015502545599856976,False,1.8096073702766335,0.007238429481106534,net_y30_A_net
+Rock dissolution: batch reactor series,Rock dissolution rate,2750.0,0.001098090471381763,0.0015502545599856976,False,3.019748796299848,0.001098090471381763,net_y30_A_net
+"Topsoil CEC, base saturation and pH (24 composite samples)","Topsoil CEC at pH 7, Topsoil base saturation, Topsoil pH (lab)",1260.0,0.00046411416040692544,0.002146392970865163,False,1.276313941119045,0.0010129475723167024,net_y30_A_net
+Rock in soil columns (rate and pH feedback),"Rock dissolution rate, pH order of dissolution",5500.0,0.0013471872377719407,0.0028724675909059805,False,3.704764903872837,0.0006735936188859704,net_y30_A_net
+"Soil heterogeneity pilot (30 cores, tracers)",Soil heterogeneity (CV),1800.0,0.0001659358509047415,0.0015502545599856976,False,0.4563235899880391,0.0002535131055489106,net_y30_A_net
+"Lysimeters: drainage and nitrate (32, one year)","Nitrate leaching share, Rainfall, Evapotranspiration, Surface runoff",49280.0,0.00023500909882701038,0.0019729350702755166,False,0.6462750217742785,1.3114347032757276e-05,net_y30_A_net
+Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths),"Subsoil exchangeable bases, Subsoil variable charge",720.0,-0.0009179971074622095,0.0028724675909059805,False,-2.524492045521076,-0.003506238952112606,net_y30_A_net
+Feedstock replicate analyses and XRD (3 each),Rock cation content,1120.0,-0.002296465991707297,0.0015502545599856976,False,-6.315281477195067,-0.005638644176067025,net_y30_A_net
+"Soil heterogeneity pilot (30 cores, tracers)",Soil heterogeneity (CV),1800.0,1.1983346193497608,0.002550979872381731,True,3295.4202032118424,1.8307890017843569,cert_y30_A_net
+Grazing offtake from farm records,Grazing removal,250.0,0.001367073606195035,0.002550979872381731,False,3.7594524170363464,0.015037809668145385,cert_y30_A_net
+"Topsoil CEC, base saturation and pH (24 composite samples)","Topsoil CEC at pH 7, Topsoil base saturation, Topsoil pH (lab)",1260.0,0.0023599638989555416,0.006176084842930862,False,6.489900722127739,0.0051507148588315396,cert_y30_A_net
+Rock in soil columns (rate and pH feedback),"Rock dissolution rate, pH order of dissolution",5500.0,0.0021663187218585733,0.0027471365025064642,False,5.957376485111077,0.0010831593609292867,cert_y30_A_net
+Rock dissolution: batch reactor series,Rock dissolution rate,2750.0,0.0010608114433132698,0.002550979872381731,False,2.917231469111492,0.0010608114433132698,cert_y30_A_net
+"Lysimeters: drainage and nitrate (32, one year)","Nitrate leaching share, Rainfall, Evapotranspiration, Surface runoff",49280.0,0.004546064990172738,0.006333005433599936,False,12.50167872297503,0.00025368666239803224,cert_y30_A_net
+Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths),"Subsoil exchangeable bases, Subsoil variable charge",720.0,-0.0015534563133030588,0.0027471365025064642,False,-4.272004861583412,-0.0059333400855325165,cert_y30_A_net
+Bulk density and field water content (20 rings),"Topsoil bulk density, Soil water content",300.0,-0.0006758286047556794,0.0027471365025064642,False,-1.8585286630781184,-0.006195095543593728,cert_y30_A_net
+Feedstock replicate analyses and XRD (3 each),Rock cation content,1120.0,-0.01669524120210575,0.002550979872381731,False,-45.911913305790804,-0.04099277973731322,cert_y30_A_net
+"Monitoring logistics log (first year: trips, distances, sample shipping)",Monitoring emissions,200.0,-0.008374710367750282,0.002550979872381731,False,-23.030453511313276,-0.11515226755656638,cert_y30_A_net
+"Monitoring logistics log (first year: trips, distances, sample shipping)",Monitoring emissions,200.0,0.21836238758281867,0.001360576002346292,True,600.4965658527514,3.002482829263757,net_y30_B_insitu_net
+Bulk density and field water content (20 rings),"Topsoil bulk density, Soil water content",300.0,0.0015347157353082785,0.002542449608937236,False,4.220468272097766,0.01406822757365922,net_y30_B_insitu_net
+Grazing offtake from farm records,Grazing removal,250.0,0.0003422183475219054,0.001360576002346292,False,0.9411004556852398,0.0037644018227409592,net_y30_B_insitu_net
+"Topsoil CEC, base saturation and pH (24 composite samples)","Topsoil CEC at pH 7, Topsoil base saturation, Topsoil pH (lab)",1260.0,0.0003143554133293591,0.001949369420043645,False,0.8644773866557376,0.0006860931640124901,net_y30_B_insitu_net
+Rock in soil columns (rate and pH feedback),"Rock dissolution rate, pH order of dissolution",5500.0,0.0012065126935061343,0.002542449608937236,False,3.3179099071418694,0.0006032563467530672,net_y30_B_insitu_net
+Rock dissolution: batch reactor series,Rock dissolution rate,2750.0,0.0003304374850947589,0.001360576002346292,False,0.908703084010587,0.0003304374850947589,net_y30_B_insitu_net
+"Lysimeters: drainage and nitrate (32, one year)","Nitrate leaching share, Rainfall, Evapotranspiration, Surface runoff",49280.0,0.00016058942585628344,0.0016711458220510789,False,0.44162092110477946,8.961463496444388e-06,net_y30_B_insitu_net
+"Soil heterogeneity pilot (30 cores, tracers)",Soil heterogeneity (CV),1800.0,-0.00029360688795998513,0.001360576002346292,False,-0.8074189418899591,-0.00044856607882775505,net_y30_B_insitu_net
+Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths),"Subsoil exchangeable bases, Subsoil variable charge",720.0,-0.0010161705305793411,0.002542449608937236,False,-2.794468959093188,-0.003881206887629428,net_y30_B_insitu_net
+Feedstock replicate analyses and XRD (3 each),Rock cation content,1120.0,-0.002694085491660614,0.001360576002346292,False,-7.408735102066688,-0.0066149420554166855,net_y30_B_insitu_net
+"Topsoil CEC, base saturation and pH (24 composite samples)","Topsoil CEC at pH 7, Topsoil base saturation, Topsoil pH (lab)",1260.0,0.0021773811739403248,6.265882145391546e-05,True,5.987798228335893,0.0047522208161395975,physical_y30
+Bulk density and field water content (20 rings),"Topsoil bulk density, Soil water content",300.0,0.0002867571094701555,8.949053976879152e-05,True,0.7885820510429276,0.0026286068368097586,physical_y30
+Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths),"Subsoil exchangeable bases, Subsoil variable charge",720.0,0.0006581932065092538,8.949053976879152e-05,True,1.810031317900448,0.0025139323859728444,physical_y30
+Rock dissolution: batch reactor series,Rock dissolution rate,2750.0,0.0014859458222674041,3.932424401878985e-05,True,4.086351011235362,0.0014859458222674041,physical_y30
+Rock in soil columns (rate and pH feedback),"Rock dissolution rate, pH order of dissolution",5500.0,0.0015614269623961622,8.949053976879152e-05,True,4.293924146589446,0.0007807134811980811,physical_y30
+"Lysimeters: drainage and nitrate (32, one year)","Nitrate leaching share, Rainfall, Evapotranspiration, Surface runoff",49280.0,0.0019578864832749763,5.321635088427479e-05,True,5.384187829006184,0.00010925705821846965,physical_y30
+Grazing offtake from farm records,Grazing removal,250.0,3.8779382113477215e-05,3.932424401878985e-05,False,0.10664330081206234,0.00042657320324824936,physical_y30
+"Monitoring logistics log (first year: trips, distances, sample shipping)",Monitoring emissions,200.0,-3.068412405595952e-06,3.932424401878985e-05,False,-0.008438134115388869,-4.219067057694434e-05,physical_y30
+"Soil heterogeneity pilot (30 cores, tracers)",Soil heterogeneity (CV),1800.0,-4.228911748617968e-05,3.932424401878985e-05,False,-0.11629507308699412,-6.460837393721896e-05,physical_y30
+Feedstock replicate analyses and XRD (3 each),Rock cation content,1120.0,-2.7124754807161117e-05,3.932424401878985e-05,False,-0.07459307571969306,-6.660096046401166e-05,physical_y30
+Rock dissolution: batch reactor series,Rock dissolution rate,2750.0,0.0547307550208499,0.0005441755440422635,True,150.50957630733723,0.054730755020849904,tau_y10
+Rock in soil columns (rate and pH feedback),"Rock dissolution rate, pH order of dissolution",5500.0,0.04900702496954326,0.0007713481714580472,True,134.76931866624398,0.02450351248477163,tau_y10
+"Topsoil CEC, base saturation and pH (24 composite samples)","Topsoil CEC at pH 7, Topsoil base saturation, Topsoil pH (lab)",1260.0,0.0012661292503743926,0.0006947661095605129,True,3.4818554385295797,0.002763377332166333,tau_y10
+Bulk density and field water content (20 rings),"Topsoil bulk density, Soil water content",300.0,0.0006043589091902779,0.0007713481714580472,False,1.6619870002732642,0.0055399566675775475,tau_y10
+Grazing offtake from farm records,Grazing removal,250.0,0.0003708917631942976,0.0005441755440422635,False,1.0199523487843185,0.004079809395137274,tau_y10
+"Soil heterogeneity pilot (30 cores, tracers)",Soil heterogeneity (CV),1800.0,0.00045882809709993366,0.0005441755440422635,False,1.2617772670248175,0.000700987370569343,tau_y10
+Feedstock replicate analyses and XRD (3 each),Rock cation content,1120.0,0.00019668744633569157,0.0005441755440422635,False,0.5408904774231518,0.00048293792627067124,tau_y10
+Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths),"Subsoil exchangeable bases, Subsoil variable charge",720.0,7.347940107882422e-05,0.0007713481714580472,False,0.20206835296676662,0.0002806504902316203,tau_y10
+"Lysimeters: drainage and nitrate (32, one year)","Nitrate leaching share, Rainfall, Evapotranspiration, Surface runoff",49280.0,6.68207784396968e-05,0.0010236709819771983,False,0.1837571407091662,3.7288380825723665e-06,tau_y10
+"Monitoring logistics log (first year: trips, distances, sample shipping)",Monitoring emissions,200.0,-8.34617122984771e-05,0.0005441755440422635,False,-0.22951970882081202,-0.00114759854410406,tau_y10
+"Topsoil CEC, base saturation and pH (24 composite samples)","Topsoil CEC at pH 7, Topsoil base saturation, Topsoil pH (lab)",1260.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths),"Subsoil exchangeable bases, Subsoil variable charge",720.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+Rock dissolution: batch reactor series,Rock dissolution rate,2750.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+Rock in soil columns (rate and pH feedback),"Rock dissolution rate, pH order of dissolution",5500.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+"Lysimeters: drainage and nitrate (32, one year)","Nitrate leaching share, Rainfall, Evapotranspiration, Surface runoff",49280.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+Feedstock replicate analyses and XRD (3 each),Rock cation content,1120.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+"Soil heterogeneity pilot (30 cores, tracers)",Soil heterogeneity (CV),1800.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+Grazing offtake from farm records,Grazing removal,250.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+Bulk density and field water content (20 rings),"Topsoil bulk density, Soil water content",300.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net
+"Monitoring logistics log (first year: trips, distances, sample shipping)",Monitoring emissions,200.0,0.0,0.0,False,0.0,0.0,stored_y30_A_net

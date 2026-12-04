@@ -134,15 +134,18 @@ def batch_design(cfg, eq_kg, ph0, rng, nsim):
     return pd.DataFrame(rows)
 
 
-def fit_batch_bootstrap(ph, days, frac, reactor, ph0, nboot=200, seed=0):
+def fit_batch_bootstrap(ph, days, frac, reactor, ph0, nboot=200, seed=0, stratum=None):
     """Point fit plus standard errors from a reactor-level bootstrap: time points from one reactor share
-    its replicate error, so the least-squares (Jacobian) SE would be too small."""
+    its replicate error, so the least-squares (Jacobian) SE would be too small. Reactors are resampled
+    within strata (the target pH when given, so that replicates whose measured pH differs slightly still
+    count as replicates of one another)."""
     d = pd.DataFrame(dict(ph=np.asarray(ph, float), days=np.asarray(days, float), frac=np.asarray(frac, float),
                           reactor=np.asarray(reactor)))
+    d["stratum"] = d.ph if stratum is None else np.asarray(stratum, float)
     lk, order, _, _ = fit_batch(d.ph, d.days, d.frac, ph0)
     rng = np.random.default_rng(seed)
     groups = {r: g for r, g in d.groupby("reactor")}
-    by_ph = d.groupby("ph").reactor.unique()
+    by_ph = d.groupby("stratum").reactor.unique()
     est = []
     for _ in range(nboot):
         pick = [rng.choice(rs) for rs in by_ph for _ in range(len(rs))]
@@ -168,19 +171,32 @@ def observations_from_batch(df, ph0=None, nboot=200, seed=0):
     d["meq_l"] -= d.time_days.map(blanks).fillna(0.0)
     d["frac"] = (d.meq_l / (eq_kg * d.solid_g / (d.solution_ml / 1000.0))).clip(upper=0.999)
     d["ph"] = d.groupby("reactor_id").ph_measured.transform("mean").round(2)
-    lk, order, se_k, se_o = fit_batch_bootstrap(d.ph, d.time_days, d.frac, d.reactor_id, ph0, nboot, seed)
+    target = d.ph_target if "ph_target" in d and d.ph_target.notna().all() else d.ph
+    lk, order, se_k, se_o = fit_batch_bootstrap(d.ph, d.time_days, d.frac, d.reactor_id, ph0, nboot, seed, stratum=target)
+    widen, dof = small_sample_widening(d.reactor_id.nunique(), pd.Series(target).nunique())
     mean_log_lf = (np.log10(pr["lab_field_factor"]["low"]) + np.log10(pr["lab_field_factor"]["high"])) / 2
-    return [dict(observation="diss_ph_order", value=order, sd=se_o, n=1, extra_sd=lab["lab_order_extra_sd"],
-                 source="lab_batch.csv", note="pH-stat batch fit, reactor bootstrap SE"),
-            dict(observation="log10_diss_rate_per_yr", value=lk - mean_log_lf, sd=se_k, n=1, extra_sd=log10_sd(pr["lab_field_factor"]),
-                 source="lab_batch.csv", note="lab rate divided by the lab-to-field factor (A36)")]
+    note = f"reactor bootstrap SE x {widen:.2f} (t multiplier, {dof} degrees of freedom)"
+    return [dict(observation="diss_ph_order", value=order, sd=se_o * widen, n=1, extra_sd=lab["lab_order_extra_sd"],
+                 source="lab_batch.csv", note="pH-stat batch fit; " + note, sd_bootstrap=se_o),
+            dict(observation="log10_diss_rate_per_yr", value=lk - mean_log_lf, sd=se_k * widen, n=1, extra_sd=log10_sd(pr["lab_field_factor"]),
+                 source="lab_batch.csv", note="lab rate divided by the lab-to-field factor (A36); " + note, sd_bootstrap=se_k)]
+
+
+def small_sample_widening(n_reactors, n_strata):
+    """Factor that turns a bootstrap SE from few reactors into a standard deviation whose +/-1.96 interval has
+    about 95% coverage: t(0.975, dof) / 1.96 with dof = reactors minus strata (the replicate degrees of freedom).
+    The self-test below shows that the unwidened interval is too narrow for the pH order."""
+    dof = max(int(n_reactors) - int(n_strata), 1)
+    return float(stats.t.ppf(0.975, dof) / 1.96), dof
 
 
 def batch_selftest(cfg, eq_kg, ph0, rng, n_sets):
     """Fake-data check of the recalibration path: synthetic per-sample results (all charge written as Ca)
     go through observations_from_batch for three known truths, n_sets data sets each. Reports bias and
-    how often the +/-1.96 SE interval covers the truth."""
+    how often the nominal 95% interval covers the truth, with the plain bootstrap SE and with the SE
+    widened for the small number of reactors (small_sample_widening)."""
     lab, pr = cfg["lab"], cfg["priors"]
+    widen, dof = small_sample_widening(len(lab["batch_ph"]) * lab["batch_replicates"], len(lab["batch_ph"]))
     mean_log_lf = (np.log10(pr["lab_field_factor"]["low"]) + np.log10(pr["lab_field_factor"]["high"])) / 2
     rows = []
     for k_u, order in [(0.25, 0.3), (0.5, 0.4), (0.75, 0.55)]:
@@ -195,16 +211,19 @@ def batch_selftest(cfg, eq_kg, ph0, rng, n_sets):
             if i == 0:
                 t.to_csv(PRIVATE / f"lab_batch_synthetic_order{order:g}.csv", index=False)   # private: charge per kg could be inferred
             o = {r["observation"]: r for r in observations_from_batch(t, ph0, nboot=60 if QUICK else 150, seed=i)}
-            fit.append((o["diss_ph_order"]["value"], o["diss_ph_order"]["sd"],
-                        o["log10_diss_rate_per_yr"]["value"] + mean_log_lf, o["log10_diss_rate_per_yr"]["sd"]))
+            fit.append((o["diss_ph_order"]["value"], o["diss_ph_order"]["sd_bootstrap"],
+                        o["log10_diss_rate_per_yr"]["value"] + mean_log_lf, o["log10_diss_rate_per_yr"]["sd_bootstrap"],
+                        o["diss_ph_order"]["sd"], o["log10_diss_rate_per_yr"]["sd"]))
         f = np.array(fit)
         tk = np.log10(kf * lf)
+        cover = lambda est, truth, sd: float(np.mean(np.abs(est - truth) <= 1.96 * sd))
         rows.append(dict(true_order=order, mean_fitted_order=f[:, 0].mean(), bias_order=f[:, 0].mean() - order,
                          sd_fitted_order=f[:, 0].std(), mean_se_order=f[:, 1].mean(),
-                         coverage_order=float(np.mean(np.abs(f[:, 0] - order) <= 1.96 * f[:, 1])),
+                         coverage_order=cover(f[:, 0], order, f[:, 1]), coverage_order_widened=cover(f[:, 0], order, f[:, 4]),
                          true_log10_klab=tk, bias_log10_klab=f[:, 2].mean() - tk, sd_fitted_log10_klab=f[:, 2].std(),
-                         mean_se_log10_klab=f[:, 3].mean(), coverage_log10_klab=float(np.mean(np.abs(f[:, 2] - tk) <= 1.96 * f[:, 3])),
-                         n_sets=n_sets))
+                         mean_se_log10_klab=f[:, 3].mean(), coverage_log10_klab=cover(f[:, 2], tk, f[:, 3]),
+                         coverage_log10_klab_widened=cover(f[:, 2], tk, f[:, 5]),
+                         widening=widen, dof=dof, n_sets=n_sets))
     return pd.DataFrame(rows)
 
 
@@ -389,8 +408,16 @@ def write_plan(cfg, bp, bd, runs, mp, st, res):
         "",
         f"Self-test of the recalibration path (synthetic data, three known truths, {int(st.n_sets.iloc[0])} data sets each): mean fitted pH order "
         f"{', '.join(f(v, 3) for v in st.mean_fitted_order)} against true {', '.join(f(v, 2) for v in st.true_order)}; "
-        f"the +/-1.96 SE interval covered the true order in {', '.join(f'{v:.0%}' for v in st.coverage_order)} of data sets "
-        f"and the true lab rate in {', '.join(f'{v:.0%}' for v in st.coverage_log10_klab)}.",
+        f"the nominal 95% interval built from the plain reactor-bootstrap SE (+/-1.96 SE) covered the true order in "
+        f"{', '.join(f'{v:.0%}' for v in st.coverage_order)} of data sets and the true lab rate in "
+        f"{', '.join(f'{v:.0%}' for v in st.coverage_log10_klab)}. With {int(st.n_sets.iloc[0])} data sets a coverage figure has a "
+        f"sampling error of about 4 points, so the plain interval is too narrow for the order: {len(lab['batch_ph']) * lab['batch_replicates']} "
+        f"reactors leave only {int(st.dof.iloc[0])} replicate degrees of freedom. The SE handed to the updater is therefore widened by "
+        f"{f(st.widening.iloc[0], 2)} (t multiplier over 1.96); with it the interval covered the true order in "
+        f"{', '.join(f'{v:.0%}' for v in st.coverage_order_widened)} and the true lab rate in "
+        f"{', '.join(f'{v:.0%}' for v in st.coverage_log10_klab_widened)} of data sets. The spread of the fitted order across data sets "
+        f"({', '.join(f(v, 3) for v in st.sd_fitted_order)}) is close to the mean bootstrap SE ({', '.join(f(v, 3) for v in st.mean_se_order)}), "
+        f"so the SE itself is not biased; it is only uncertain. Report lab intervals with the t multiplier.",
         "",
         "## Soil columns",
         "",
@@ -479,6 +506,16 @@ def main():
         "batch_selftest_min_coverage_order": round(float(st.coverage_order.min()), 2),
         "batch_selftest_max_abs_bias_log10k": round(float(st.bias_log10_klab.abs().max()), 4),
         "batch_selftest_min_coverage_log10k": round(float(st.coverage_log10_klab.min()), 2),
+        "batch_selftest_coverage_order_plain_min_max": [round(float(st.coverage_order.min()), 2), round(float(st.coverage_order.max()), 2)],
+        "batch_selftest_coverage_log10k_plain_min_max": [round(float(st.coverage_log10_klab.min()), 2), round(float(st.coverage_log10_klab.max()), 2)],
+        "batch_selftest_coverage_order_widened_min_max": [round(float(st.coverage_order_widened.min()), 2), round(float(st.coverage_order_widened.max()), 2)],
+        "batch_selftest_coverage_log10k_widened_min_max": [round(float(st.coverage_log10_klab_widened.min()), 2),
+                                                           round(float(st.coverage_log10_klab_widened.max()), 2)],
+        "batch_selftest_widening": round(float(st.widening.iloc[0]), 3),
+        "batch_selftest_dof": int(st.dof.iloc[0]),
+        "batch_selftest_n_sets": int(st.n_sets.iloc[0]),
+        "batch_selftest_sd_fitted_order_min_max": [round(float(st.sd_fitted_order.min()), 4), round(float(st.sd_fitted_order.max()), 4)],
+        "batch_selftest_mean_se_order_min_max": [round(float(st.mean_se_order.min()), 4), round(float(st.mean_se_order.max()), 4)],
         "column_retained_share_40_100_p50": [round(float(v), 3) for v in col.retained_in_soil_share],
         "column_leached_share_40_100_p50": [round(float(v), 4) for v in col.leached_share],
         "mesocosm_release_frac_40_100_p50": [round(float(v), 4) for v in mes.release_frac],

@@ -123,9 +123,14 @@ def m4_block():
     packed = {}
     for t, h in voi.groupby("target"):
         h = h.sort_values(["above_floor", "voi_per_eur"], ascending=False)
-        packed[t] = [dict(m=r.measurement, cost=sig(r.cost_eur), voi=sig(r.voi_t_ha), floor=sig(r.noise_floor_t_ha),
-                          above=int(bool(r.above_floor)), per=sig(r.voi_per_eur)) for r in h.itertuples()]
-    return out, packed
+        packed[t] = [dict(m=r.measurement, cost=sig(r.cost_eur, 6), voi=sig(r.voi_t_ha, 6), floor=sig(r.noise_floor_t_ha, 6),
+                          above=int(bool(r.above_floor)), per=sig(r.voi_per_eur, 6)) for r in h.itertuples()]
+    fm = pd.read_csv(OUT / "model4_first_measurements.csv")          # one list for report, explorer and summary (D18)
+    # six significant figures here: the page rounds for display, and rounding twice would not match the report
+    first = [dict(rank=int(r["rank"]), m=r.measurement, target=r.target_label, unit=r.unit, gain=sig(r.gain, 6), floor=sig(r.noise_floor, 6),
+                  share=sig(100 * r.share_of_resolvable, 6), cost=sig(r.cost_eur, 6), idx=sig(100 * r.share_per_keur, 6),
+                  marginal=int(bool(r.marginal))) for _, r in fm.iterrows()]
+    return out, packed, first
 
 
 def rc_block():
@@ -275,8 +280,9 @@ button.play{border:1.5px solid #000;background:#fff;padding:3px 12px;cursor:poin
 <div class="note">Band: P30 to P90 of the prior Monte Carlo; solid line P50; dashed P30. The table also gives the net value after the measurement penalty (stored minus 0.524 standard errors of the soil mass balance with 30 samples, minus emissions).</div></div>
 <div class="panel"><h3>Percentiles by year</h3><div id="m_tab"></div></div>
 <div class="panel"><h3>Value of information of the first measurements</h3>
-<label class="ctl">Target<select id="m_voit">
-<option value="cert_y30_A_net" selected>Net after measurement penalty, year 30 (method A)</option>
+<label class="ctl">View<select id="m_voit">
+<option value="__first" selected>First measurements: merged list across targets</option>
+<option value="cert_y30_A_net">Net after measurement penalty, year 30 (method A)</option>
 <option value="net_y30_A_net">Net removal, year 30 (method A)</option>
 <option value="net_y10_A_net">Net removal, year 10 (method A)</option>
 <option value="net_y30_B_insitu_net">Net removal, year 30 (method B, in situ)</option>
@@ -284,7 +290,7 @@ button.play{border:1.5px solid #000;background:#fff;padding:3px 12px;cursor:poin
 <option value="physical_y30">Physical removal (charge leaving the soil), year 30</option>
 <option value="tau_y10">Fraction of rock dissolved, year 10 (a fraction, not t/ha)</option>
 </select></label>
-<div id="m_voi"></div><div class="note">Expected gain in the planning P30 of the chosen target if the measurement removed the uncertainty of its inputs (Model 4, D12, D18). The noise floor is the gain the same method finds for random inputs that do nothing; rows marked "no" do not clear it and should not be ranked. Costs are indicative assumptions (A28).</div></div>
+<div id="m_voi"></div><div class="note">Expected gain in the planning P30 of a target if the measurement removed the uncertainty of its inputs (Model 4, D12, D18). The noise floor is the gain the same method finds for random inputs that do nothing. The merged list uses one rule: a gain counts if it clears the floor and is at least 1% of the resolvable gain of its target (mean minus P30); targets in priority order (net after penalty, net, physical removal, fraction dissolved), then gain per euro; each measurement once; no padding. Its ranking index is percentage points of the resolvable gain per 1,000 EUR: it ranks within a target and is not a return, because the net balance is negative from planning P30 to P90. Choose a single target to see every candidate on it; rows marked "no" do not clear the floor and are not ranked. Costs are indicative assumptions (A28).</div></div>
 </div>
 </section>
 
@@ -299,8 +305,8 @@ button.play{border:1.5px solid #000;background:#fff;padding:3px 12px;cursor:poin
 <div class="panel"><h3>Selected scenario in the chosen year</h3><svg id="r_fill" width="420" height="90"></svg><div id="r_txt"></div>
 <div class="note">Bar: share of the 0-60 cm exchange acidity (to pH 7) neutralised by the rock and by lime or biochar ash. Alkalinity can leave 60 cm in quantity only once this fills (proton-budget perspective, D16).</div></div>
 </div>
-<div class="panel"><h3>Proton-budget ledger (Monte Carlo, fast bound)</h3><div id="r_led"></div>
-<div class="note">Breakthrough: year in which the exchange acidity of 0-60 cm is filled and carbonic alkalinity can leave the column. Biochar CO2 is the permanent carbon fraction (woolf2021) at 100, 500 and 1,000 years, gross of production emissions, kept apart from rock alkalinity.</div></div>
+<div class="panel"><h3>Proton-budget ledger (Monte Carlo; a quick screen for the onset of export, not a forecast)</h3><div id="r_led"></div>
+<div class="note">Breakthrough: year in which the exchange acidity of 0-60 cm is filled and carbonic alkalinity can leave the column. Biochar CO2 is the permanent carbon fraction (woolf2021) at 100, 500 and 1,000 years, gross of production emissions, kept apart from rock alkalinity. The ledger has no slowing of dissolution as pH rises, so at high rates its breakthrough years are the earliest plausible, not the expected (report, section 8; D19).</div></div>
 </section>
 
 <section id="t_lab">
@@ -334,7 +340,7 @@ button.play{border:1.5px solid #000;background:#fff;padding:3px 12px;cursor:poin
 <h3>What this is</h3>
 <p class="note">A planning and decision tool for an enhanced weathering trial on Andosols under grazed pasture in São Miguel. It shows how the four models behave under their priors so that the first measurements and the trial design can be chosen. It is not a carbon claim and contains no field data.</p>
 <h3>Where the numbers come from</h3>
-<p class="note">Soil profile: Model 2 PHREEQC runs (data/derived/model2_scenarios.csv). What-if: Model 2 emulator (model2_lhs_runs.csv). Net removal: Model 4 Monte Carlo (model4_summary.csv, model4_voi.csv). Rock-char: rockchar_phreeqc.csv and rockchar_ledger_mc.csv. Lab: lab_*.csv. Statistics: stats_power.csv and stats_feasibility.csv. Assumptions are in ASSUMPTIONS.md and decisions in DECISIONS.md.</p>
+<p class="note">Soil profile: Model 2 PHREEQC runs (data/derived/model2_scenarios.csv). What-if: Model 2 emulator (model2_lhs_runs.csv). Net removal: Model 4 Monte Carlo (model4_summary.csv, model4_voi.csv, model4_first_measurements.csv). Rock-char: rockchar_phreeqc.csv and rockchar_ledger_mc.csv. Lab: lab_*.csv. Statistics: stats_power.csv and stats_feasibility.csv. Assumptions are in ASSUMPTIONS.md and decisions in DECISIONS.md.</p>
 <div id="a_head"></div>
 <h3>Confidentiality</h3>
 <p class="note">The quarry's raw analysis is under NDA. Feedstock information appears only as sums over cations, fractions or CO2 potentials.</p>
@@ -445,8 +451,11 @@ function drawNet(){const r=$('m_rate').value,n=$('m_n').value,acc=$('m_acc').val
  const rows=[];metrics.forEach(([m,lab])=>{if(!c[m])return;c[m].year.forEach((y,i)=>{rows.push([lab,y,fmt(c[m].P30[i],3),fmt(c[m].P50[i],3),fmt(c[m].P90[i],3)]);});});
  $('m_tab').innerHTML=table(['Quantity','Year','P30','P50','P90'],rows);}
 ['m_rate','m_n','m_acc','m_par'].forEach(id=>$(id).addEventListener('input',drawNet));drawNet();
-function drawVOI(){const t=$('m_voit').value,v=D.voi[t]||[];const dp=t==='tau_y10'?5:4;
- $('m_voi').innerHTML=table(['First measurement','Cost (EUR)','Gain in P30','Noise floor','Above floor','Gain per EUR'],v.map(r=>[r.m,fmt(r.cost,0),fmt(r.voi,dp),fmt(r.floor,dp),r.above?'yes':'no',(r.above&&ok(r.per))?Number(r.per).toExponential(1):'not ranked']));}
+function sg(v){return ok(v)?(Math.abs(v)<1e-6?'0':String(Number(Number(v).toPrecision(2)))):'n/a';}
+function drawVOI(){const t=$('m_voit').value;
+ if(t==='__first'){$('m_voi').innerHTML=table(['Rank','First measurement','Target on which it counts','Gain in P30','Noise floor','Share of resolvable gain (%)','Cost (EUR)','Ranking index'],D.first.map(r=>[r.rank,r.m+(r.marginal?' (marginal)':''),r.target,sg(r.gain)+(r.unit==='fraction'?'':' t CO2e/ha'),sg(r.floor),fmt(r.share,1),fmt(r.cost,0),fmt(r.idx,1)]));return;}
+ const v=D.voi[t]||[];
+ $('m_voi').innerHTML=table(['Measurement','Cost (EUR)','Gain in P30','Noise floor','Above floor','Ranking index (gain per EUR)'],v.map(r=>[r.m,fmt(r.cost,0),sg(r.voi),sg(r.floor),r.above?'yes':'no',(r.above&&ok(r.per))?Number(r.per).toExponential(1):'not ranked']));}
 $('m_voit').addEventListener('input',drawVOI);drawVOI();
 
 /* ---------------- rock-char ---------------- */
@@ -506,9 +515,9 @@ def main():
     cfg = load_config()
     scen, ranges = scen_block()
     grid = grid_block(cfg)
-    m4d, voi = m4_block()
+    m4d, voi, first = m4_block()
     rc, ledger = rc_block()
-    data = dict(scen=scen, ranges=ranges, grid=grid, m4=m4d, voi=voi, rc=rc, ledger=ledger, lab=lab_block(), stats=stats_block(),
+    data = dict(scen=scen, ranges=ranges, grid=grid, m4=m4d, voi=voi, first=first, rc=rc, ledger=ledger, lab=lab_block(), stats=stats_block(),
                 head=headline())
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     html = TEMPLATE.replace("__DATA__", payload)
