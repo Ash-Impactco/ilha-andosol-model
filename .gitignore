@@ -8,3 +8,5 @@ outputs/
 *.egg-info/
 .pytest_cache/
 .claude/launch.json
+site/
+.vercel

@@ -29,7 +29,10 @@ def _candidate_files():
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
     files = [ROOT / f for f in out if f]
     extra = [ROOT / "report" / "interactive" / "explorer.html"]
-    return [f for f in files + extra if f.exists() and f.is_file()]
+    site = ROOT / "site"                       # generated and git-ignored, but it is what gets hosted: scan it too
+    if site.is_dir():
+        extra += [f for f in site.rglob("*") if ".vercel" not in f.parts]
+    return [f for f in dict.fromkeys(files + extra) if f.exists() and f.is_file()]
 
 
 def _forbidden_patterns():
@@ -189,14 +192,14 @@ def test_no_forbidden_names_or_raw_values_in_git_history():
 
 @pytest.mark.skipif(not FORBIDDEN.exists(), reason="private forbidden-strings list not present")
 def test_no_forbidden_names_or_raw_values_in_pdf():
-    pdfs = list((ROOT / "report").glob("*.pdf"))
+    pdfs = list((ROOT / "report").glob("*.pdf")) + list((ROOT / "site").rglob("*.pdf"))
     if not pdfs:
         pytest.skip("no PDF report built yet")
     import pdfplumber
     texts = []
     for p in pdfs:
         with pdfplumber.open(p) as pdf:
-            texts.append((p.name, "\n".join((pg.extract_text() or "") for pg in pdf.pages)))
+            texts.append((str(p.relative_to(ROOT)), "\n".join((pg.extract_text() or "") for pg in pdf.pages)))
     hits = _scan(texts, _all_patterns())
     assert not hits, "NDA check failed in PDF:\n" + "\n".join(hits)
 
