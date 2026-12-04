@@ -202,4 +202,34 @@ of the Model 2 runs and are clamped (issue m4). The sliders themselves cannot le
 
 ## Step 2: fix log
 
-To be filled as each fix is made.
+### Status on 4 December 2026, 02:45 UTC: paused at the usage limit, resumes when it resets
+
+Done so far:
+
+- **C1, first part.** `models/model2_cation_fate.py` now records, treated minus control, the fluxes of base
+  cations, alkalinity and bicarbonate across 20 cm, the bicarbonate that leaves 60 cm, and the share of
+  released charge that is past 20 cm taken from the balance of the subsoil (`nfz_share`; the subsoil has no
+  source of base cations, so this balance is exact and is not a residual of the inputs). `nfz_share` is a
+  new emulator output and gets its own cross-validation row. The 300-run hypercube is being rerun.
+- **First numbers, central pasture column (direct PHREEQC runs, not yet the Monte Carlo).** Share of
+  released charge past 20 cm: at 40 t/ha 0.4% at year 10 and 4.3% at year 30; at 100 t/ha 1.3% and 22.5%.
+  The advected flux agrees with the balance to within 0.03 of release; the difference is dispersive
+  transport.
+- **M2 confirmed.** Only part of the flux across 20 cm is carbonic. Bicarbonate is 40% of it at 40 t/ha and
+  89% at 100 t/ha (year 30); the rest is base cations that took the place of acid cations beside the same
+  strong-acid anions. Method B's factor at the in-situ pH (about 0.4) is close to the column's own carbonic
+  share, so Method B is shown beside the zero-deduction case from here on. The same holds at 60 cm, where
+  bicarbonate is 45% of the alkalinity gain: the "physical removal" of the first report is alkalinity in
+  the wide sense, about twice the bicarbonate.
+
+Pending, in this order:
+
+1. Model 4: two labelled readings (protocol arithmetic at a 20 cm near-field zone; alkalinity past 60 cm),
+   biomass and carbonate deducted in proportion with the additive form kept as a sensitivity (M1), Method B
+   beside the zero-deduction case (M2), the floored balance and a new ranking of the first measurements
+   (M3), and the sign of net removal re-derived for each rate.
+2. Report and explorer rebuilt on the two readings; the pH screen (M4); minor issues m1 to m5.
+3. Full rerun, tests, and the change in the headline P30 numbers against the first report.
+
+Until item 3 is done, the committed report, summary and explorer are the unrevised ones. They give the
+60 cm reading only and must be read with issue C1 in mind.

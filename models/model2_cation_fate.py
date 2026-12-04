@@ -47,7 +47,7 @@ N_YEARS = 30
 EMU_INPUTS = ["cec7", "bs", "ph_lab", "rho_b", "theta", "drain_mm", "k_per_yr", "ph_order", "n_leach_frac",
               "n_kg_ha", "rate_t_ha", "sub_sb", "sub_slope"]
 EMU_LOG = {"k_per_yr", "rate_t_ha", "sub_slope"}
-EMU_OUTPUTS = ["release_frac", "sorb_share", "export_share", "dph_top", "dph_ctrl"]
+EMU_OUTPUTS = ["release_frac", "sorb_share", "export_share", "dph_top", "dph_ctrl", "nfz_share"]
 EXP_FLOOR = 1e-3        # log-space offset for the export-share emulator
 EXP_SMOOTH = 0.1        # its smoothing (5-fold CV on the 300-run hypercube, D14)
 
@@ -301,11 +301,11 @@ TRANSPORT
 SELECTED_OUTPUT
   -reset false
 USER_PUNCH
-  -headings cell t pH alk base_sol base_ex h_ex rock si_cal no3 cl so4 cal
+  -headings cell t pH alk base_sol base_ex h_ex rock si_cal no3 cl so4 cal hco3
   10 bs = 2*TOT("Ca") + 2*TOT("Mg") + TOT("Na") + TOT("K")
   20 bx = 2*MOL("CaX2") + 2*MOL("MgX2") + MOL("NaX") + MOL("KX") + 2*MOL("CaY2") + 2*MOL("MgY2") + MOL("NaY") + MOL("KY")
   30 hx = MOL("HX") + MOL("HY")
-  40 PUNCH CELL_NO, TOTAL_TIME / {YEAR}, -LA("H+"), ALK, bs, bx, hx, KIN("Rock"), SI("Calcite"), TOT("N(5)"), TOT("Cl"), TOT("S(6)"), EQUI("Calcite")
+  40 PUNCH CELL_NO, TOTAL_TIME / {YEAR}, -LA("H+"), ALK, bs, bx, hx, KIN("Rock"), SI("Calcite"), TOT("N(5)"), TOT("Cl"), TOT("S(6)"), EQUI("Calcite"), MOL("HCO3-") + 2*MOL("CO3-2")
 END
 """
     meta = dict(dt=dt, shifts=shifts, kgw_m2=kgw_m2, m0=m0, eq_kg=eq_kg, rock_cells=rock_cells, conc=conc, lime_mol=lime_mol,
@@ -337,6 +337,9 @@ def annual_summary(df, meta, p):
     cum_alk, cum_base, cum_no3 = cum("alk"), cum("base_sol"), cum("no3")
     cum_anion = np.cumsum(bottom.cl.values + 2 * bottom.so4.values + bottom.no3.values) * to_ha
     t_bottom = bottom.t.values
+    top_out = df[df.cell == TOP_CELLS[-1]].sort_values("shift")   # water leaving 20 cm, the recommended near-field zone
+    cum20 = lambda col: np.cumsum(top_out[col].values) * to_ha
+    cum_base20, cum_alk20, cum_hco320, cum_hco3 = cum20("base_sol"), cum20("alk"), cum20("hco3"), cum("hco3")
     rows = []
     for y in range(1, p["years"] + 1):
         k = int(np.searchsorted(t_bottom, y + 1e-9) - 1)
@@ -352,6 +355,8 @@ def annual_summary(df, meta, p):
             year=y, release=rel, lime_diss=lime, ex_top=bx_top * to_ha, ex_sub=snap.loc[sub, "base_ex"].sum() * to_ha,
             sol=snap.base_sol.sum() * to_ha, h_ex=snap.h_ex.sum() * to_ha, alk_export=cum_alk[k], base_export=cum_base[k],
             no3_export=cum_no3[k], anion_export=cum_anion[k], rain_in=meta["rain_base_eq"] * sh * to_ha,
+            base_flux20=cum_base20[k], alk_flux20=cum_alk20[k], hco3_flux20=cum_hco320[k], hco3_export=cum_hco3[k],
+            sol_sub=snap.loc[sub, "base_sol"].sum() * to_ha,
             ph_top=float(snap.loc[top, "pH"].mean()), ph_sub=float(snap.loc[sub, "pH"].mean()),
             bs_top=bx_top / (bx_top + snap.loc[top, "h_ex"].sum()), si_cal_max=float(snap.si_cal.max()),
             **{f"ph_c{c}": float(snap.loc[c, "pH"]) for c in range(1, NCELL + 1)},
@@ -406,6 +411,14 @@ def paired_run(p):
     d["d_solution"] = at.sol - ac.sol
     d["alk_export"] = at.alk_export - ac.alk_export
     d["base_export"] = at.base_export - ac.base_export
+    # Across 20 cm (cells 2 to 3), treated minus control. base_flux20, alk_flux20 and hco3_flux20 are the advected amounts;
+    # base_past20 is the same charge from the balance of the subsoil (held or dissolved below 20 cm, plus what left
+    # 60 cm). The subsoil has no source of base cations, so that balance is exact and also counts dispersive transport.
+    d["base_flux20"] = at.base_flux20 - ac.base_flux20
+    d["alk_flux20"] = at.alk_flux20 - ac.alk_flux20
+    d["hco3_flux20"] = at.hco3_flux20 - ac.hco3_flux20
+    d["hco3_export"] = at.hco3_export - ac.hco3_export
+    d["base_past20"] = d.net_sorption_sub + (at.sol_sub - ac.sol_sub) + d.base_export
     d["no3_export_t"], d["anion_export_t"], d["anion_export_c"] = at.no3_export, at.anion_export, ac.anion_export
     d["ph_top0"] = mt["ph_top0"]
     d["ph_top_t"], d["ph_top_c"] = at.ph_top, ac.ph_top
@@ -428,6 +441,8 @@ def paired_run(p):
 def with_shares(d):
     rel = d.release.where(d.release > 1e-6)
     return d.assign(sorb_share=d.net_sorption / rel, export_share=d.alk_export / rel, solution_share=d.d_solution / rel,
+                    nfz_share=d.base_past20 / rel, nfz_flux_share=d.base_flux20 / rel, nfz_alk_share=d.alk_flux20 / rel,
+                    nfz_hco3_share=d.hco3_flux20 / rel, export_hco3_share=d.hco3_export / rel,
                     dph_top=d.ph_top_t - d.ph_top0, dph_ctrl=d.ph_top_c - d.ph_top0)
 
 
@@ -503,7 +518,8 @@ def lhs_design(cfg, n, seed=11):
                              release_frac=r.release_frac, net_sorption=r.net_sorption, alk_export=r.alk_export,
                              sorb_share=r.sorb_share, export_share=r.export_share, dph_top=r.dph_top, dph_ctrl=r.dph_ctrl,
                              ph_top0=r.ph_top0, method_b_insitu=r.method_b_insitu, method_b_lab=r.method_b_lab,
-                             mass_balance_rel=r.mass_balance_rel))
+                             mass_balance_rel=r.mass_balance_rel, nfz_share=r.nfz_share, nfz_flux_share=r.nfz_flux_share,
+                             nfz_alk_share=r.nfz_alk_share, nfz_hco3_share=r.nfz_hco3_share))
     return pd.DataFrame(rows), failed
 
 
@@ -560,6 +576,7 @@ class Emulator:
             out[name] = yy[:, j * self.ny:(j + 1) * self.ny]
         out["release_frac"] = np.clip(out["release_frac"], 0.0, 1.0)
         out["sorb_share"] = np.clip(out["sorb_share"], 0.0, 1.0)
+        out["nfz_share"] = np.clip(out["nfz_share"], 0.0, 1.0)
         out["export_share"] = self.export_from_x(xx)
         return out
 
@@ -738,6 +755,14 @@ def main():
         "lk_top": round(float(g.lk_top.iloc[0]), 3), "lk_sub": round(float(g.lk_sub.iloc[0]), 3),
         "lhs_export_share_y30_p10_p50_p90": [round(float(x), 3) for x in np.nanpercentile(lhs30.export_share, [10, 50, 90])],
         "lhs_sorb_share_y30_p10_p50_p90": [round(float(x), 3) for x in np.nanpercentile(lhs30.sorb_share, [10, 50, 90])],
+        "nfz_share_40t": {y: round(at(40, y, "nfz_share"), 3) for y in [1, 5, 10, 20, 30]},
+        "nfz_share_100t": {y: round(at(100, y, "nfz_share"), 3) for y in [1, 5, 10, 20, 30]},
+        "nfz_hco3_part_of_flux_y30": {r: round(at(r, 30, "nfz_hco3_share") / max(at(r, 30, "nfz_flux_share"), 1e-9), 2) for r in (40, 100)},
+        "nfz_alk_part_of_flux_y30": {r: round(at(r, 30, "nfz_alk_share") / max(at(r, 30, "nfz_flux_share"), 1e-9), 2) for r in (40, 100)},
+        "nfz_flux_vs_balance_max_abs_diff": round(float(np.nanmax(np.abs(grid.nfz_flux_share - grid.nfz_share))), 3),
+        "lhs_nfz_share_y10_p10_p50_p90": [round(float(x), 3) for x in np.nanpercentile(lhs[lhs.year == 10].nfz_share, [10, 50, 90])],
+        "lhs_nfz_share_y30_p10_p50_p90": [round(float(x), 3) for x in np.nanpercentile(lhs30.nfz_share, [10, 50, 90])],
+        "emulator_rmse_nfz_share_y30": round(float(chosen.get("rmse_nfz_share_y30", np.nan)), 3),
         "emulator_smoothing": float(chosen.smoothing),
         "emulator_rmse_export_share_y10": round(float(chosen.get("rmse_export_share_y10", np.nan)), 3),
         "emulator_rmse_export_share_y30": round(float(chosen.get("rmse_export_share_y30", np.nan)), 3),
