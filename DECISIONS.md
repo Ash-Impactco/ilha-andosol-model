@@ -17,7 +17,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | 6B Lab simulator | done: batch, columns, mesocosms, test plan, recalibration self-test with small-sample widening (D19) | models/lab_simulator.py, report/lab_test_plan.md |
 | 6C Explorer | done: offline, black and white, seven tabs | models/build_explorer.py, report/interactive/explorer.html |
 | 7 Report | done: one list of blocks rendered to Markdown and PDF; every number tagged to its source file; guards on the claims the text makes | models/build_report.py, models/report_render.py, report/Andosol_Isometric_Assessment.md and .pdf, report/summary.md |
-| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push approved and carried out the same day, D24; the built site tracked and deployments left to the owner, D25; a gate for deployments made from the repository, D26) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
+| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push approved and carried out the same day, D24; the built site tracked and deployments left to the owner, D25; a gate for deployments made from the repository, D26; commits under the owner's identity from D27) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
 | 8 Verify | done: pytest (mass balance, PHREEQC conservation, Method B factor, published numbers, Equation 4 identities, value-of-information rule, ten spot-checked report numbers, non-disclosure scan), DOI check | tests/, tools/check_dois.py, data/derived/pytest_summary.json, data/derived/doi_check.csv |
 
 ## D1. Scope of the second brief
@@ -241,4 +241,14 @@ What was tested, and what was not. The hosting tool's local build (`vercel build
 One commit under the owner's identity. Until D25 every commit carried a neutral author, set by an option on each commit command. The commit that put `site/` into git (D25) was made without that option and so carries the identity from the machine's git settings, the owner's name and e-mail address. It was pushed to the private repository before this was noticed. The address is the repository owner's own and the repository is private, but it contradicts what D24 says about the history, so it is recorded here. Taking it out again means rewriting a pushed commit (a forced push), which is the owner's decision and was not done. The neutral author is now set in this repository's own git settings, so a commit no longer depends on an option being typed.
 
 What the push of that commit showed. Vercel built it: a push whose commit author is the account's owner is accepted, whereas the push of D24, with the neutral author, was refused as blocked. The build stopped with the same Python error, because the gate was not in the repository yet, and the project's address kept answering HTTP 404. Had a top-level configuration served `site/` directly at that point, the push would have published the pages.
+
+## D27. Commits carry the owner's identity from here on (4 December 2026)
+
+Asked after D26 whether commits should carry their identity from now on, so that a push builds on Vercel by itself, the owner answered yes.
+
+- The neutral author is removed from this repository's git settings again. Commits take the identity from the machine's git settings, the owner's. Earlier commits keep the neutral author and are not rewritten, and the one commit of D26 that already carried the owner's identity stays as it is.
+- The owner's name and e-mail address are therefore in the history of the private repository from that commit on, by the owner's decision. They stay out of the files: `README.md`, the report, the site and the other tracked files name no person, account or address.
+- A push to `main` now starts a build on a hosting project connected to the repository, and Vercel accepts it. What such a build publishes is decided by the gate of D26. Before the first such push the settings of the project made by the import were read: the variable was not set and no Root Directory was set, so the build of that push can publish only the page that says the site is private.
+
+This changes D24's statement that every commit carries the same neutral author: true up to D24, not after.
 

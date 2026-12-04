@@ -20,8 +20,8 @@
 #
 # What is uploaded is always a copy placed in a temporary folder outside this repository. Inside a git repository
 # the hosting tool attaches the last commit's author to the deployment, and on the owner's plan Vercel blocks a
-# deployment whose commit author is not the account's owner (TEAM_ACCESS_REQUIRED). The commits here carry a
-# neutral author on purpose, so an upload from site/ itself is blocked. A blocked deployment serves nothing.
+# deployment whose commit author is not the account's owner (TEAM_ACCESS_REQUIRED). Commits made before
+# DECISIONS D27 carry a neutral author, so an upload from site/ itself was blocked then. A blocked deployment serves nothing.
 #
 # KEEP_LOG=1 keeps the hosting tool's raw answers of a successful run (they are always kept when a run fails).
 # VERCEL_BIN names the hosting tool if it is not to be fetched with npx.

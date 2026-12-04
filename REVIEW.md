@@ -351,6 +351,7 @@ The templates in `data/field/templates` take these data, and `run_all.py update`
   deployments. Nothing further was deployed, removed or changed on Vercel from here. A deployment made from the repository itself
   goes through a gate (D26): it serves one page saying that the site is private until the hosting project's owner
   confirms the login wall. One commit of that day carries the owner's identity instead of the neutral author (D26).
+  From D27 on, by the owner's decision, every new commit does.
 - **GitHub.** The request asked for a push to a new private repository and also said not to push anywhere, so the
   push was held (decision D23). The owner approved it on 4 December 2026 (decision D24). Checked before the push:
   `data/raw` is ignored by git; the non-disclosure scan passes, with no test skipped, on the tracked files, the git
