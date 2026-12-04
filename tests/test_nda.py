@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 FORBIDDEN = RAW / "private" / "forbidden_strings.txt"
 OXIDES = RAW / "local" / "quarry_oxides.txt"
-TEXT_SUFFIXES = {".md", ".py", ".csv", ".json", ".yaml", ".yml", ".txt", ".html", ".js", ".css", ".gitignore", ".cfg", ".toml", ".svg"}
+TEXT_SUFFIXES = {".md", ".py", ".csv", ".json", ".yaml", ".yml", ".txt", ".html", ".js", ".css", ".gitignore", ".cfg", ".toml", ".svg", ".sh"}
 
 
 def _candidate_files():

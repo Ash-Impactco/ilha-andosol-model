@@ -1,5 +1,7 @@
 #!/bin/sh
 # Deploy site/ to the private Vercel project "ilha-andosol-model" and check the login wall.
+# Since DECISIONS D25 the owner makes the deployments: run this only when the owner asks for it. A deployment made
+# from the repository itself (an import from GitHub) does not use this script; see tools/vercel_build.sh and D26.
 #
 #   tools/deploy_site.sh --first    one time only, before anything else. Vercel makes a project's FIRST deployment
 #                                   its production deployment, so this mode deploys one empty placeholder page
