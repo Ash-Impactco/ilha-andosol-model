@@ -1,0 +1,36 @@
+#!/bin/sh
+# Non-disclosure guard for pushes. git runs this with the remote's name and address before anything is sent.
+# A push goes ahead only if all three hold:
+#   1. the address is the private repository ilha-andosol-model on GitHub (no other remote is allowed);
+#   2. GitHub confirms, at that moment, that the repository is private (asked with the gh command;
+#      no clear answer means no push);
+#   3. the non-disclosure scan of tracked files, git history and the PDF passes with no test skipped
+#      (a skipped scan, for example on a clone without the private inputs in data/raw, is not a pass).
+# Install with:  cp tools/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+url="${2:-}"
+stop() {
+    echo "pre-push: $1" >&2
+    echo "pre-push: nothing was pushed." >&2
+    exit 1
+}
+case "$url" in
+    https://github.com/*/ilha-andosol-model | https://github.com/*/ilha-andosol-model.git) ;;
+    git@github.com:*/ilha-andosol-model | git@github.com:*/ilha-andosol-model.git) ;;
+    *) stop "this remote is not the private repository ilha-andosol-model" ;;
+esac
+slug=$(printf '%s\n' "$url" | sed -E 's#^https://github\.com/##; s#^git@github\.com:##; s#\.git$##')
+case "$slug" in
+    */*/* | /* | */) stop "this remote is not the private repository ilha-andosol-model" ;;
+esac
+private=$(gh repo view "$slug" --json isPrivate --jq .isPrivate 2>/dev/null) || private=""
+[ "$private" = "true" ] || stop "GitHub did not confirm that the repository is private (answer: '${private:-none}')"
+root=$(git rev-parse --show-toplevel) || stop "not inside the repository"
+py="$root/.venv/bin/python"
+[ -x "$py" ] || py=python3
+cd "$root" || stop "cannot enter the repository"
+out=$("$py" -m pytest -q -p no:cacheprovider -rs tests/test_nda.py 2>&1) ||
+    stop "the non-disclosure scan failed. Run: $py -m pytest -q tests/test_nda.py"
+case "$out" in
+    *skipped*) stop "the non-disclosure scan was skipped (private inputs missing in data/raw), which is not a pass" ;;
+esac
+exit 0

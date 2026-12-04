@@ -204,10 +204,22 @@ def test_no_forbidden_names_or_raw_values_in_pdf():
     assert not hits, "NDA check failed in PDF:\n" + "\n".join(hits)
 
 
-def test_raw_data_is_ignored_and_no_remote():
+ALLOWED_REMOTE = re.compile(r"^(https://github\.com/|git@github\.com:)[A-Za-z0-9_.-]+/ilha-andosol-model(\.git)?$")
+
+
+def test_raw_data_is_ignored_and_only_the_private_remote():
+    """data/raw stays out of git, and the only remote allowed is 'origin' at the private repository ilha-andosol-model.
+
+    Until 4 December 2026 no remote at all was allowed (DECISIONS.md, D24). Whether the repository is private cannot
+    be checked without the network: tools/pre-push asks GitHub before every push and refuses without a clear answer.
+    """
     r = subprocess.run(["git", "check-ignore", "-q", "data/raw/local/quarry_oxides.txt"], cwd=ROOT)
     assert r.returncode == 0, "data/raw is not gitignored"
     tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout
     assert "data/raw/" not in tracked
-    remotes = subprocess.run(["git", "remote"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    assert remotes == "", "a git remote is configured; this project must never be pushed"
+    listing = subprocess.run(["git", "remote", "-v"], cwd=ROOT, capture_output=True, text=True).stdout
+    for line in listing.splitlines():
+        name, url = line.split()[:2]
+        assert name == "origin" and ALLOWED_REMOTE.match(url), (
+            f"the git remote '{name}' is not the private repository ilha-andosol-model; "
+            "this project may be pushed there and nowhere else")
