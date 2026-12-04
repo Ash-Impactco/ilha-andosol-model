@@ -1,0 +1,11 @@
+parent,element,contrast_p05,contrast_p50,contrast_p95,p_above_5,p_below_1
+basaltic,Ti,0.9,1.2,1.6,0.0,0.13
+basaltic,Ca+Mg,1.6,2.3,3.9,0.01,0.0
+basaltic,Zr,0.7,1.0,1.3,0.0,0.57
+basaltic,Nb,0.6,0.9,1.4,0.0,0.62
+basaltic,Th,0.6,0.9,1.5,0.0,0.57
+trachytic,Ti,2.6,4.0,7.0,0.28,0.0
+trachytic,Ca+Mg,6.3,8.2,11.5,1.0,0.0
+trachytic,Zr,0.2,0.4,0.7,0.0,1.0
+trachytic,Nb,0.3,0.4,0.6,0.0,1.0
+trachytic,Th,0.2,0.3,0.5,0.0,1.0

@@ -1,0 +1,1201 @@
+layout,year,var_ratio,blocks,cores,test,response,contrast,power
+planned_5x4_80m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.06
+planned_5x4_80m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.97
+planned_5x4_80m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0525
+planned_5x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0325
+planned_5x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.485
+planned_5x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.96
+planned_5x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.71
+planned_5x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.99
+planned_5x4_80m,1,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.06
+planned_5x4_80m,1,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.08
+planned_5x4_80m,1,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0775
+planned_5x4_80m,1,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,1,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.05
+planned_5x4_80m,1,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0525
+planned_5x4_80m,1,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.06
+planned_5x4_80m,1,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,1,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.81
+planned_5x4_80m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.055
+planned_5x4_80m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.925
+planned_5x4_80m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0225
+planned_5x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.03
+planned_5x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.35
+planned_5x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.875
+planned_5x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.5975
+planned_5x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.9925
+planned_5x4_80m,1,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0575
+planned_5x4_80m,1,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0825
+planned_5x4_80m,1,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0825
+planned_5x4_80m,1,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,1,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0575
+planned_5x4_80m,1,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0925
+planned_5x4_80m,1,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0925
+planned_5x4_80m,1,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,1,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.7625
+planned_5x4_80m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0525
+planned_5x4_80m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.5775
+planned_5x4_80m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9975
+planned_5x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.025
+planned_5x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0375
+planned_5x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.1725
+planned_5x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.57
+planned_5x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.3975
+planned_5x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.9125
+planned_5x4_80m,1,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.05
+planned_5x4_80m,1,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1575
+planned_5x4_80m,1,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.14
+planned_5x4_80m,1,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,1,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.06
+planned_5x4_80m,1,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.185
+planned_5x4_80m,1,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.185
+planned_5x4_80m,1,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,1,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.5675
+planned_5x4_80m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.07
+planned_5x4_80m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.035
+planned_5x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0325
+planned_5x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9775
+planned_5x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9975
+planned_5x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,3,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.045
+planned_5x4_80m,3,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.06
+planned_5x4_80m,3,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.06
+planned_5x4_80m,3,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,3,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.07
+planned_5x4_80m,3,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0575
+planned_5x4_80m,3,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0725
+planned_5x4_80m,3,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,3,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9975
+planned_5x4_80m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.04
+planned_5x4_80m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.04
+planned_5x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0275
+planned_5x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9425
+planned_5x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+planned_5x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,3,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0575
+planned_5x4_80m,3,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.11
+planned_5x4_80m,3,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0975
+planned_5x4_80m,3,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,3,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0575
+planned_5x4_80m,3,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1025
+planned_5x4_80m,3,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1025
+planned_5x4_80m,3,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,3,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9725
+planned_5x4_80m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.045
+planned_5x4_80m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0325
+planned_5x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.02
+planned_5x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.7775
+planned_5x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9725
+planned_5x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,3,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.055
+planned_5x4_80m,3,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.18
+planned_5x4_80m,3,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.16
+planned_5x4_80m,3,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,3,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0325
+planned_5x4_80m,3,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.16
+planned_5x4_80m,3,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1625
+planned_5x4_80m,3,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,3,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.8675
+planned_5x4_80m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0575
+planned_5x4_80m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0225
+planned_5x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0225
+planned_5x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9725
+planned_5x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+planned_5x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,5,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+planned_5x4_80m,5,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.055
+planned_5x4_80m,5,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.045
+planned_5x4_80m,5,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,5,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0475
+planned_5x4_80m,5,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.055
+planned_5x4_80m,5,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0575
+planned_5x4_80m,5,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,5,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+planned_5x4_80m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.055
+planned_5x4_80m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0425
+planned_5x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.025
+planned_5x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.99
+planned_5x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+planned_5x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,5,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.055
+planned_5x4_80m,5,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.105
+planned_5x4_80m,5,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0925
+planned_5x4_80m,5,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,5,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.045
+planned_5x4_80m,5,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0825
+planned_5x4_80m,5,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0775
+planned_5x4_80m,5,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,5,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+planned_5x4_80m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.06
+planned_5x4_80m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0375
+planned_5x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0225
+planned_5x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9575
+planned_5x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9975
+planned_5x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,5,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0575
+planned_5x4_80m,5,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1925
+planned_5x4_80m,5,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.19
+planned_5x4_80m,5,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,5,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.045
+planned_5x4_80m,5,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1725
+planned_5x4_80m,5,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1625
+planned_5x4_80m,5,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,5,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+planned_5x4_80m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0675
+planned_5x4_80m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.055
+planned_5x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.035
+planned_5x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+planned_5x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+planned_5x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,10,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0675
+planned_5x4_80m,10,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0925
+planned_5x4_80m,10,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0975
+planned_5x4_80m,10,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,10,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.05
+planned_5x4_80m,10,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.06
+planned_5x4_80m,10,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0575
+planned_5x4_80m,10,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,10,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+planned_5x4_80m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.045
+planned_5x4_80m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0275
+planned_5x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0275
+planned_5x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+planned_5x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+planned_5x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,10,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.065
+planned_5x4_80m,10,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0825
+planned_5x4_80m,10,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0925
+planned_5x4_80m,10,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,10,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0375
+planned_5x4_80m,10,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1125
+planned_5x4_80m,10,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1025
+planned_5x4_80m,10,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,10,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+planned_5x4_80m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0575
+planned_5x4_80m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+planned_5x4_80m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+planned_5x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0225
+planned_5x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.035
+planned_5x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+planned_5x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+planned_5x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+planned_5x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+planned_5x4_80m,10,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.04
+planned_5x4_80m,10,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1425
+planned_5x4_80m,10,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.135
+planned_5x4_80m,10,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+planned_5x4_80m,10,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0575
+planned_5x4_80m,10,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.215
+planned_5x4_80m,10,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.2075
+planned_5x4_80m,10,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+planned_5x4_80m,10,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+fits_10ha_4x3_80m,1,0.05,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.065
+fits_10ha_4x3_80m,1,0.05,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.73
+fits_10ha_4x3_80m,1,0.05,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.99
+fits_10ha_4x3_80m,1,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.035
+fits_10ha_4x3_80m,1,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0325
+fits_10ha_4x3_80m,1,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.3275
+fits_10ha_4x3_80m,1,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.8025
+fits_10ha_4x3_80m,1,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.435
+fits_10ha_4x3_80m,1,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.9275
+fits_10ha_4x3_80m,1,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.05
+fits_10ha_4x3_80m,1,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0625
+fits_10ha_4x3_80m,1,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0625
+fits_10ha_4x3_80m,1,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,1,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0375
+fits_10ha_4x3_80m,1,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0775
+fits_10ha_4x3_80m,1,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0625
+fits_10ha_4x3_80m,1,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,1,0.05,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.3425
+fits_10ha_4x3_80m,1,0.25,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0375
+fits_10ha_4x3_80m,1,0.25,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.5625
+fits_10ha_4x3_80m,1,0.25,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.96
+fits_10ha_4x3_80m,1,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0425
+fits_10ha_4x3_80m,1,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.02
+fits_10ha_4x3_80m,1,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.2625
+fits_10ha_4x3_80m,1,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.6125
+fits_10ha_4x3_80m,1,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.41
+fits_10ha_4x3_80m,1,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.8725
+fits_10ha_4x3_80m,1,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0325
+fits_10ha_4x3_80m,1,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1125
+fits_10ha_4x3_80m,1,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1025
+fits_10ha_4x3_80m,1,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,1,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.04
+fits_10ha_4x3_80m,1,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0825
+fits_10ha_4x3_80m,1,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0975
+fits_10ha_4x3_80m,1,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,1,0.25,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.27
+fits_10ha_4x3_80m,1,1.0,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.055
+fits_10ha_4x3_80m,1,1.0,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.3175
+fits_10ha_4x3_80m,1,1.0,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.87
+fits_10ha_4x3_80m,1,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0225
+fits_10ha_4x3_80m,1,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.02
+fits_10ha_4x3_80m,1,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.16
+fits_10ha_4x3_80m,1,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.39
+fits_10ha_4x3_80m,1,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.31
+fits_10ha_4x3_80m,1,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.7175
+fits_10ha_4x3_80m,1,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+fits_10ha_4x3_80m,1,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1625
+fits_10ha_4x3_80m,1,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.155
+fits_10ha_4x3_80m,1,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,1,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.05
+fits_10ha_4x3_80m,1,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.165
+fits_10ha_4x3_80m,1,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.165
+fits_10ha_4x3_80m,1,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,1,1.0,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.205
+fits_10ha_4x3_80m,3,0.05,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.055
+fits_10ha_4x3_80m,3,0.05,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.9875
+fits_10ha_4x3_80m,3,0.05,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.99
+fits_10ha_4x3_80m,3,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.03
+fits_10ha_4x3_80m,3,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0325
+fits_10ha_4x3_80m,3,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.8475
+fits_10ha_4x3_80m,3,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,3,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9475
+fits_10ha_4x3_80m,3,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,3,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.06
+fits_10ha_4x3_80m,3,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.09
+fits_10ha_4x3_80m,3,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0775
+fits_10ha_4x3_80m,3,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,3,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0575
+fits_10ha_4x3_80m,3,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0675
+fits_10ha_4x3_80m,3,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.065
+fits_10ha_4x3_80m,3,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,3,0.05,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.755
+fits_10ha_4x3_80m,3,0.25,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0575
+fits_10ha_4x3_80m,3,0.25,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.97
+fits_10ha_4x3_80m,3,0.25,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9875
+fits_10ha_4x3_80m,3,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0375
+fits_10ha_4x3_80m,3,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.02
+fits_10ha_4x3_80m,3,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.7525
+fits_10ha_4x3_80m,3,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,3,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9225
+fits_10ha_4x3_80m,3,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,3,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0375
+fits_10ha_4x3_80m,3,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0925
+fits_10ha_4x3_80m,3,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0875
+fits_10ha_4x3_80m,3,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,3,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0525
+fits_10ha_4x3_80m,3,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.12
+fits_10ha_4x3_80m,3,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1
+fits_10ha_4x3_80m,3,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,3,0.25,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.6275
+fits_10ha_4x3_80m,3,1.0,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0475
+fits_10ha_4x3_80m,3,1.0,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.88
+fits_10ha_4x3_80m,3,1.0,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9675
+fits_10ha_4x3_80m,3,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.015
+fits_10ha_4x3_80m,3,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0125
+fits_10ha_4x3_80m,3,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.6
+fits_10ha_4x3_80m,3,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.995
+fits_10ha_4x3_80m,3,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.8375
+fits_10ha_4x3_80m,3,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.9975
+fits_10ha_4x3_80m,3,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0375
+fits_10ha_4x3_80m,3,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.16
+fits_10ha_4x3_80m,3,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1425
+fits_10ha_4x3_80m,3,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,3,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0425
+fits_10ha_4x3_80m,3,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.155
+fits_10ha_4x3_80m,3,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1625
+fits_10ha_4x3_80m,3,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,3,1.0,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.3725
+fits_10ha_4x3_80m,5,0.05,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.07
+fits_10ha_4x3_80m,5,0.05,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+fits_10ha_4x3_80m,5,0.05,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9975
+fits_10ha_4x3_80m,5,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.04
+fits_10ha_4x3_80m,5,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.03
+fits_10ha_4x3_80m,5,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.895
+fits_10ha_4x3_80m,5,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,5,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.995
+fits_10ha_4x3_80m,5,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,5,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0525
+fits_10ha_4x3_80m,5,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.06
+fits_10ha_4x3_80m,5,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0475
+fits_10ha_4x3_80m,5,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,5,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.06
+fits_10ha_4x3_80m,5,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0525
+fits_10ha_4x3_80m,5,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.06
+fits_10ha_4x3_80m,5,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,5,0.05,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9675
+fits_10ha_4x3_80m,5,0.25,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.06
+fits_10ha_4x3_80m,5,0.25,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+fits_10ha_4x3_80m,5,0.25,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9925
+fits_10ha_4x3_80m,5,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0325
+fits_10ha_4x3_80m,5,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.025
+fits_10ha_4x3_80m,5,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.8875
+fits_10ha_4x3_80m,5,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,5,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.995
+fits_10ha_4x3_80m,5,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,5,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.045
+fits_10ha_4x3_80m,5,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0775
+fits_10ha_4x3_80m,5,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0775
+fits_10ha_4x3_80m,5,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,5,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.055
+fits_10ha_4x3_80m,5,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0725
+fits_10ha_4x3_80m,5,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.075
+fits_10ha_4x3_80m,5,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,5,0.25,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.895
+fits_10ha_4x3_80m,5,1.0,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0425
+fits_10ha_4x3_80m,5,1.0,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+fits_10ha_4x3_80m,5,1.0,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.975
+fits_10ha_4x3_80m,5,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0175
+fits_10ha_4x3_80m,5,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0225
+fits_10ha_4x3_80m,5,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.75
+fits_10ha_4x3_80m,5,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,5,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.97
+fits_10ha_4x3_80m,5,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,5,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.03
+fits_10ha_4x3_80m,5,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.14
+fits_10ha_4x3_80m,5,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.135
+fits_10ha_4x3_80m,5,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,5,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.04
+fits_10ha_4x3_80m,5,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.155
+fits_10ha_4x3_80m,5,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.155
+fits_10ha_4x3_80m,5,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,5,1.0,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.705
+fits_10ha_4x3_80m,10,0.05,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0475
+fits_10ha_4x3_80m,10,0.05,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.9975
+fits_10ha_4x3_80m,10,0.05,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9875
+fits_10ha_4x3_80m,10,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0225
+fits_10ha_4x3_80m,10,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.035
+fits_10ha_4x3_80m,10,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9825
+fits_10ha_4x3_80m,10,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,10,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.995
+fits_10ha_4x3_80m,10,0.05,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,10,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+fits_10ha_4x3_80m,10,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0525
+fits_10ha_4x3_80m,10,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0525
+fits_10ha_4x3_80m,10,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,10,0.05,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0525
+fits_10ha_4x3_80m,10,0.05,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.08
+fits_10ha_4x3_80m,10,0.05,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0675
+fits_10ha_4x3_80m,10,0.05,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,10,0.05,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9875
+fits_10ha_4x3_80m,10,0.25,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0375
+fits_10ha_4x3_80m,10,0.25,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+fits_10ha_4x3_80m,10,0.25,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9925
+fits_10ha_4x3_80m,10,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0225
+fits_10ha_4x3_80m,10,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0175
+fits_10ha_4x3_80m,10,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.99
+fits_10ha_4x3_80m,10,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,10,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9975
+fits_10ha_4x3_80m,10,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,10,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.055
+fits_10ha_4x3_80m,10,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1025
+fits_10ha_4x3_80m,10,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.105
+fits_10ha_4x3_80m,10,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,10,0.25,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.055
+fits_10ha_4x3_80m,10,0.25,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1175
+fits_10ha_4x3_80m,10,0.25,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.095
+fits_10ha_4x3_80m,10,0.25,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,10,0.25,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.955
+fits_10ha_4x3_80m,10,1.0,3,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.065
+fits_10ha_4x3_80m,10,1.0,3,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+fits_10ha_4x3_80m,10,1.0,3,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.995
+fits_10ha_4x3_80m,10,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.03
+fits_10ha_4x3_80m,10,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.04
+fits_10ha_4x3_80m,10,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9875
+fits_10ha_4x3_80m,10,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+fits_10ha_4x3_80m,10,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+fits_10ha_4x3_80m,10,1.0,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+fits_10ha_4x3_80m,10,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0575
+fits_10ha_4x3_80m,10,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1525
+fits_10ha_4x3_80m,10,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.145
+fits_10ha_4x3_80m,10,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+fits_10ha_4x3_80m,10,1.0,3,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.055
+fits_10ha_4x3_80m,10,1.0,3,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1925
+fits_10ha_4x3_80m,10,1.0,3,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1775
+fits_10ha_4x3_80m,10,1.0,3,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0
+fits_10ha_4x3_80m,10,1.0,3,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.7825
+earlier_rates_4x4_80m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0575
+earlier_rates_4x4_80m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.6825
+earlier_rates_4x4_80m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.97
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.0125
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.015
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.01
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.175
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.4
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,0.795
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.28
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.7125
+earlier_rates_4x4_80m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,0.9925
+earlier_rates_4x4_80m,1,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.06
+earlier_rates_4x4_80m,1,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.0675
+earlier_rates_4x4_80m,1,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.0575
+earlier_rates_4x4_80m,1,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,1,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.05
+earlier_rates_4x4_80m,1,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.06
+earlier_rates_4x4_80m,1,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0525
+earlier_rates_4x4_80m,1,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,1,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.0425
+earlier_rates_4x4_80m,1,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.0525
+earlier_rates_4x4_80m,1,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.05
+earlier_rates_4x4_80m,1,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,1,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.3
+earlier_rates_4x4_80m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.055
+earlier_rates_4x4_80m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.53
+earlier_rates_4x4_80m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9075
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.02
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.015
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.015
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.13
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.265
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,0.6625
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.2775
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.5825
+earlier_rates_4x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,0.9625
+earlier_rates_4x4_80m,1,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.04
+earlier_rates_4x4_80m,1,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.075
+earlier_rates_4x4_80m,1,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.0575
+earlier_rates_4x4_80m,1,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,1,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.06
+earlier_rates_4x4_80m,1,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1025
+earlier_rates_4x4_80m,1,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0975
+earlier_rates_4x4_80m,1,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,1,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.055
+earlier_rates_4x4_80m,1,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.1075
+earlier_rates_4x4_80m,1,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.0975
+earlier_rates_4x4_80m,1,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,1,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.325
+earlier_rates_4x4_80m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0725
+earlier_rates_4x4_80m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.2725
+earlier_rates_4x4_80m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.62
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.0175
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.02
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0175
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.09
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.1325
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,0.3225
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.1475
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.335
+earlier_rates_4x4_80m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,0.775
+earlier_rates_4x4_80m,1,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.0475
+earlier_rates_4x4_80m,1,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.1775
+earlier_rates_4x4_80m,1,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.165
+earlier_rates_4x4_80m,1,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,1,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+earlier_rates_4x4_80m,1,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.185
+earlier_rates_4x4_80m,1,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.175
+earlier_rates_4x4_80m,1,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,1,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.07
+earlier_rates_4x4_80m,1,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.2
+earlier_rates_4x4_80m,1,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.185
+earlier_rates_4x4_80m,1,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,1,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.2175
+earlier_rates_4x4_80m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.04
+earlier_rates_4x4_80m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.015
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0125
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.015
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.5825
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.925
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.7525
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.99
+earlier_rates_4x4_80m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,3,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.04
+earlier_rates_4x4_80m,3,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.075
+earlier_rates_4x4_80m,3,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.0525
+earlier_rates_4x4_80m,3,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,3,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0425
+earlier_rates_4x4_80m,3,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.075
+earlier_rates_4x4_80m,3,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0875
+earlier_rates_4x4_80m,3,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,3,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.06
+earlier_rates_4x4_80m,3,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.0425
+earlier_rates_4x4_80m,3,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.045
+earlier_rates_4x4_80m,3,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,3,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.55
+earlier_rates_4x4_80m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0675
+earlier_rates_4x4_80m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.01
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0175
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0075
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.435
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.88
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.7325
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9825
+earlier_rates_4x4_80m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,3,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.055
+earlier_rates_4x4_80m,3,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.0925
+earlier_rates_4x4_80m,3,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.0725
+earlier_rates_4x4_80m,3,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,3,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.04
+earlier_rates_4x4_80m,3,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.11
+earlier_rates_4x4_80m,3,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1025
+earlier_rates_4x4_80m,3,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,3,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.045
+earlier_rates_4x4_80m,3,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.1025
+earlier_rates_4x4_80m,3,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.095
+earlier_rates_4x4_80m,3,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,3,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.5325
+earlier_rates_4x4_80m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0625
+earlier_rates_4x4_80m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.9425
+earlier_rates_4x4_80m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9875
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.0075
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.01
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0175
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.24
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.6575
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,0.98
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.535
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.93
+earlier_rates_4x4_80m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,3,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.0525
+earlier_rates_4x4_80m,3,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.145
+earlier_rates_4x4_80m,3,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.15
+earlier_rates_4x4_80m,3,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,3,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0625
+earlier_rates_4x4_80m,3,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1725
+earlier_rates_4x4_80m,3,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.17
+earlier_rates_4x4_80m,3,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,3,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.0475
+earlier_rates_4x4_80m,3,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.1375
+earlier_rates_4x4_80m,3,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.135
+earlier_rates_4x4_80m,3,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,3,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.44
+earlier_rates_4x4_80m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.045
+earlier_rates_4x4_80m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.01
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0125
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0125
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.6575
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.965
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.9075
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9975
+earlier_rates_4x4_80m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,5,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.04
+earlier_rates_4x4_80m,5,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.0475
+earlier_rates_4x4_80m,5,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.05
+earlier_rates_4x4_80m,5,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,5,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.06
+earlier_rates_4x4_80m,5,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.06
+earlier_rates_4x4_80m,5,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0725
+earlier_rates_4x4_80m,5,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,5,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.065
+earlier_rates_4x4_80m,5,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.08
+earlier_rates_4x4_80m,5,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.08
+earlier_rates_4x4_80m,5,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,5,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9675
+earlier_rates_4x4_80m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.065
+earlier_rates_4x4_80m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.02
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.015
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.01
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.5925
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9375
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.845
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.995
+earlier_rates_4x4_80m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,5,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.045
+earlier_rates_4x4_80m,5,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.0925
+earlier_rates_4x4_80m,5,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.095
+earlier_rates_4x4_80m,5,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,5,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.045
+earlier_rates_4x4_80m,5,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0925
+earlier_rates_4x4_80m,5,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.09
+earlier_rates_4x4_80m,5,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,5,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.0525
+earlier_rates_4x4_80m,5,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.1225
+earlier_rates_4x4_80m,5,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.105
+earlier_rates_4x4_80m,5,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,5,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.93
+earlier_rates_4x4_80m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0475
+earlier_rates_4x4_80m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9975
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.015
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0125
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0125
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.49
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.89
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.775
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.99
+earlier_rates_4x4_80m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,5,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.055
+earlier_rates_4x4_80m,5,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.1775
+earlier_rates_4x4_80m,5,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.1625
+earlier_rates_4x4_80m,5,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,5,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+earlier_rates_4x4_80m,5,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1625
+earlier_rates_4x4_80m,5,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1525
+earlier_rates_4x4_80m,5,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,5,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.0475
+earlier_rates_4x4_80m,5,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.1725
+earlier_rates_4x4_80m,5,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.1525
+earlier_rates_4x4_80m,5,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,5,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.78
+earlier_rates_4x4_80m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0475
+earlier_rates_4x4_80m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.015
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0125
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0125
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.9325
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.9925
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+earlier_rates_4x4_80m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,10,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.055
+earlier_rates_4x4_80m,10,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.0625
+earlier_rates_4x4_80m,10,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.055
+earlier_rates_4x4_80m,10,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,10,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+earlier_rates_4x4_80m,10,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0625
+earlier_rates_4x4_80m,10,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.065
+earlier_rates_4x4_80m,10,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,10,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.0475
+earlier_rates_4x4_80m,10,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.065
+earlier_rates_4x4_80m,10,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.0525
+earlier_rates_4x4_80m,10,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,10,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.995
+earlier_rates_4x4_80m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.035
+earlier_rates_4x4_80m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.0075
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.01
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0075
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.9125
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.985
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+earlier_rates_4x4_80m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,10,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.0425
+earlier_rates_4x4_80m,10,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.09
+earlier_rates_4x4_80m,10,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.08
+earlier_rates_4x4_80m,10,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,10,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.06
+earlier_rates_4x4_80m,10,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0975
+earlier_rates_4x4_80m,10,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.095
+earlier_rates_4x4_80m,10,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,10,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.0475
+earlier_rates_4x4_80m,10,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.1025
+earlier_rates_4x4_80m,10,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.0875
+earlier_rates_4x4_80m,10,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,10,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9775
+earlier_rates_4x4_80m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0425
+earlier_rates_4x4_80m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+earlier_rates_4x4_80m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_20,0.0125
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.02
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_80,0.0125
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_20,0.835
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9975
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_80,1.0
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_20,0.9275
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+earlier_rates_4x4_80m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_80,1.0
+earlier_rates_4x4_80m,10,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_20,0.0475
+earlier_rates_4x4_80m,10,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_20,0.1675
+earlier_rates_4x4_80m,10,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_20,0.15
+earlier_rates_4x4_80m,10,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_20,0.0
+earlier_rates_4x4_80m,10,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0575
+earlier_rates_4x4_80m,10,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.15
+earlier_rates_4x4_80m,10,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.16
+earlier_rates_4x4_80m,10,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+earlier_rates_4x4_80m,10,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_80,0.0375
+earlier_rates_4x4_80m,10,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_80,0.1325
+earlier_rates_4x4_80m,10,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_80,0.1375
+earlier_rates_4x4_80m,10,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_80,0.0
+earlier_rates_4x4_80m,10,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.8275
+small_plots_5x6_48m,1,0.05,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0375
+small_plots_5x6_48m,1,0.05,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,1,0.05,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,1,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.025
+small_plots_5x6_48m,1,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.035
+small_plots_5x6_48m,1,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.6525
+small_plots_5x6_48m,1,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,1,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.88
+small_plots_5x6_48m,1,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,1,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0675
+small_plots_5x6_48m,1,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0525
+small_plots_5x6_48m,1,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0575
+small_plots_5x6_48m,1,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0575
+small_plots_5x6_48m,1,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.055
+small_plots_5x6_48m,1,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.065
+small_plots_5x6_48m,1,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0675
+small_plots_5x6_48m,1,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0575
+small_plots_5x6_48m,1,0.05,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,1,0.25,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.055
+small_plots_5x6_48m,1,0.25,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.995
+small_plots_5x6_48m,1,0.25,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,1,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.035
+small_plots_5x6_48m,1,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0275
+small_plots_5x6_48m,1,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.5225
+small_plots_5x6_48m,1,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.97
+small_plots_5x6_48m,1,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.8475
+small_plots_5x6_48m,1,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,1,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.05
+small_plots_5x6_48m,1,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1
+small_plots_5x6_48m,1,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.09
+small_plots_5x6_48m,1,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.06
+small_plots_5x6_48m,1,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0475
+small_plots_5x6_48m,1,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0725
+small_plots_5x6_48m,1,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0775
+small_plots_5x6_48m,1,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.05
+small_plots_5x6_48m,1,0.25,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,1,1.0,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.05
+small_plots_5x6_48m,1,1.0,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.8875
+small_plots_5x6_48m,1,1.0,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,1,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0225
+small_plots_5x6_48m,1,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0375
+small_plots_5x6_48m,1,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.28
+small_plots_5x6_48m,1,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,0.775
+small_plots_5x6_48m,1,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.5875
+small_plots_5x6_48m,1,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,0.98
+small_plots_5x6_48m,1,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0325
+small_plots_5x6_48m,1,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1275
+small_plots_5x6_48m,1,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.125
+small_plots_5x6_48m,1,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0325
+small_plots_5x6_48m,1,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.065
+small_plots_5x6_48m,1,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1825
+small_plots_5x6_48m,1,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.165
+small_plots_5x6_48m,1,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.06
+small_plots_5x6_48m,1,1.0,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.985
+small_plots_5x6_48m,3,0.05,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.045
+small_plots_5x6_48m,3,0.05,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,3,0.05,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,3,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.04
+small_plots_5x6_48m,3,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0325
+small_plots_5x6_48m,3,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+small_plots_5x6_48m,3,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,3,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,3,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,3,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0675
+small_plots_5x6_48m,3,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0625
+small_plots_5x6_48m,3,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.065
+small_plots_5x6_48m,3,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0575
+small_plots_5x6_48m,3,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0375
+small_plots_5x6_48m,3,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.075
+small_plots_5x6_48m,3,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0675
+small_plots_5x6_48m,3,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0375
+small_plots_5x6_48m,3,0.05,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,3,0.25,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0425
+small_plots_5x6_48m,3,0.25,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,3,0.25,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,3,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.025
+small_plots_5x6_48m,3,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0225
+small_plots_5x6_48m,3,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.995
+small_plots_5x6_48m,3,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,3,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,3,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,3,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+small_plots_5x6_48m,3,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.09
+small_plots_5x6_48m,3,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0775
+small_plots_5x6_48m,3,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0375
+small_plots_5x6_48m,3,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.05
+small_plots_5x6_48m,3,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0925
+small_plots_5x6_48m,3,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.075
+small_plots_5x6_48m,3,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0475
+small_plots_5x6_48m,3,0.25,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,3,1.0,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0475
+small_plots_5x6_48m,3,1.0,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,3,1.0,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,3,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0325
+small_plots_5x6_48m,3,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.015
+small_plots_5x6_48m,3,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9125
+small_plots_5x6_48m,3,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,3,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,3,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,3,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0375
+small_plots_5x6_48m,3,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1375
+small_plots_5x6_48m,3,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1475
+small_plots_5x6_48m,3,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0425
+small_plots_5x6_48m,3,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.055
+small_plots_5x6_48m,3,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1375
+small_plots_5x6_48m,3,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1375
+small_plots_5x6_48m,3,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.06
+small_plots_5x6_48m,3,1.0,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,5,0.05,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.045
+small_plots_5x6_48m,5,0.05,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,5,0.05,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,5,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.05
+small_plots_5x6_48m,5,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0275
+small_plots_5x6_48m,5,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+small_plots_5x6_48m,5,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,5,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,5,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,5,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0525
+small_plots_5x6_48m,5,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0725
+small_plots_5x6_48m,5,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0675
+small_plots_5x6_48m,5,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0525
+small_plots_5x6_48m,5,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.055
+small_plots_5x6_48m,5,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.05
+small_plots_5x6_48m,5,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0525
+small_plots_5x6_48m,5,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.055
+small_plots_5x6_48m,5,0.05,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,5,0.25,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0575
+small_plots_5x6_48m,5,0.25,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,5,0.25,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,5,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.04
+small_plots_5x6_48m,5,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0225
+small_plots_5x6_48m,5,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+small_plots_5x6_48m,5,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,5,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,5,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,5,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.06
+small_plots_5x6_48m,5,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.12
+small_plots_5x6_48m,5,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1025
+small_plots_5x6_48m,5,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.05
+small_plots_5x6_48m,5,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.035
+small_plots_5x6_48m,5,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0875
+small_plots_5x6_48m,5,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1
+small_plots_5x6_48m,5,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0375
+small_plots_5x6_48m,5,0.25,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,5,1.0,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.04
+small_plots_5x6_48m,5,1.0,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,5,1.0,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,5,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.02
+small_plots_5x6_48m,5,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.02
+small_plots_5x6_48m,5,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.995
+small_plots_5x6_48m,5,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,5,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,5,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,5,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0275
+small_plots_5x6_48m,5,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.135
+small_plots_5x6_48m,5,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1325
+small_plots_5x6_48m,5,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.04
+small_plots_5x6_48m,5,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0575
+small_plots_5x6_48m,5,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.19
+small_plots_5x6_48m,5,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1675
+small_plots_5x6_48m,5,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.05
+small_plots_5x6_48m,5,1.0,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,10,0.05,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0575
+small_plots_5x6_48m,10,0.05,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,10,0.05,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,10,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0325
+small_plots_5x6_48m,10,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0375
+small_plots_5x6_48m,10,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+small_plots_5x6_48m,10,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,10,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,10,0.05,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,10,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.045
+small_plots_5x6_48m,10,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0625
+small_plots_5x6_48m,10,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0575
+small_plots_5x6_48m,10,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0375
+small_plots_5x6_48m,10,0.05,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0725
+small_plots_5x6_48m,10,0.05,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.07
+small_plots_5x6_48m,10,0.05,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.0725
+small_plots_5x6_48m,10,0.05,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.0525
+small_plots_5x6_48m,10,0.05,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,10,0.25,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.045
+small_plots_5x6_48m,10,0.25,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,10,0.25,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,10,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.03
+small_plots_5x6_48m,10,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.0225
+small_plots_5x6_48m,10,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+small_plots_5x6_48m,10,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,10,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,10,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,10,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0675
+small_plots_5x6_48m,10,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1125
+small_plots_5x6_48m,10,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.11
+small_plots_5x6_48m,10,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.06
+small_plots_5x6_48m,10,0.25,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.0575
+small_plots_5x6_48m,10,0.25,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.0975
+small_plots_5x6_48m,10,0.25,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.1
+small_plots_5x6_48m,10,0.25,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.045
+small_plots_5x6_48m,10,0.25,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+small_plots_5x6_48m,10,1.0,6,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.04
+small_plots_5x6_48m,10,1.0,6,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+small_plots_5x6_48m,10,1.0,6,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+small_plots_5x6_48m,10,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0275
+small_plots_5x6_48m,10,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_100,0.025
+small_plots_5x6_48m,10,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+small_plots_5x6_48m,10,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_100,1.0
+small_plots_5x6_48m,10,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+small_plots_5x6_48m,10,1.0,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_100,1.0
+small_plots_5x6_48m,10,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0475
+small_plots_5x6_48m,10,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.18
+small_plots_5x6_48m,10,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.1725
+small_plots_5x6_48m,10,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0475
+small_plots_5x6_48m,10,1.0,6,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_100,0.055
+small_plots_5x6_48m,10,1.0,6,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_100,0.1825
+small_plots_5x6_48m,10,1.0,6,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_100,0.16
+small_plots_5x6_48m,10,1.0,6,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_100,0.055
+small_plots_5x6_48m,10,1.0,6,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,1.0
+biochar_2x2_4blocks_48m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.05
+biochar_2x2_4blocks_48m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.78
+biochar_2x2_4blocks_48m,1,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9975
+biochar_2x2_4blocks_48m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0325
+biochar_2x2_4blocks_48m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.0375
+biochar_2x2_4blocks_48m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.4625
+biochar_2x2_4blocks_48m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,0.9475
+biochar_2x2_4blocks_48m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.7575
+biochar_2x2_4blocks_48m,1,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,1,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0425
+biochar_2x2_4blocks_48m,1,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.065
+biochar_2x2_4blocks_48m,1,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.055
+biochar_2x2_4blocks_48m,1,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,1,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.055
+biochar_2x2_4blocks_48m,1,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.0725
+biochar_2x2_4blocks_48m,1,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.0575
+biochar_2x2_4blocks_48m,1,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,1,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.46
+biochar_2x2_4blocks_48m,1,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.04
+biochar_2x2_4blocks_48m,1,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.0875
+biochar_2x2_4blocks_48m,1,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.065
+biochar_2x2_4blocks_48m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.05
+biochar_2x2_4blocks_48m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.6125
+biochar_2x2_4blocks_48m,1,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.995
+biochar_2x2_4blocks_48m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.015
+biochar_2x2_4blocks_48m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.0225
+biochar_2x2_4blocks_48m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.3625
+biochar_2x2_4blocks_48m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,0.8575
+biochar_2x2_4blocks_48m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.6425
+biochar_2x2_4blocks_48m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,1,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0275
+biochar_2x2_4blocks_48m,1,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.09
+biochar_2x2_4blocks_48m,1,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0875
+biochar_2x2_4blocks_48m,1,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,1,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.0575
+biochar_2x2_4blocks_48m,1,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.1175
+biochar_2x2_4blocks_48m,1,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.11
+biochar_2x2_4blocks_48m,1,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,1,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.3775
+biochar_2x2_4blocks_48m,1,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.04
+biochar_2x2_4blocks_48m,1,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.08
+biochar_2x2_4blocks_48m,1,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.055
+biochar_2x2_4blocks_48m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.065
+biochar_2x2_4blocks_48m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.3375
+biochar_2x2_4blocks_48m,1,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.85
+biochar_2x2_4blocks_48m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0325
+biochar_2x2_4blocks_48m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.025
+biochar_2x2_4blocks_48m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.2025
+biochar_2x2_4blocks_48m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,0.575
+biochar_2x2_4blocks_48m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.4025
+biochar_2x2_4blocks_48m,1,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,0.9775
+biochar_2x2_4blocks_48m,1,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.045
+biochar_2x2_4blocks_48m,1,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1625
+biochar_2x2_4blocks_48m,1,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.165
+biochar_2x2_4blocks_48m,1,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,1,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.065
+biochar_2x2_4blocks_48m,1,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.14
+biochar_2x2_4blocks_48m,1,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.14
+biochar_2x2_4blocks_48m,1,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,1,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.3325
+biochar_2x2_4blocks_48m,1,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.06
+biochar_2x2_4blocks_48m,1,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.0925
+biochar_2x2_4blocks_48m,1,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.055
+biochar_2x2_4blocks_48m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.05
+biochar_2x2_4blocks_48m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.9975
+biochar_2x2_4blocks_48m,3,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.03
+biochar_2x2_4blocks_48m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.035
+biochar_2x2_4blocks_48m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9775
+biochar_2x2_4blocks_48m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9975
+biochar_2x2_4blocks_48m,3,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,3,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0575
+biochar_2x2_4blocks_48m,3,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0525
+biochar_2x2_4blocks_48m,3,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0525
+biochar_2x2_4blocks_48m,3,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,3,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.065
+biochar_2x2_4blocks_48m,3,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.0775
+biochar_2x2_4blocks_48m,3,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.085
+biochar_2x2_4blocks_48m,3,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,3,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.655
+biochar_2x2_4blocks_48m,3,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.0375
+biochar_2x2_4blocks_48m,3,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.205
+biochar_2x2_4blocks_48m,3,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.07
+biochar_2x2_4blocks_48m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.06
+biochar_2x2_4blocks_48m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.99
+biochar_2x2_4blocks_48m,3,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0425
+biochar_2x2_4blocks_48m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.025
+biochar_2x2_4blocks_48m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.955
+biochar_2x2_4blocks_48m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+biochar_2x2_4blocks_48m,3,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,3,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.05
+biochar_2x2_4blocks_48m,3,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0925
+biochar_2x2_4blocks_48m,3,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.095
+biochar_2x2_4blocks_48m,3,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,3,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.05
+biochar_2x2_4blocks_48m,3,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.1
+biochar_2x2_4blocks_48m,3,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.105
+biochar_2x2_4blocks_48m,3,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,3,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.59
+biochar_2x2_4blocks_48m,3,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.06
+biochar_2x2_4blocks_48m,3,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.2025
+biochar_2x2_4blocks_48m,3,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.07
+biochar_2x2_4blocks_48m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0475
+biochar_2x2_4blocks_48m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.9175
+biochar_2x2_4blocks_48m,3,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,0.9925
+biochar_2x2_4blocks_48m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0475
+biochar_2x2_4blocks_48m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.0425
+biochar_2x2_4blocks_48m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.7925
+biochar_2x2_4blocks_48m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,0.985
+biochar_2x2_4blocks_48m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9775
+biochar_2x2_4blocks_48m,3,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,3,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.055
+biochar_2x2_4blocks_48m,3,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.175
+biochar_2x2_4blocks_48m,3,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.165
+biochar_2x2_4blocks_48m,3,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,3,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.04
+biochar_2x2_4blocks_48m,3,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.2
+biochar_2x2_4blocks_48m,3,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.19
+biochar_2x2_4blocks_48m,3,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,3,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.44
+biochar_2x2_4blocks_48m,3,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.0425
+biochar_2x2_4blocks_48m,3,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.14
+biochar_2x2_4blocks_48m,3,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.0525
+biochar_2x2_4blocks_48m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.055
+biochar_2x2_4blocks_48m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.01
+biochar_2x2_4blocks_48m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.0275
+biochar_2x2_4blocks_48m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.055
+biochar_2x2_4blocks_48m,5,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.06
+biochar_2x2_4blocks_48m,5,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0425
+biochar_2x2_4blocks_48m,5,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.035
+biochar_2x2_4blocks_48m,5,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.0375
+biochar_2x2_4blocks_48m,5,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.035
+biochar_2x2_4blocks_48m,5,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,5,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.7625
+biochar_2x2_4blocks_48m,5,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.0425
+biochar_2x2_4blocks_48m,5,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.28
+biochar_2x2_4blocks_48m,5,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.0325
+biochar_2x2_4blocks_48m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.05
+biochar_2x2_4blocks_48m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+biochar_2x2_4blocks_48m,5,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0375
+biochar_2x2_4blocks_48m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.03
+biochar_2x2_4blocks_48m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.995
+biochar_2x2_4blocks_48m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+biochar_2x2_4blocks_48m,5,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,5,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0525
+biochar_2x2_4blocks_48m,5,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.095
+biochar_2x2_4blocks_48m,5,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.08
+biochar_2x2_4blocks_48m,5,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,5,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.0525
+biochar_2x2_4blocks_48m,5,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.1075
+biochar_2x2_4blocks_48m,5,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.0975
+biochar_2x2_4blocks_48m,5,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,5,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.6725
+biochar_2x2_4blocks_48m,5,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.0475
+biochar_2x2_4blocks_48m,5,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.325
+biochar_2x2_4blocks_48m,5,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.0375
+biochar_2x2_4blocks_48m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.075
+biochar_2x2_4blocks_48m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,0.9975
+biochar_2x2_4blocks_48m,5,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.03
+biochar_2x2_4blocks_48m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.0325
+biochar_2x2_4blocks_48m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.97
+biochar_2x2_4blocks_48m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+biochar_2x2_4blocks_48m,5,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,5,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.07
+biochar_2x2_4blocks_48m,5,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.18
+biochar_2x2_4blocks_48m,5,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.17
+biochar_2x2_4blocks_48m,5,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,5,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.045
+biochar_2x2_4blocks_48m,5,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.1525
+biochar_2x2_4blocks_48m,5,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.1375
+biochar_2x2_4blocks_48m,5,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,5,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.56
+biochar_2x2_4blocks_48m,5,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.0475
+biochar_2x2_4blocks_48m,5,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.2475
+biochar_2x2_4blocks_48m,5,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.05
+biochar_2x2_4blocks_48m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.04
+biochar_2x2_4blocks_48m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.01
+biochar_2x2_4blocks_48m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.03
+biochar_2x2_4blocks_48m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.05
+biochar_2x2_4blocks_48m,10,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.0475
+biochar_2x2_4blocks_48m,10,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.0525
+biochar_2x2_4blocks_48m,10,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.065
+biochar_2x2_4blocks_48m,10,0.05,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.095
+biochar_2x2_4blocks_48m,10,0.05,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.0775
+biochar_2x2_4blocks_48m,10,0.05,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,10,0.05,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9875
+biochar_2x2_4blocks_48m,10,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.06
+biochar_2x2_4blocks_48m,10,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.345
+biochar_2x2_4blocks_48m,10,0.05,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.01
+biochar_2x2_4blocks_48m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0475
+biochar_2x2_4blocks_48m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+biochar_2x2_4blocks_48m,10,0.25,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0175
+biochar_2x2_4blocks_48m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.02
+biochar_2x2_4blocks_48m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,0.9975
+biochar_2x2_4blocks_48m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+biochar_2x2_4blocks_48m,10,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,10,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0525
+biochar_2x2_4blocks_48m,10,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1
+biochar_2x2_4blocks_48m,10,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.095
+biochar_2x2_4blocks_48m,10,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,10,0.25,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.045
+biochar_2x2_4blocks_48m,10,0.25,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.08
+biochar_2x2_4blocks_48m,10,0.25,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.0825
+biochar_2x2_4blocks_48m,10,0.25,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,10,0.25,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.9725
+biochar_2x2_4blocks_48m,10,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.07
+biochar_2x2_4blocks_48m,10,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.355
+biochar_2x2_4blocks_48m,10,0.25,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.015
+biochar_2x2_4blocks_48m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_camg,all treatments,0.0425
+biochar_2x2_4blocks_48m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_ph,all treatments,1.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,RCBD ANOVA (treatment F-test),d_bs,all treatments,1.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40,0.0275
+biochar_2x2_4blocks_48m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_camg,rock_40_biochar,0.02
+biochar_2x2_4blocks_48m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40,1.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_ph,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,1.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40_biochar,1.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40,0.0575
+biochar_2x2_4blocks_48m,10,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40,0.1725
+biochar_2x2_4blocks_48m,10,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40,0.15
+biochar_2x2_4blocks_48m,10,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40,0.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,Protocol: one-tailed paired t-test on plot means,d_camg,rock_40_biochar,0.0525
+biochar_2x2_4blocks_48m,10,1.0,4,6,Core-pooled one-tailed Welch t-test (pseudo-replicated),d_camg,rock_40_biochar,0.1525
+biochar_2x2_4blocks_48m,10,1.0,4,6,Core-pooled Mann-Whitney (pseudo-replicated),d_camg,rock_40_biochar,0.15
+biochar_2x2_4blocks_48m,10,1.0,4,6,Wilcoxon signed-rank on plot changes (one-sided),d_camg,rock_40_biochar,0.0
+biochar_2x2_4blocks_48m,10,1.0,4,6,"MANOVA, Pillai's trace (Ca+Mg, pH, base saturation)",all three,all treatments,0.81
+biochar_2x2_4blocks_48m,10,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_camg,interaction,0.065
+biochar_2x2_4blocks_48m,10,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_ph,interaction,0.32
+biochar_2x2_4blocks_48m,10,1.0,4,6,"Rock x biochar interaction (one-sided, best-case biochar)",d_bs,interaction,0.01

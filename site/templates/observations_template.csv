@@ -1,0 +1,22 @@
+# Summary observations for models/update_with_field_data.py. One row per observation.
+# se used = sqrt(sd^2 / n + extra_sd^2). year and rate_t_ha are needed for the model-based observations.
+# Allowed observation names and units:
+#   cec7_cmolc_kg: cmolc/kg. Topsoil 0-10 cm CEC at pH 7 (NH4OAc), field mean
+#   base_saturation: fraction. Topsoil 0-10 cm base saturation at pH 7, field mean
+#   soil_ph_lab: pH. Topsoil 0-10 cm pH in water, field mean
+#   bulk_density_g_cm3: g/cm3. Topsoil bulk density (rings), field mean
+#   theta_fc: m3/m3. Field water content, field mean
+#   sub_sum_bases_cmolc_kg: cmolc/kg. Subsoil 20-60 cm exchangeable bases
+#   sub_cec_ph_slope: cmolc/kg per pH. Subsoil variable charge: CEC change per pH unit
+#   fs_potential_rel: ratio. Feedstock base-cation charge relative to the planning value (raw values stay private)
+#   soil_cv: fraction. Core-to-core coefficient of variation of soil Ca+Mg (heterogeneity pilot)
+#   biomass_export_frac: fraction. Share of released cations removed in grazed biomass
+#   n_leach_frac: fraction. Share of fertiliser N leached as nitrate
+#   diss_ph_order: -. Order of the dissolution rate in H+ activity (batch reactors)
+#   log10_diss_rate_per_yr: log10(1/yr). Field-equivalent first-order dissolution rate (lab or mesocosm)
+#   monitoring_t_ha_yr: t CO2e/ha/yr. Monitoring emissions from the trial's own logistics records
+#   drainage_mm: mm/yr. Annual drainage below the root zone (lysimeters)
+#   delta_ph_0_20cm: pH. Treated minus control change in 0-20 cm pH since spreading, year t, rate r
+#   tau_visible_0_10cm: fraction. Dissolved fraction seen by total-element soil mass balance in 0-10 cm, year t, rate r
+#   export_flux_eq_ha_yr: eq/ha/yr. Treated minus control base-cation export below 60 cm in year t, rate r
+observation,value,sd,n,year,rate_t_ha,extra_sd,unit,source,note

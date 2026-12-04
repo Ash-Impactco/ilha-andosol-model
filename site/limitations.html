@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits of the model | Andosol planning model (private)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="t">Enhanced weathering on Azorean Andosols: planning model (private; not a carbon claim)</div><nav><a href="index.html">Home</a><a href="guide.html">Guide</a><a href="explorer.html">Explorer</a><a href="report.html">Report</a><a href="methods.html">Methods</a><a href="parameters.html">Parameters</a><a href="results.html">Results</a><a href="validation.html">Validation</a><a href="assumptions.html">Assumptions</a><a href="decisions.html">Decisions</a><a href="limitations.html" class="on">Limits</a><a href="review.html">Review</a><a href="lab-and-field.html">Lab and field</a><a href="requirements.html">Protocol checklist</a><a href="references.html">References</a></nav></header>
+<main>
+<h1>Limits of the model</h1>
+
+<p>Section 10 of the report: the three assumptions that matter most, and the other limits. The full lists are the <a href="assumptions.html">assumptions log</a> and the <a href="decisions.html">decisions log</a>; the <a href="review.html">review</a> says what was not checked independently. Nothing here has been tested against field data: none exist yet.</p><ol>
+<li><strong>Where removal is counted, and the exchange capacity above and below 20 cm (D20, A10, A11, A31).</strong> The 20 cm reading counts cations that the model then holds between 20 and 60 cm for decades; whether certificates would be issued on that is question 15 for Isometric. How much crosses 20 cm depends most on rock dissolution rate, topsoil CEC at pH 7 and pH order of dissolution (total Sobol indices 0.58 [m402], 0.24 [m403] and 0.23 [m404] for the amount counted at 20 cm). No table of CEC at pH 7, effective CEC or variable charge was obtained for the site's soils; Model 2 uses one exchanger per layer calibrated to literature ranges (Madeira et al. 2003; Auxtero et al. 2004). In the proton budget the subsoil's variable charge carries a total Sobol index of 0.70 [m405] for the year export begins. Baseline CEC, base saturation and subsoil profiles replace it.
+</li>
+<li><strong>Monitoring emissions of 0.005 to 0.05 t CO2e/ha/yr (A26).</strong> A placeholder with no site record behind it. It carries a total Sobol index of 0.35 [m406] for net removal at year 30 under the 20 cm reading and 0.88 [m407] under the 60 cm reading, and sets how negative the net is. A logistics log from the first year replaces it.
+</li>
+<li><strong>Soil tracer level and soil heterogeneity (A15, A16, A29, A33).</strong> Whether the trial soils are closer to the basaltic or the trachytic endmember decides whether a soil mass balance can work at all, and soil heterogeneity explains 0.94 [m408] of the variance of the 60 cm reading after an unfloored penalty. Under the 20 cm reading the model says a soil balance cannot resolve the removal at 40 t/ha for any heterogeneity inside the prior, so this assumption decides the quantification method more than the amount. Neither has been measured at the site. A 30-core pilot replaces both.
+</li></ol>
+<p>Other limits to keep in mind: the reading of the non-carbonic deduction, where Method B and the column's own bicarbonate differ by about a factor of two in what they count; the dissolution rate, a field-scale prior spanning more than an order of magnitude; the emulator, which predicts the share past 20 cm of a held-out run to within a typical factor of 1.52 [m409] at 40 t/ha and 1.71 [m410] at 100 t/ha; for the small export past 60 cm it reproduces the median of held-out runs (0.0069 against 0.0072 [m411]) but understates their mean (0.0310 against 0.0183 [m412]) and does not reproduce single draws (correlation 0.70 [m413], D14), so the upper tails of both readings are lower bounds; organic acids, preferential flow and secondary clay formation, which are not modelled (A31); and the documents not fetched, listed in A5.</p>
+</main>
+<footer>Planning and decision model, not a carbon claim. No rock has been spread and no field data exist yet; nothing on this site is measured or creditable removal. Feedstock: São Miguel quarry basalt (anonymised). Built on 4 December 2026 by run_all.py from the same files as the report. Private: these pages are not indexed and sit behind a login.</footer>
+</body>
+</html>

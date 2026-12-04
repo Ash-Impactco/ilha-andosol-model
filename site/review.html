@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review of the Andosol planning model | Andosol planning model (private)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="t">Enhanced weathering on Azorean Andosols: planning model (private; not a carbon claim)</div><nav><a href="index.html">Home</a><a href="guide.html">Guide</a><a href="explorer.html">Explorer</a><a href="report.html">Report</a><a href="methods.html">Methods</a><a href="parameters.html">Parameters</a><a href="results.html">Results</a><a href="validation.html">Validation</a><a href="assumptions.html">Assumptions</a><a href="decisions.html">Decisions</a><a href="limitations.html">Limits</a><a href="review.html" class="on">Review</a><a href="lab-and-field.html">Lab and field</a><a href="requirements.html">Protocol checklist</a><a href="references.html">References</a></nav></header>
+<main>
+<h1>Review of the Andosol planning model</h1>
+<div class="toc"><strong>On this page</strong><ul><li><a href="#who-reviewed-and-how">Who reviewed, and how</a></li><li><a href="#verdict-in-brief">Verdict in brief</a></li><li><a href="#step-1-audit">Step 1: audit</a></li><li><a href="#step-2-fix-log">Step 2: fix log</a></li></ul></div>
+<p>Reviewed state: commit <code>c62ddb7</code> (4 December 2026). This file has two parts: the audit (Step 1, written before any file was changed) and the fix log (Step 2, added afterwards).</p>
+<h2 id="who-reviewed-and-how">Who reviewed, and how</h2>
+<p>The review was asked for as an independent one. It was not fully independent: the same assistant session that built the project carried it out, because no second reviewer was available. To offset that, every check below was made against primary material (the protocol and module texts in <code>data/raw/protocols</code>, the papers in <code>data/raw/literature</code>, the code and its output), and not against the project's own logs or tests. Where a check rests on the project's own test, it says so.</p>
+<p>The brief file <code>ilha_andosol_isometric_prompt.md</code> is not in the folder. The brief was reconstructed from <code>README.md</code>, <code>ASSUMPTIONS.md</code>, <code>DECISIONS.md</code> and <code>report/protocol_requirements.md</code>: a planning model (never a carbon claim) of Isometric "Enhanced Weathering in Agriculture" v1.3 on Azorean Andosols under grazed pasture, answering (a) detectability and sample numbers, (b) the creditable fraction after soil losses, (c) net removal per hectare at P30 over 1 to 30 years, (d) which field measurements to make first, and (e) a forward model that updates as data arrive.</p>
+<h2 id="verdict-in-brief">Verdict in brief</h2>
+<p>The project runs from a clean state, its numbers are produced by its code, its references resolve, and the non-disclosure scan passes. Nothing was found that is faked or hardcoded in place of a result.</p>
+<p>One issue is critical. The model deducts cations held anywhere in the top 60 cm and the report presents that as the protocol's rule. The protocol deducts sorption only inside its near-field zone, which it recommends setting at 20 cm, and it does not use the delay below that depth for certificates. In the model's own central runs, 4% (40 t/ha) to 23% (100 t/ha) of the released charge is past 20 cm by year 30, against about 0.5% past 60 cm. So the answers to questions (b) and (c) understate what the protocol as written would count, by roughly a factor of ten at 40 t/ha and more at 100 t/ha, and the statement that net removal is negative in every year may not hold at the highest rate. The conservative physical picture (almost nothing leaves 60 cm in 30 years) stands; what is wrong is calling it the protocol's answer.</p>
+<p>Four issues are major and all are tied to the first: how biomass and carbonate are deducted, the zero non-carbonic deduction in the headline case, the target on which the first measurements are ranked, and the missing statement of the protocol's pH screen.</p>
+<h2 id="step-1-audit">Step 1: audit</h2>
+<h3 id="a-brief-against-deliverables">A. Brief against deliverables</h3>
+<div class="tw"><table><thead><tr><th>Phase of the brief</th><th>What exists</th><th>Status</th></tr></thead><tbody><tr><td>Protocol requirements with section numbers</td><td><code>report/protocol_requirements.md</code>, built from the fetched protocol and module texts</td><td>Complete. Its rows on the near-field zone are right; the model does not follow them (issue C1)</td></tr><tr><td>Parameters and priors</td><td><code>config.yaml</code>, <code>data/andosol_parameters.csv</code>, <code>data/feedstock_parameters.csv</code></td><td>Complete. Several priors are assumptions and say so (monitoring emissions, stream chemistry, soil water content)</td></tr><tr><td>Model 1: detectability</td><td><code>models/model1_detectability.py</code>, power and sample-number tables</td><td>Complete. Uses a 0 to 10 cm sample layer, not the 20 cm zone (part of C1)</td></tr><tr><td>Model 2: cation fate (PHREEQC)</td><td><code>models/model2_cation_fate.py</code>, 54 scenario runs, 300-run hypercube, emulator</td><td>Complete, with stated simplifications (one exchanger per layer, six 10 cm cells, no plants)</td></tr><tr><td>Model 3: river and ocean</td><td><code>models/model3_downstream.py</code></td><td>Complete as a planning estimate; stream chemistry assumed</td></tr><tr><td>Model 4: net removal, Sobol, value of information</td><td><code>models/model4_net_removal.py</code>, <code>models/first_measurements.py</code></td><td>Complete, but see C1, M1, M2, M3</td></tr><tr><td>Biochar, rock-char, variance methods</td><td><code>models/rockchar.py</code>, <code>models/trial_statistics.py</code></td><td>Complete as a simplification: rock-char is a blend of rock and biochar, no co-pyrolysed product</td></tr><tr><td>Lab simulator and field-data updater</td><td><code>models/lab_simulator.py</code>, <code>models/update_with_field_data.py</code>, templates in <code>data/field</code></td><td>Complete; the updater has only been run on its own synthetic self-test</td></tr><tr><td>Report, explorer, lab plan</td><td><code>report/</code></td><td>Complete</td></tr></tbody></table></div>
+<p>Simplified, and said to be so in the logs: the Monte Carlo uses an emulator of the PHREEQC column and not the column itself; the ocean step is the module's default option computed locally, not Isometric's own figure; Dietzen and Rosing (2023) could not be fetched (publisher bot check, not bypassed), so Method B follows Dietzen et al. (2026) and the protocol text.</p>
+<p>Placeholders, stubs, numbers not produced by code: none found. Constants written into the code (rain and stream composition, the diesel emission factor, the feedstock endmember error) are assumptions with an entry in <code>ASSUMPTIONS.md</code> or <code>config.yaml</code>; they are inputs, not results.</p>
+<h3 id="b-run-from-a-clean-state-and-tests">B. Run from a clean state, and tests</h3>
+<p>A fresh <code>git clone</code> with <code>data/raw</code> copied in and every generated file deleted was run with <code>run_all.py</code>.</p>
+<ul>
+<li>All 13 steps finished (932 s; Model 2 took 853 s).
+</li>
+<li>Every table in <code>data/derived</code> came out identical to the committed copy, except <code>update_selftest_outputs.csv</code>, which differs in the sixteenth significant figure (floating-point order of operations), and the lines that are expected to differ (build time, code state, character counts).
+</li>
+<li><code>pytest</code>: 37 passed, 1 failed. The failure is <code>tests/test_nda.py::test_raw_data_is_ignored_and_no_remote</code> and is an artefact of the audit method: a clone has a remote called <code>origin</code> that points at the local folder. In the project folder itself all 38 tests pass. (The test was renamed on 4 December 2026 and now allows one remote, the private repository: decision D24.)
+</li>
+<li>Two rows of the report's verification table read "not yet run for this build" after a clean run, because the report is built before <code>pytest</code> and the DOI check is a separate network step (issue m1).
+</li>
+<li><code>data/derived/doi_check.csv</code> is not produced by <code>run_all.py</code> (network step, by design).
+</li></ul>
+<h3 id="c-science-checks">C. Science checks</h3>
+<div class="tw"><table><thead><tr><th>Check asked for</th><th>Result</th></tr></thead><tbody><tr><td>Soil mass balance against Suhrhoff et al. (2025)</td><td>Model 1 implements the paper's equations 1 to 2 and 3 to 9 and the project's test reproduces published values. The equations were not re-derived line by line in this review (see "Not checked")</td></tr><tr><td>Non-carbonic acid, Method B (Dietzen and Rosing 2023; protocol 10.4.5.7)</td><td>Passes. <code>models/carbonate.py</code> reproduces both end points reported by Dietzen et al. (2026), and gives a factor of one half at pH 5.14 with 4,000 µatm, which agrees with the protocol's note that below pH 5.2 non-carbonic acid may dominate. The defaults of 4,000 µatm (unsaturated) and 50,000 µatm (saturated) match the text, as does the rule to compute per pH value and then average</td></tr><tr><td>pH 5.2 rule</td><td>The protocol text is a guidance note and a validation screen, not a calculation trigger. The model treats it correctly, but the report never states it (issue M4)</td></tr><tr><td>Net sorption as change in CEC times base saturation</td><td>The quantity is right; the depth over which it is deducted is not the protocol's (issue C1)</td></tr><tr><td>Certificates at P30</td><td>Passes. Protocol 8.3.1.2 issues at the 30th percentile of the primary distribution (40th if the validation check passes); the model uses z = 0.5244. The report is clear that its planning percentiles are not percentiles of measured removal (D12). The target used for ranking is not floored at zero (issue M3)</td></tr><tr><td>River degassing only if pH is below 6</td><td>Passes with a wording fix (issue m3). The module requires quantification when the effluent or the mixture is below pH 6. The model re-equilibrates every mixture with the stream's pCO2 in PHREEQC, so the effect is quantified in all cases and the river step keeps 0.99</td></tr><tr><td>PHREEQC mass conservation</td><td>Passes. The largest closure error over all runs is 0.023 of inputs. Export below 60 cm is taken from the outflow and not as a residual, so it does not inherit that error. Any quantity taken as a residual would (relevant to the fix for C1)</td></tr><tr><td>Units</td><td>No error found: eq/ha, t CO2e/ha with 44.0095e-6 t per equivalent, mm of drainage. Two definitions of the CO2 potential are used side by side without a joint explanation (issue m2)</td></tr></tbody></table></div>
+<h3 id="d-numbers-in-the-report">D. Numbers in the report</h3>
+<p>The report is built from <code>data/derived</code> at build time; each number carries a tag that <code>data/derived/report_numbers.csv</code> maps to its source (295 tagged numbers). The clean run rebuilt the report with no change other than the three expected lines, which is the strongest available evidence that no number is typed in by hand. Sentences that state a conclusion in words are literal text, and one of them ("negative at planning P30 in every year") is not guarded by a check on the data (part of C1).</p>
+<h3 id="e-references">E. References</h3>
+<p><code>tools/check_dois.py</code> was rerun before this review: 33 of 33 DOIs resolve at Crossref or DataCite to the cited title and year. Dietzen and Rosing (2023) is cited through Dietzen et al. (2026) and is marked so.</p>
+<h3 id="f-non-disclosure">F. Non-disclosure</h3>
+<p><code>tests/test_nda.py</code> passes on the tracked files, the PDF and the git history, and the pre-commit hook runs it. <code>data/raw</code> is ignored and no remote is configured. The explorer is built only from derived tables. No quarry or company name was found by the scan. Nothing further was found by reading.</p>
+<h3 id="g-explorer">G. Explorer</h3>
+<p>The explorer opens offline and its sliders respond (checked in a browser earlier in this session against the report's numbers). The builder reports that 6.8% of the precomputed grid points lie outside the range of the Model 2 runs and are clamped (issue m4). The sliders themselves cannot leave the grid.</p>
+<h3 id="issues">Issues</h3>
+<h4 id="critical">Critical</h4>
+<p><strong>C1. Sorption is deducted over 60 cm; the protocol deducts it over the near-field zone (20 cm).</strong></p>
+<ul>
+<li>Files: <code>models/model4_net_removal.py</code> (<code>forward</code>: net sorption is the whole-column share from Model 2), <code>models/model2_cation_fate.py</code> (<code>with_shares</code>), <code>models/build_report.py</code> (headline findings 1 and 2, answers to questions b and c), <code>models/model1_detectability.py</code> (0 to 10 cm sample layer).
+</li>
+<li>Evidence, protocol: the near-field zone "is defined as the depth of deepest soil sampling"; the recommended depth is the deeper of 20 cm or tillage depth plus a buffer (G-3HE8-0); with soil quantification "removal [has] occurred when base cations are exported from the NFZ"; section 10.4.5.4 asks for an estimate of the delay below the sampling depth and says these time estimates "will not be used for Certificate generation".
+</li>
+<li>Evidence, model (central pasture column, 50 kg N/ha, share of released charge at year 30): at 40 t/ha 0.956 is held in 0 to 20 cm, 0.037 in 20 to 60 cm and 0.0055 has left 60 cm; at 100 t/ha the figures are 0.773, 0.220 and 0.0048. At 100 t/ha the charge past 20 cm is about 2 t CO2e/ha before other deductions, the same order as the project's emissions.
+</li>
+<li>Consequence: answers (b) and (c) are understated relative to the protocol as written, and the report attributes the 60 cm deduction to the protocol. The gap between the two depths is itself a finding the report misses: under v1.3 a project could be credited for cations that the model keeps in the subsoil for decades.
+</li>
+<li>Fix: record in Model 2 the treated-minus-control flux of base cations and of alkalinity across 20 cm (a flux, not a residual), emulate it with its own cross-validation, and carry two labelled readings through Model 4, the report and the explorer: "protocol arithmetic at a 20 cm near-field zone" and "alkalinity past 60 cm". Call neither creditable. Re-derive the sign of net removal per rate and guard the sentence with a check. Log the zone depth as a design choice and add it to the questions for Isometric.
+</li></ul>
+<h4 id="major">Major</h4>
+<p><strong>M1. Biomass and carbonate are subtracted from the unsorbed share although the column has no plants (A38).</strong></p>
+<ul>
+<li>File: <code>models/model4_net_removal.py</code> (<code>stored</code>, <code>credit_frac</code>).
+</li>
+<li>Evidence: the biomass prior (mode 1% of released charge) is larger than the median share leaving 60 cm (0.7%), so stored removal is zero at the median by construction, whatever Model 2 predicts. The logs call this the conservative reading and the report gives the physical removal beside it, so it is disclosed; but headline (b) quotes only the lower figure.
+</li>
+<li>Fix: deduct biomass and carbonate in proportion (multiply the exported share by one minus their sum), which conserves mass, and keep the additive form as a labelled sensitivity.
+</li></ul>
+<p><strong>M2. The headline case has a zero non-carbonic deduction.</strong></p>
+<ul>
+<li>File: <code>models/model4_net_removal.py</code> (accounting <code>A_net</code>).
+</li>
+<li>Evidence: Method A as written (Equation 29) sums anion charge times water flux and has no control subtraction; the model's treated-minus-control reading gives zero because rock adds no anions. At 60 cm nothing was stored, so the choice did not matter. At 20 cm and a soil pH near 5 it does: cations can leave the zone balanced by strong-acid anions in place of acid cations.
+</li>
+<li>Fix: record cation and alkalinity fluxes separately at 20 cm; show Method B beside the zero-deduction case wherever the 20 cm reading is reported, and say which is the stricter.
+</li></ul>
+<p><strong>M3. The first measurements are ranked on a target that cannot occur.</strong></p>
+<ul>
+<li>Files: <code>models/model4_net_removal.py</code> (<code>cert</code>), <code>models/first_measurements.py</code> (target order).
+</li>
+<li>Evidence: "net after measurement penalty" is stored removal minus 0.52 standard errors minus emissions, with no floor. Its P30 at year 30 is about -8.9 t CO2e/ha, although certificates cannot be negative. The top-ranked measurement (the soil heterogeneity pilot) earns its place by shrinking that penalty.
+</li>
+<li>Fix: rank on the floored balance under the 20 cm reading, where measurement precision changes what would be counted; report whether the order of the first five changes.
+</li></ul>
+<p><strong>M4. The report does not state the protocol's pH screen.</strong></p>
+<ul>
+<li>File: <code>models/build_report.py</code>.
+</li>
+<li>Evidence: protocol 10.4.5.7 flags soils below pH 5.2 (soil-water slurry) and screens pH at validation. The site prior runs from 5.2 upward and the central topsoil is 5.4 to 5.6, just above it. The report's text has no sentence on this.
+</li>
+<li>Fix: add the statement, with the share of prior draws at or below the screen.
+</li></ul>
+<h4 id="minor">Minor</h4>
+<ul>
+<li><strong>m1.</strong> After a clean run the verification table says the tests were "not yet run for this build" (<code>run_all.py</code>). Fix: rebuild the report once after <code>pytest</code>.
+</li>
+<li><strong>m2.</strong> Two CO2 potentials are used: one with a phosphate and sulfate deduction (Model 1, feedstock table) and the gross cation charge (Model 4). They differ by about 4%. Fix: one sentence in the report.
+</li>
+<li><strong>m3.</strong> <code>config.yaml</code> justifies leaving out river degassing from the stream's pH, while the drainage itself is below pH 6. The calculation already includes it. Fix: wording only.
+</li>
+<li><strong>m4.</strong> 6.8% of the explorer's grid points are outside the range of the Model 2 runs and clamped (<code>models/build_explorer.py</code>). Fix: say so in the explorer, or trim the grid.
+</li>
+<li><strong>m5.</strong> The emulated export share is not monotone in time for some draws (the P30 of physical removal is zero at year 10 and positive at year 1) and its mean is about a quarter above eight direct runs. The effect is below 0.001 t CO2e/ha. Fix: enforce a running maximum, as is done for dissolution.
+</li>
+<li><strong>m6.</strong> The code state printed in the report header is the commit before the one that contains the report. Inherent to building before committing; no fix.
+</li></ul>
+<h3 id="not-checked-or-not-checked-independently">Not checked, or not checked independently</h3>
+<ul>
+<li>The soil mass balance equations were not re-derived from Suhrhoff et al. (2025); the check rests on the project's own test against published values.
+</li>
+<li>Dietzen and Rosing (2023) itself was not read (see above).
+</li>
+<li>Individual report numbers were not traced by hand beyond the build mechanism and the clean rerun.
+</li>
+<li>The explorer was not re-opened for this review; it is re-checked after the fixes.
+</li></ul>
+<h2 id="step-2-fix-log">Step 2: fix log</h2>
+<p>Written on 4 December 2026 after the fixes, a full rerun from a clean state and the tests. Every number below is produced by the code (<code>data/derived/model4_summary.csv</code> and <code>data/derived/results.json</code>) unless a source is named. All figures are model projections; none is measured or creditable removal.</p>
+<h3 id="fixes-to-the-issues-of-step-1">Fixes to the issues of step 1</h3>
+<ul>
+<li><strong>C1 (critical), fixed.</strong> Model 2 now records, rock column minus control column, the base cations, the alkalinity and the bicarbonate that cross 20 cm, and the same at 60 cm. Model 4, the report, the summary, the explorer and the guide carry two labelled readings: "counted at the 20 cm near-field zone" (the protocol's arithmetic on untilled land, decision D20) and "counted where alkalinity leaves 60 cm" (the first report's depth). Neither is called creditable. The report takes the sign of net removal per rate from the data, and the build stops if a sentence and the numbers disagree. The zone depth is logged as a design choice and put to Isometric in questions 15 and 16 of <code>report/protocol_requirements.md</code>. Files: <code>models/model2_cation_fate.py</code>, <code>models/model4_net_removal.py</code>, <code>models/build_report.py</code>, <code>models/build_explorer.py</code>, <code>tests/test_model2.py</code>, <code>tests/test_model4.py</code>.
+</li>
+<li><strong>M1 (major), fixed.</strong> Biomass uptake and new carbonate now scale what leaves the zone: keep = 1 minus their sum (planning P30 / P50 / P90 of keep: 0.967 / 0.974 / 0.988). The additive rule of the first report is kept as a labelled sensitivity (assumption A38, decision D21).
+</li>
+<li><strong>M2 (major), fixed.</strong> Eight readings of the acid correction are run at 40 t/ha. The headline is Method B at in-situ pH applied to the flux that leaves 20 cm; beside it stand the case with no deduction and a stricter case that counts only the bicarbonate the column itself carries past 20 cm (not a protocol method). Method B counts about twice what the column's own bicarbonate counts at the planning median, and the report says so. Three literal readings (Method A on all anions, Method B on gross weathering, Method C) leave nothing at the planning median; the report lists them.
+</li>
+<li><strong>M3 (major), fixed, with a finding.</strong> The ranking now uses, in order: net after the soil-balance penalty at 20 cm floored at zero, net at 20 cm, alkalinity leaving 60 cm, fraction dissolved. With 30 samples of 0 to 20 cm the penalty exceeds what is counted in 99.98% of draws at 40 t/ha and 96% at 100 t/ha, so the first target is minus the emissions in nearly every draw and the monitoring log ranks first by construction. The order of the first five changed: (1) monitoring logistics log, (2) topsoil CEC, base saturation and pH, (3) batch reactor series, (4) rock in soil columns, (5) subsoil 20 to 60 cm CEC and bases. The soil heterogeneity pilot, first in the first report, no longer qualifies; it stays a baseline requirement of the protocol.
+</li>
+<li><strong>M4 (major), fixed.</strong> The report states the pH 5.2 slurry screen of section 10.4.5.7 with the share of draws at or below it: none at baseline; on control plots 14% at year 1, 64% at year 10 and 91% at year 30 as fertiliser acid accumulates; on plots with 40 t/ha of rock 5%, 2% and 0.4%.
+</li>
+<li><strong>m1, fixed.</strong> <code>run_all.py</code> rebuilds the report, the guide and the site once more after the tests, so the verification table states the result of the same run.
+</li>
+<li><strong>m2, fixed.</strong> The report says which potential is used where. The 15.01 t CO2e/ha at 40 t/ha (planning median) counts all four base cations at one mole of CO2 per mole of charge, before river and ocean losses.
+</li>
+<li><strong>m3, fixed.</strong> The note in <code>config.yaml</code> was reworded.
+</li>
+<li><strong>m4, fixed.</strong> The explorer states that 4.3% of its grid points (52 of 1,215) lie outside the range of the column runs and greys them out; the sliders move only between grid points.
+</li>
+<li><strong>m5, partly fixed.</strong> A running maximum is enforced on the charge and the bicarbonate past 20 cm. It is not enforced on the alkalinity leaving 60 cm, because the direct column runs show that this difference can fall (29 of 300 hypercube runs, by at most 0.0008 of the release); see D22 below.
+</li>
+<li><strong>m6, not fixed.</strong> The commit printed in the report header is the one before the commit that holds the report.
+</li></ul>
+<h3 id="found-and-fixed-during-the-fix-phase">Found and fixed during the fix phase</h3>
+<ul>
+<li><strong>Emulator at high application rates.</strong> The first retrained emulator, fitted to the 300 hypercube runs alone, damped the share past 20 cm at 100 t/ha. 360 column runs at the design rates were added (200 at 100 t/ha, 120 at 40 t/ha, 40 at 1 t/ha; 660 training runs in all), the heavy-tailed shares are fitted in log space, and the cross-validation is also reported per design rate. A direct PHREEQC check on 40 draws at 100 t/ha shows that the cure is partial: at year 30 the P90 of net removal with no acid deduction is 2.80 t CO2e/ha in the direct runs against 1.36 from the emulator, and 13 against 12 draws are positive (13 against 7 with the column's own bicarbonate; 3 against 0 under the 60 cm reading). The medians agree. The report therefore calls the upper tails of both readings lower bounds.
+</li>
+<li><strong>Export past 60 cm.</strong> The emulator reproduces the median of held-out runs (0.0069 against 0.0072 of the release at year 30) and understates their mean (0.0310 against 0.0183; correlation 0.70). The report now says so; it had claimed that the mean was reproduced.
+</li>
+<li><strong>Avoided acid export at 60 cm (decision D22).</strong> A consistency test written for this review failed: in 5.7% of the hypercube runs the alkalinity leaving 60 cm, rock minus control, was larger than the cation charge that had crossed 20 cm (by up to 0.034 of the release). One such run was examined year by year: fertiliser acid strips the control topsoil of its own base cations, they displace acidity in the subsoil, and that acidity leaves at 60 cm, while the rock plot keeps its topsoil cations. The protocol notes avoided acid export and does not credit it, so what is counted at 60 cm is now capped at the charge that crossed 20 cm, a forced order between the two shares was taken out of the emulator, and the test compares like with like. The first report counted the whole alkalinity difference. The cap moves the planning percentiles of net removal at 40 t/ha by about 0.0001 t CO2e/ha or less.
+</li>
+<li><strong>Mass-balance row of the verification table.</strong> The first report quoted the error of the scenario runs as if it covered all runs. The training runs reach 0.077 of the release in year 1, when the release is smallest, and 0.0079 from year 10 on (median 0.00046). The row now says this, and a test bounds it.
+</li>
+<li><strong>Statements that the rebuilt numbers did not support</strong> were corrected in the report: the share of positive draws under the 60 cm reading (0.2%, which had been shown as 0%), a share still sorbed that rounded to 100.0%, and "in every draw" for the penalised balance (it is 99.98% of draws).
+</li>
+<li><strong>Rounding.</strong> The explorer's About tab showed the headline P30 as -1.13 where the report has -1.12 (the value is -1.1245), because the embedded numbers were rounded twice. They now carry five or six significant figures.
+</li>
+<li><strong>Guide checklist.</strong> The guide's parser read a second table of the requirements file; it now reads only the requirements table.
+</li></ul>
+<h3 id="not-redone-simplified-or-still-open">Not redone, simplified or still open</h3>
+<ul>
+<li>Model 1 (the tracer mass balance) still uses a 0 to 10 cm sample layer; the 0 to 20 cm balance enters only through the measurement penalty in Model 4.
+</li>
+<li>All eight readings of the acid correction were run at 40 t/ha with 50 kg N/ha. Other rates and fertiliser levels have three: no deduction, Method B in situ on the flux that leaves, and the column's own bicarbonate.
+</li>
+<li>The upper tail at 100 t/ha is understated by the emulator (see above); the medians and the sign are not affected.
+</li>
+<li>The review was done by the session that built the project, not by a separate reviewer (see the top of this file), and the points under "Not checked, or not checked independently" remain open.
+</li></ul>
+<h3 id="headline-numbers-before-and-after">Headline numbers before and after</h3>
+<p>40 t/ha, 50 kg N/ha, net removal in t CO2e/ha, planning P30 / P50 / P90 unless one value is given.</p>
+<div class="tw"><table><thead><tr><th>Quantity</th><th>First report (60 cm, additive rule)</th><th>Now: 20 cm, Method B (headline)</th><th>Now: 20 cm, column bicarbonate</th><th>Now: 60 cm</th></tr></thead><tbody><tr><td>Net removal, year 1, P30</td><td>-0.34</td><td>-0.34</td><td>-0.34</td><td>-0.34</td></tr><tr><td>Net removal, year 10, P30</td><td>-0.64</td><td>-0.62</td><td>-0.63</td><td>-0.64</td></tr><tr><td>Net removal, year 30</td><td>-1.36 / -1.10 / -0.55</td><td>-1.12 / -0.83 / -0.09</td><td>-1.22 / -0.93 / -0.33</td><td>-1.33 / -1.06 / -0.51</td></tr><tr><td>Counted before emissions, year 30</td><td>0 / 0 / 0.015</td><td>0.085 / 0.172 / 0.833</td><td>0.042 / 0.087 / 0.507</td><td>0.009 / 0.018 / 0.111</td></tr></tbody></table></div>
+<p>The headline P30 at year 30 moved from -1.36 to -1.12 t CO2e/ha (0.24 less negative) under the 20 cm reading with Method B, to -1.22 (0.15 less negative) with the column's own bicarbonate, and to -1.33 (0.04 less negative) at the first report's depth. At year 10 the change is 0.02 or less, and at year 1 there is none. The sign did not change: at 40 t/ha net removal is negative at planning P30 and P50 in every year from 1 to 30 under every reading, and 8.2%, 3.8% and 0.2% of draws are positive at year 30 under the three readings of the table. At 100 t/ha the 20 cm reading with Method B gives -1.09 / -0.59 / 3.88 at year 30: positive at planning P90 from year 14, with 36% of draws positive, while P30 and P50 stay negative.</p>
+<h3 id="what-still-needs-real-data">What still needs real data</h3>
+<p>Nothing in this model has been tested against the site: no rock has been spread and no field or lab data exist. In the order the model ranks them, followed by what else the protocol and the model need:</p>
+<ol>
+<li>A log of monitoring logistics (trips, distances, sample shipping). Monitoring emissions are a placeholder (A26) and one of the two largest terms in the variance of net removal.
+</li>
+<li>CEC, base saturation and pH of the topsoil (0 to 20 cm) and of 20 to 60 cm. They decide how much charge crosses 20 cm and how much the subsoil then holds.
+</li>
+<li>The rock's dissolution rate in this soil: a batch series for the pH dependence, and columns or mesocosms for the rate itself.
+</li>
+<li>Tracer concentrations of the soil and their spread across the plots. They decide whether a soil mass balance can detect anything (basaltic against trachytic parent material).
+</li>
+<li>Water and solutes leaving 20 cm (lysimeters): cations, alkalinity, the bicarbonate share and strong-acid anions. These settle the reading of the acid correction and test the avoided-acid finding of D22.
+</li>
+<li>Rainfall and drainage at the site, and the fertiliser regime.
+</li>
+<li>Answers from Isometric to the questions listed in <code>report/protocol_requirements.md</code>, including the two added by this review (15 and 16) on where removal is counted.
+</li></ol>
+<p>The templates in <code>data/field/templates</code> take these data, and <code>run_all.py update</code> reruns the model with them.</p>
+<h3 id="steps-4-and-5">Steps 4 and 5</h3>
+<ul>
+<li><strong>Guide (step 4).</strong> <code>report/interactive/guide.html</code> is one offline file built from the same data files as the explorer and from the report's own findings. Both files were opened in a browser after the last build: no console errors, no requests to other hosts, and all 1,215 slider combinations of the explorer stay on the grid.
+</li>
+<li><strong>Site (step 5).</strong> <code>models/build_site.py</code> writes <code>site/</code> (17 pages) from files that git can see; the folder passes the non-disclosure scan and <code>tests/test_site.py</code>, and every page carries a robots noindex tag. A Vercel project named <code>ilha-andosol-model</code> was created with Vercel Authentication covering all deployments, and <code>site/</code> is linked to it. The Vercel CLI refuses a preview as a project's first deployment (the first one is assigned to production) and marks a production deployment as needing the owner's approval, so the step was held and not worked around (decision D23). The owner approved it on 4 December 2026 and it was carried out that day (decision D24). An empty placeholder page is the production deployment, and each of its three addresses answered a request without cookies with a redirect to Vercel's login page. The site is deployed as a preview by <code>tools/deploy_site.sh</code>, and every address requested on it gave the same redirect. Not checked: the pages as a signed-in member sees them, which needs the owner's own login.
+</li>
+<li><strong>Site, later the same day (D25).</strong> At the owner's request <code>site/</code> is now tracked in git and the owner makes the deployments. Nothing further was deployed, removed or changed on Vercel from here.
+</li>
+<li><strong>GitHub.</strong> The request asked for a push to a new private repository and also said not to push anywhere, so the push was held (decision D23). The owner approved it on 4 December 2026 (decision D24). Checked before the push: <code>data/raw</code> is ignored by git; the non-disclosure scan passes, with no test skipped, on the tracked files, the git history, the PDF and <code>site/</code>; no account name, e-mail address or local folder path is in a tracked file or in the history. The repository was created as private, GitHub confirmed that before the push, and a request without a login got HTTP 404. <code>tools/pre-push</code> repeats these checks before every push.
+</li></ul>
+<h3 id="verdict-after-the-fixes">Verdict after the fixes</h3>
+<p>The critical issue and the four major issues are fixed and logged above; one minor issue is partly fixed for a stated reason and one is inherent. The conclusions did not change in sign: at 40 t/ha net removal is negative at planning P30 and P50 in every year, wherever it is counted. What changed is the size (the headline P30 at year 30 is 0.24 t CO2e/ha less negative), the framing (two readings of where removal is counted and eight of the acid correction), the ranking of the first measurements, and three statements of the first report that were wrong: the depth it attributed to the protocol, the mass-balance row, and the emulator's mean export.</p>
+</main>
+<footer>Planning and decision model, not a carbon claim. No rock has been spread and no field data exist yet; nothing on this site is measured or creditable removal. Feedstock: São Miguel quarry basalt (anonymised). Built on 4 December 2026 by run_all.py from the same files as the report. Private: these pages are not indexed and sit behind a login.</footer>
+</body>
+</html>

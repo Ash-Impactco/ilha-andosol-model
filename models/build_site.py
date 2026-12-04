@@ -13,8 +13,9 @@ Rules the builder enforces and fails on:
   * every local link resolves; no page loads anything from another host; no page holds a local folder path;
   * the finished folder passes the name and raw-value scan of tests/test_nda.py.
 
-site/ is not tracked (it is rebuilt from the repository), and site/.vercel, the link to the hosting project, survives
-a rebuild. Deployment is a separate, explicit step (tools/deploy_site.sh); nothing here touches the network.
+site/ is tracked in git since DECISIONS D25 (it is still rebuilt from the repository, never edited by hand).
+site/.vercel, the link to a hosting project, is not tracked and survives a rebuild. Deployment is a separate,
+explicit step that the owner takes; nothing here touches the network.
 
 Planning model, not a carbon claim: nothing on the site is measured or creditable removal.
 """

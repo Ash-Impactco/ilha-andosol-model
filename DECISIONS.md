@@ -17,7 +17,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | 6B Lab simulator | done: batch, columns, mesocosms, test plan, recalibration self-test with small-sample widening (D19) | models/lab_simulator.py, report/lab_test_plan.md |
 | 6C Explorer | done: offline, black and white, seven tabs | models/build_explorer.py, report/interactive/explorer.html |
 | 7 Report | done: one list of blocks rendered to Markdown and PDF; every number tagged to its source file; guards on the claims the text makes | models/build_report.py, models/report_render.py, report/Andosol_Isometric_Assessment.md and .pdf, report/summary.md |
-| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push approved and carried out the same day, D24) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
+| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push approved and carried out the same day, D24; the built site tracked and deployments left to the owner, D25) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
 | 8 Verify | done: pytest (mass balance, PHREEQC conservation, Method B factor, published numbers, Equation 4 identities, value-of-information rule, ten spot-checked report numbers, non-disclosure scan), DOI check | tests/, tools/check_dois.py, data/derived/pytest_summary.json, data/derived/doi_check.csv |
 
 ## D1. Scope of the second brief
@@ -213,4 +213,13 @@ What changed in the tooling, and why.
 
 Rules from here on. Push only to that repository and only through the guard. Deploy the site only with the script and only as a preview. No custom domain, no promotion to production, no share link and no option that creates another way through the login wall. The owner's yes of 4 December covered the first push and the first deployment; for later reruns the owner's instruction is to redeploy to the same project.
 
-One thing to avoid: importing the GitHub repository into Vercel. The repository is a modelling project and Vercel cannot build it as a web application (it stops with `PYTHON_ENTRYPOINT_NOT_FOUND`); the site is the generated folder `site/`, which is not in git. An import made on 4 December created a second project whose builds failed in that way. It serves nothing and is not part of this set-up.
+One thing to avoid: importing the GitHub repository into Vercel. The repository is a modelling project and Vercel cannot build it as a web application (it stops with `PYTHON_ENTRYPOINT_NOT_FOUND`); the site is the generated folder `site/`, which is not in git. An import made on 4 December created a second project whose builds failed in that way. It serves nothing and is not part of this set-up. Changed the same day by D25: `site/` is now in git.
+
+## D25. The built site is tracked in git, and the owner makes the deployments (4 December 2026)
+
+After D24 the owner wrote that they will make the deployments themselves and asked for the material to be put into git for now. Two things follow.
+
+1. `site/` is no longer ignored. The pages as last built are committed with the code that builds them, so the private repository holds everything a deployment needs. The link to a hosting project (`site/.vercel`) stays ignored and no environment file is tracked. Most of the folder's weight is copies of files that were already tracked (the data tables, the figures, the PDF, the guide and the explorer). Git stores identical content once, so the repository grows by little more than the web pages.
+2. Deployments are the owner's. From this decision on nothing is deployed, removed or changed on Vercel from here unless the owner asks for it. `tools/deploy_site.sh` stays as the checked way to upload a preview to the first project, for the owner to use or to ask for.
+
+What this costs. A generated folder in git can fall behind its sources. After any rerun `site/` has to be committed together with the outputs it was built from: `run_all.py` rebuilds it at the end of every full run and `git status` then shows it as changed. The non-disclosure scan covered `site/` while it was ignored and covers it now, as tracked files and as history.

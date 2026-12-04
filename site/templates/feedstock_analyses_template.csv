@@ -1,0 +1,3 @@
+# units: wt% oxides, ppm traces. NDA: store filled copies ONLY as data/raw/private/feedstock_analyses.csv (gitignored). 
+# Delete these comment lines or keep them (the readers skip lines starting with #). One row per sample.
+sample_id,date,lab,cao_wt_pct,mgo_wt_pct,na2o_wt_pct,k2o_wt_pct,sio2_wt_pct,al2o3_wt_pct,fe2o3t_wt_pct,tio2_wt_pct,loi_wt_pct,zr_ppm,nb_ppm,th_ppm,d50_um,bet_m2_g,xrd_notes

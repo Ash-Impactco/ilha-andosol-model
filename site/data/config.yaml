@@ -1,0 +1,435 @@
+# Planning model configuration: Isometric EW in Agriculture v1.3 on Azorean Andosols (grazed pasture)
+# PLANNING MODEL ONLY. No rock has been spread and no field data exist. Nothing produced from
+# this file is measured or creditable removal.
+#
+# Every prior has: dist, its parameters, units, source (keys in models/references.py) and a note.
+# Distributions understood by models/common.py (sample_prior and salib_problem):
+#   fixed(value) | uniform(low, high) | loguniform(low, high) | triangular(low, mode, high)
+#   normal(mean, sd[, low, high]) | lognormal(median, gsd[, low, high])
+# from_table: "andosol|<parameter>" or "feedstock|<parameter>" fills low/mode/high from the
+# tracked parameter tables at load time, so derived numbers are never typed twice.
+# Local overrides: data/raw/private/feedstock_private.json (NDA feedstock, gitignored) and
+# data/field/overrides.yaml (written by update_with_field_data.py once field data exist).
+
+meta:
+  seed: 20261203
+  n_mc: 10000
+  n_sobol_base: 2048          # Saltelli base sample; total runs = n * (2D + 2)
+  years: [1, 3, 5, 10, 30]
+  planning_percentiles: [30, 40, 50, 90]
+  percentile_note: "Planning percentiles of the prior Monte Carlo (P30 below the median, P90 above). Not the protocol's P30, which is taken on the bootstrapped distribution of measured removal (DECISIONS D12)."
+  z_p30: 0.5244               # one-sided normal quantile: P30 is 0.5244 standard deviations below the median
+
+design:
+  area_ha: 10
+  altitude_m: [290, 660]
+  rates_t_ha: [1, 40, 100]          # brief: 0.1, 4 and 10 kg/m2
+  explorer_extra_rates_t_ha: [20, 80]
+  treatments: [control_bau, no_rock, lime, rock_low, rock_high]
+  plot_m: [80, 80]                  # user's earlier trial model (D2)
+  blocks: 4
+  cores_per_composite: 15
+  individual_cores_per_plot: 6
+  depths_cm: ["0-10", "10-20", "20-30", "30-60"]
+  nfz_depth_m: 0.6                  # 0-20 plus 20-60 cm column (brief)
+  deep_sampling_m: 1.0              # protocol line 1652: 60 cm to 1 m
+  lysimeters: 32
+  mesocosm: {soil_depth_cm: 30, column_diameter_cm: 15, replicates: 4, months: 12}
+
+scenarios:
+  parent: [basaltic, trachytic]
+  land_use: [pasture, arable]
+  pco2_ppm: [4000, 10000, 30000]    # 4,000 is the protocol default for unsaturated soils (G-H3BY-0); others only if soil gas is measured (D13)
+  n_kg_ha_yr: [0, 50, 150]
+  method_b_ph: [insitu, lab]        # D13 switch
+  rainfall: [stations, localnote]   # D9
+
+priors:
+  # ---------------- soil -----------------------------------------------------------------
+  soil_ph_lab:
+    dist: triangular
+    from_table: "andosol|Soil pH (H2O)"
+    units: "-"
+    source: madruga2015; farm2024
+    note: "Soil-water slurry pH. Ap horizons 5.4-5.6; another São Miguel farm 5.2-6.5 (indicative)."
+  bulk_density_g_cm3:
+    dist: triangular
+    from_table: "andosol|Bulk density"
+    units: g/cm3
+    source: madruga2015; fontes2004; assume
+    note: "Andosol topsoils are light."
+  cec7_cmolc_kg:
+    dist: triangular
+    from_table: "andosol|CEC at pH 7 (derived)"
+    units: cmolc/kg
+    source: code; madruga2015; farm2024
+    note: "Sum of bases over base saturation."
+  ecec_cmolc_kg:
+    dist: triangular
+    from_table: "andosol|Effective CEC at field pH (derived)"
+    units: cmolc/kg
+    source: code; madruga2015; auxtero2009
+    note: "Sum of bases plus exchangeable Al. Used as the exchange capacity active at field pH."
+  cec_ph_slope:
+    dist: triangular
+    from_table: "andosol|pH dependence of CEC (variable charge, derived)"
+    units: cmolc/kg per pH unit
+    source: code; auxtero2004; madeira2003
+    note: "Variable charge: extra exchange capacity per unit rise in pH."
+  base_saturation:
+    dist: triangular
+    low: 0.26
+    mode: 0.50
+    high: 0.77
+    units: fraction
+    source: farm2024
+    note: "Indicative only (another farm)."
+  theta_fc:
+    dist: uniform
+    low: 0.45
+    high: 0.65
+    units: m3/m3
+    source: assume; fontes2004
+    note: "Volumetric water content near field capacity; Andosols hold much water (A23)."
+  soil_temp_c:
+    dist: triangular
+    from_table: "andosol|Soil temperature"
+    units: degC
+    source: climaat; madruga2015; assume
+    note: "290-660 m."
+  soil_cv:
+    dist: uniform
+    low: 0.05
+    high: 0.30
+    units: "-"
+    source: brief; suhrhoff2025
+    note: "Sample-to-sample coefficient of variation of soil concentrations after compositing."
+  residual_enrichment:
+    dist: uniform
+    low: 1.0
+    high: 1.6
+    units: x parent
+    source: assume
+    note: "A16."
+  om_dilution:
+    dist: uniform
+    low: 0.08
+    high: 0.25
+    units: mass fraction
+    source: assume; auxtero2009
+    note: "A16."
+  soil_camg_retained:
+    dist: triangular
+    from_table: "andosol|Soil total Ca+Mg retained from parent, basaltic"
+    units: fraction of parent
+    source: assume
+    note: "Basaltic scenario; trachytic scenario uses its own row."
+  # ---------------- water ----------------------------------------------------------------
+  rainfall_mm:
+    dist: triangular
+    from_table: "andosol|Rainfall at trial, 290-660 m (derived)"
+    units: mm/yr
+    source: silva2025; code
+    note: "Altitude regressions (D6). Local-note scenario replaces this with 1,000-1,500 mm (D9)."
+  aet_mm:
+    dist: triangular
+    from_table: "andosol|Actual evapotranspiration"
+    units: mm/yr
+    source: cruz2009; assume
+    note: "A13."
+  runoff_frac:
+    dist: triangular
+    from_table: "andosol|Surface runoff fraction"
+    units: fraction of rainfall
+    source: assume; fontes2004
+    note: "A13."
+  # ---------------- feedstock (NDA: potentials come from the private overlay at run time) --
+  fs_potential_rel:
+    dist: normal
+    mean: 1.0
+    sd: 0.05
+    low: 0.85
+    high: 1.15
+    units: x analysis
+    source: assume
+    note: "Relative error of the feedstock cation content (analysis plus stockpile, A22)."
+  fs_density_g_cm3:
+    dist: uniform
+    from_table: "feedstock|Feedstock particle density"
+    units: g/cm3
+    source: localsheet
+    note: "D9."
+  diss_rate_per_yr:
+    dist: loguniform
+    low: 0.01
+    high: 0.10
+    units: fraction of remaining rock per year
+    source: brief
+    note: "First-order dissolution of the 0-4 mm fines; the brief's 1-10%/yr. Replace with lab and mesocosm results."
+  # ---------------- soil-based quantification terms (protocol Equation 4) ------------------
+  biomass_export_frac:
+    dist: triangular
+    low: 0.0
+    mode: 0.01
+    high: 0.05
+    units: fraction of released cations
+    source: assume; vienne2026soil
+    note: "Grazed pasture exports little; Vienne et al. found plant uptake about 1/100 of soil retention."
+  new_carbonate_frac:
+    dist: triangular
+    low: 0.0
+    mode: 0.0
+    high: 0.02
+    units: fraction of released cations
+    source: assume
+    note: "Acid Andosols are far from calcite saturation; checked with PHREEQC saturation indices in Model 2."
+  method_b_logk:
+    dist: uniform
+    low: -7.89
+    high: -7.82
+    units: log10 (KH*K1)
+    source: dietzen2026; code
+    note: "-7.89 reproduces both published Method B end points; -7.82 is the 25 degC standard value (D5)."
+  insitu_ph_offset:
+    dist: fixed
+    value: 0.0
+    units: pH units
+    source: code
+    note: "Placeholder: in-situ pH is computed from lab pH by conserving alkalinity at soil pCO2 (Dietzen et al. 2026)."
+  h_per_n:
+    dist: uniform
+    low: 1.0
+    high: 2.0
+    units: mol H+ per mol N applied
+    source: assume
+    note: "Nitrification of ammonium gives 2 mol H+ per mol NH4-N; urea and ammonium nitrate give about 1 per mol of total N. Used for the protocol's Method C deduction (A24)."
+  n_leach_frac:
+    dist: uniform
+    low: 0.1
+    high: 0.4
+    units: fraction of applied N leached below 60 cm as nitrate
+    source: assume
+    note: "Leached nitrate is the acid that stays in the Model 2 column (nitrate taken up by grass returns its alkalinity). A24."
+  sub_sum_bases_cmolc_kg:
+    dist: uniform
+    low: 0.8
+    high: 2.5
+    units: cmolc/kg
+    source: brief; assume
+    note: "Sum of exchangeable bases in the 20-60 cm Bw horizon: Ca 0.4-0.56 (brief) plus assumed Mg, K and Na (A31)."
+  sub_cec_ph_slope:
+    dist: loguniform
+    low: 1.0
+    high: 16.5
+    units: cmolc/kg per pH unit
+    source: assume; code
+    note: "Variable charge of the allophanic Bw horizon; no subsoil CEC data, so the topsoil-derived range is used (A31)."
+  sub_ph_lab:
+    dist: fixed
+    value: 5.8
+    units: "-"
+    source: assume
+    note: "Bw horizon water pH (A31)."
+  sub_bulk_density:
+    dist: fixed
+    value: 0.75
+    units: g/cm3
+    source: assume
+    note: "Bw horizon (A31)."
+  diss_ph_order:
+    dist: uniform
+    low: 0.2
+    high: 0.6
+    units: "-"
+    source: palandri2004; gislason2003; assume
+    note: "Order of the dissolution rate in H+ activity (rate scales with 10^(-n x pH change)); acid-mechanism orders of basaltic minerals and glass fall in this range. Model 2 slows dissolution as the rock raises pH (A31)."
+  # ---------------- downstream (Model 3) ----------------------------------------------------
+  sst_c:
+    dist: uniform
+    low: 15.0
+    high: 24.0
+    units: degC
+    source: assume
+    note: "Azores surface ocean seasonal range (A25). Replace with OceanSODA-ETHZ at the nearest 1-degree cell."
+  sss:
+    dist: uniform
+    low: 35.9
+    high: 36.5
+    units: psu
+    source: assume
+    note: "A25."
+  pco2_atm_uatm:
+    dist: uniform
+    low: 420
+    high: 440
+    units: uatm
+    source: assume
+    note: "2026-2030 atmosphere (A25)."
+  stream_alk_meq_l:
+    dist: uniform
+    low: 0.2
+    high: 1.0
+    units: meq/L
+    source: assume
+    note: "Low-alkalinity stream water draining young volcanic soils; no chemistry for the trial catchment was found (A32)."
+  stream_ph:
+    dist: uniform
+    low: 6.3
+    high: 7.6
+    units: "-"
+    source: assume; cruz2015
+    note: "The stream itself is above pH 6. The module asks for outgassing to be quantified when the effluent or the mixture is below pH 6 (River and Ocean Losses v1.0); the drainage is, so Model 3 re-equilibrates every mixture with the stream's pCO2 and the river factor includes the effect (REVIEW.md m3)."
+  # ---------------- emissions -----------------------------------------------------------------
+  haul_km:
+    dist: uniform
+    low: 10
+    high: 40
+    units: km one way
+    source: assume
+    note: "Quarry to farm on São Miguel."
+  road_ef_kg_tkm:
+    dist: uniform
+    low: 0.06
+    high: 0.15
+    units: kg CO2e per t km (laden, with empty return)
+    source: assume
+    note: "Replace with the factor from the database chosen under the GHG Accounting Module (A26)."
+  spread_diesel_l_t:
+    dist: uniform
+    low: 0.3
+    high: 1.0
+    units: L per t
+    source: assume
+    note: "Loading and spreading (A26)."
+  diesel_ef_kg_l:
+    dist: fixed
+    value: 2.68
+    units: kg CO2 per L
+    source: assume
+    note: "Typical diesel combustion factor; replace with the GHG module's database value (A26)."
+  feedstock_embodied_kg_t:
+    dist: uniform
+    low: 0.0
+    high: 5.0
+    units: kg CO2e per t
+    source: assume
+    note: "Share of quarry emissions allocated to fines; depends on the allocation rule (Isometric question 5)."
+  monitoring_t_ha_yr:
+    dist: uniform
+    low: 0.005
+    high: 0.05
+    units: t CO2e per ha per yr
+    source: assume
+    note: "Sampling travel and sample shipping."
+  lab_field_factor:
+    dist: loguniform
+    low: 10
+    high: 1000
+    units: ratio of laboratory to field dissolution rate
+    source: white2003; assume
+    note: "Laboratory silicate dissolution rates commonly exceed field rates by one to several orders of magnitude; a wide prior until mesocosms calibrate it (A36)."
+  # ---------------- biochar and rock-char (scenario module) --------------------------------
+  biochar_pyrolysis_c:
+    dist: uniform
+    low: 400
+    high: 700
+    units: degC
+    source: assume
+    note: "Sets carbon content (Woolf et al. 2021 eq 1) and persistence class."
+  biochar_ash_frac:
+    dist: uniform
+    low: 0.05
+    high: 0.30
+    units: mass fraction
+    source: assume
+    note: "Woolf et al. 2021 eq 4: F_C = F_C,daf (1 - ash)."
+  biochar_weathering_mult:
+    dist: triangular
+    low: 0.9
+    mode: 1.0
+    high: 1.3
+    units: x rock dissolution rate
+    source: tepas2026; vorrath2025; vienne2026bg
+    note: "No clear acceleration in the field so far (D7)."
+  biochar_cec_gain:
+    dist: uniform
+    low: 0.0
+    high: 0.05
+    units: cmolc/kg soil per t/ha biochar
+    source: assume
+    note: "Small extra exchange capacity, which slows cation export (A27)."
+  biochar_alkalinity:
+    dist: uniform
+    low: 0.0
+    high: 0.10
+    units: t CaCO3-eq per t biochar
+    source: assume
+    note: "Liming value of biochar ash (A27)."
+  biochar_rate_t_ha:
+    dist: triangular
+    low: 5.0
+    mode: 10.0
+    high: 20.0
+    units: t/ha dry biochar
+    source: assume
+    note: "Biochar spread with the rock in the rock + biochar scenario (A34)."
+  rockchar_biochar_share:
+    dist: uniform
+    low: 0.1
+    high: 0.3
+    units: mass fraction of biochar in the blend
+    source: assume
+    note: "Rock-char is modelled as a premixed blend of rock and biochar spread at the same product rate as rock alone; a co-pyrolysed product is not modelled (A34)."
+  breakthrough_fill_frac:
+    dist: uniform
+    low: 0.7
+    high: 1.0
+    units: fraction of 0-60 cm exchange acidity (to pH 7)
+    source: assume
+    note: "Proton-budget ledger only: share of the exchange acidity that must be neutralised before carbonic alkalinity leaves 60 cm. Model 2 resolves this explicitly (A34)."
+
+costs_eur:                           # indicative 2026 prices, all assumptions (A28): replace with quotes
+  soil_total_digest_icp: [40, 80]
+  soil_cec_bs: [30, 60]
+  soil_ph: [5, 10]
+  soil_gas_probe_season: [300, 600]
+  lysimeter_installed: [500, 1500]
+  water_sample_alk_cations: [30, 60]
+  feedstock_xrd_quant: [150, 300]
+  feedstock_trace_icpms: [100, 200]
+  feedstock_bet: [100, 200]
+  feedstock_psd_laser: [50, 100]
+  batch_reactor_series: [1500, 4000]
+  soil_column_series: [3000, 8000]
+  carbon_price_eur_t: [150, 400]     # only to express value of information in euros
+
+statistics:
+  alpha: 0.05
+  power: 0.80
+  tail: one-sided                    # protocol line 1132 (R-GHTQ-1)
+  n_sim_power: 400
+  tests: [t_test, mann_whitney, anova_blocks, manova_pillai, mixed_model, holm_contrasts, variance_components]
+  plot_var_ratio: [0.05, 0.25, 1.0]  # plot-to-plot variance of a change, as a share of the core-to-core variance; swept (A35)
+  plot_app_cv: 0.10                  # plot-to-plot error in the applied rate, checked with catch trays (A35)
+  plot_tau_cv: 0.25                  # plot-to-plot variation in how much rock dissolved (A35)
+  core_sd_ph: 0.15                   # core-to-core standard deviation of soil pH (A35)
+  core_sd_bs: 0.05                   # core-to-core standard deviation of base saturation, as a fraction (A35)
+  alley_m: 8                         # untreated strip between plots (user's earlier trial model)
+  plot_sides_m: [80, 64, 48]         # 5, 4 and 3 spreading bouts of 16 m
+
+lab:                                 # lab simulator settings (models/lab_simulator.py; A36)
+  batch_ph: [4.0, 5.0, 6.0]          # pH-stat batch reactors
+  batch_days: [1, 3, 7, 14, 28]
+  batch_replicates: 3
+  batch_solid_g_per_l: 10
+  batch_analytical_cv: 0.05
+  batch_replicate_cv: 0.10
+  icp_loq_meq_l: 0.005               # sum of Ca, Mg, Na and K at the limit of quantification
+  lab_order_extra_sd: 0.05           # allowance for the lab pH order differing from the field order
+  column_weeks: 16
+  column_field_years_of_drainage: 3
+  column_pco2_ppm: 1000              # free-draining columns open to air with some respiration
+  column_intervals: 4                # effluent composites per column run
+  mesocosm_sd_bs: 0.02               # replicate-to-replicate SD of base saturation in homogenised mesocosm soil
+  mesocosm_sd_ph: 0.05
+  mesocosm_field_log10_sd: 0.15      # mesocosm rate differs from the field rate by about a factor of 1.4 (1 SD)

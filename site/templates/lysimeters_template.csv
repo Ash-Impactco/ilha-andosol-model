@@ -1,0 +1,3 @@
+# units: drainage in mm since the previous sample; concentrations in mg/L; alkalinity meq/L; rate_t_ha = 0 for controls. 
+# Delete these comment lines or keep them (the readers skip lines starting with #). One row per sample.
+sample_id,date,lysimeter_id,block,plot,treatment,rate_t_ha,depth_cm,year_since_spreading,drainage_mm_since_last,ph,alkalinity_meq_l,ca_mg_l,mg_mg_l,na_mg_l,k_mg_l,no3_n_mg_l,cl_mg_l,so4_mg_l,si_mg_l,dic_mg_c_l,lab,notes

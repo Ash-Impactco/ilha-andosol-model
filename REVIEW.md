@@ -347,6 +347,8 @@ The templates in `data/field/templates` take these data, and `run_all.py update`
   without cookies with a redirect to Vercel's login page. The site is deployed as a preview by
   `tools/deploy_site.sh`, and every address requested on it gave the same redirect. Not checked: the pages as a
   signed-in member sees them, which needs the owner's own login.
+- **Site, later the same day (D25).** At the owner's request `site/` is now tracked in git and the owner makes the
+  deployments. Nothing further was deployed, removed or changed on Vercel from here.
 - **GitHub.** The request asked for a push to a new private repository and also said not to push anywhere, so the
   push was held (decision D23). The owner approved it on 4 December 2026 (decision D24). Checked before the push:
   `data/raw` is ignored by git; the non-disclosure scan passes, with no test skipped, on the tracked files, the git

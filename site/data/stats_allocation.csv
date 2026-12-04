@@ -1,0 +1,13 @@
+layout,year,var_ratio,blocks,cores,test,response,contrast,power
+planned_5x4_80m,1,0.25,3,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.4725
+planned_5x4_80m,1,0.25,3,15,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.6125
+planned_5x4_80m,1,0.25,3,30,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.61
+planned_5x4_80m,1,0.25,4,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.6075
+planned_5x4_80m,1,0.25,4,15,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.68
+planned_5x4_80m,1,0.25,4,30,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.7325
+planned_5x4_80m,1,0.25,6,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.83
+planned_5x4_80m,1,0.25,6,15,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.905
+planned_5x4_80m,1,0.25,6,30,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9125
+planned_5x4_80m,1,0.25,8,6,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.8975
+planned_5x4_80m,1,0.25,8,15,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9675
+planned_5x4_80m,1,0.25,8,30,Holm-adjusted contrast vs control (one-sided),d_bs,rock_40,0.9825

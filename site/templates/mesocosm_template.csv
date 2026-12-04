@@ -1,0 +1,3 @@
+# units: record = leachate (fill the water columns) or soil (fill the soil columns, end of test); mg/L, cmolc/kg. 
+# Delete these comment lines or keep them (the readers skip lines starting with #). One row per sample.
+mesocosm_id,treatment,rate_t_ha_equiv,record,date,leachate_ml,ph,alkalinity_meq_l,ca_mg_l,mg_mg_l,na_mg_l,k_mg_l,depth_top_cm,depth_bottom_cm,ph_h2o,cec7_cmolc_kg,exch_ca_cmolc_kg,exch_mg_cmolc_kg,exch_k_cmolc_kg,exch_na_cmolc_kg,exch_al_cmolc_kg,notes

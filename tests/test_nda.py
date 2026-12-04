@@ -29,7 +29,7 @@ def _candidate_files():
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
     files = [ROOT / f for f in out if f]
     extra = [ROOT / "report" / "interactive" / "explorer.html"]
-    site = ROOT / "site"                       # generated and git-ignored, but it is what gets hosted: scan it too
+    site = ROOT / "site"                       # generated (tracked since D25): it is what gets hosted, so scan every file in it
     if site.is_dir():
         extra += [f for f in site.rglob("*") if ".vercel" not in f.parts]
     return [f for f in dict.fromkeys(files + extra) if f.exists() and f.is_file()]

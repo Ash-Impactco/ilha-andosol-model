@@ -1,0 +1,5 @@
+design,density_ha_per_sample,area_ha,samples
+"3-plot, control or treatment plots",0.075,2.56,35
+"3-plot, deployment area (10 ha)",2.85,10.0,4
+"2-plot, any plot",1.0,2.56,3
+Protocol example: 25 ha control (3-plot),0.075,25.0,334

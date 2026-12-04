@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab test plan and field data templates | Andosol planning model (private)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="t">Enhanced weathering on Azorean Andosols: planning model (private; not a carbon claim)</div><nav><a href="index.html">Home</a><a href="guide.html">Guide</a><a href="explorer.html">Explorer</a><a href="report.html">Report</a><a href="methods.html">Methods</a><a href="parameters.html">Parameters</a><a href="results.html">Results</a><a href="validation.html">Validation</a><a href="assumptions.html">Assumptions</a><a href="decisions.html">Decisions</a><a href="limitations.html">Limits</a><a href="review.html">Review</a><a href="lab-and-field.html" class="on">Lab and field</a><a href="requirements.html">Protocol checklist</a><a href="references.html">References</a></nav></header>
+<main>
+<h1>Lab test plan and field data templates</h1>
+<div class="toc"><strong>On this page</strong><ul><li><a href="#lab">Lab test plan (planning model output)</a></li><li><a href="#field">Field and lab data: how results update the model</a></li><li><a href="#templates">Templates</a></li></ul></div>
+<h2 id="lab">Lab test plan (planning model output)</h2><p>PLANNING DOCUMENT. No lab test has been run and no rock has been spread. Every number below is a model prediction from <code>models/lab_simulator.py</code> (run with <code>run_all.py lab</code>) under the priors in <code>config.yaml</code>; none is a measurement. The feedstock is São Miguel quarry basalt (anonymised); its composition stays private.</p>
+<h3 id="what-each-test-can-and-cannot-tell-us">What each test can and cannot tell us</h3>
+<div class="tw"><table><thead><tr><th>Test</th><th>Informs</th><th>Cannot inform</th><th>Planning verdict</th></tr></thead><tbody><tr><td>Batch reactors (pH-stat)</td><td>pH order of dissolution; relative reactivity of size fractions</td><td>Field dissolution rate (the lab-to-field factor spans 10 to 1,000; white2003, A36)</td><td>Cheap; run once for the order</td></tr><tr><td>Soil columns (60 cm, synthetic rain)</td><td>Where released charge goes: exchanger versus effluent; pH and base saturation response by depth</td><td>Field rate (repacked, wet, no plants)</td><td>Run to fix the endpoints the field trial must measure</td></tr><tr><td>Mesocosms (30 cm, 12 months, outdoors)</td><td>Field-relevant rate by mass balance; size of the base saturation and pH signal</td><td>Subsoil fate below 30 cm</td><td>Highest value lab test</td></tr></tbody></table></div>
+<h3 id="batch-reactors">Batch reactors</h3>
+<p>Design simulated: pH-stat at pH 4, 5, 6; sampling at days 1, 3, 7, 14, 28; 10 g/L; analytical CV 5%, replicate CV 10%; values below the ICP limit of quantification dropped.</p>
+<div class="tw"><table><thead><tr><th>Design</th><th>Reactors</th><th>Samples</th><th>SE of pH order</th><th>Order SD before -&gt; after</th><th>Field log10 rate SD before -&gt; after</th><th>Indicative cost (EUR)</th></tr></thead><tbody><tr><td>2 pH x 2 replicates</td><td>4</td><td>20</td><td>0.023</td><td>0.115 -&gt; 0.050</td><td>0.289 -&gt; 0.258</td><td>1,220</td></tr><tr><td>3 pH x 3 replicates</td><td>9</td><td>45</td><td>0.020</td><td>0.115 -&gt; 0.049</td><td>0.289 -&gt; 0.258</td><td>2,750</td></tr><tr><td>4 pH x 3 replicates</td><td>12</td><td>60</td><td>0.013</td><td>0.115 -&gt; 0.047</td><td>0.289 -&gt; 0.258</td><td>3,670</td></tr></tbody></table></div>
+<p>Reading: batch reactors pin down the pH order but leave the field rate almost as uncertain as before, because the lab-to-field factor is wider than the prior on the field rate itself. Do not use a batch rate as a field rate.</p>
+<p>Self-test of the recalibration path (synthetic data, three known truths, 25 data sets each): mean fitted pH order 0.303, 0.402, 0.551 against true 0.30, 0.40, 0.55; the nominal 95% interval built from the plain reactor-bootstrap SE (+/-1.96 SE) covered the true order in 80%, 84%, 88% of data sets and the true lab rate in 88%, 92%, 96%. With 25 data sets a coverage figure has a sampling error of about 4 points, so the plain interval is too narrow for the order: 9 reactors leave only 6 replicate degrees of freedom. The SE handed to the updater is therefore widened by 1.25 (t multiplier over 1.96); with it the interval covered the true order in 84%, 100%, 92% and the true lab rate in 96%, 96%, 96% of data sets. The spread of the fitted order across data sets (0.021, 0.019, 0.019) is close to the mean bootstrap SE (0.018, 0.019, 0.021), so the SE itself is not biased; it is only uncertain. Report lab intervals with the t multiplier.</p>
+<h3 id="soil-columns">Soil columns</h3>
+<p>Simulated: Model 2's 60 cm Andosol column (topsoil 0-20 cm over subsoil), rock mixed into 0-10 cm, irrigated with synthetic rain equal to 3 years of field drainage over 16 weeks, pCO2 1000 ppm, no fertiliser.</p>
+<div class="tw"><table><thead><tr><th>Rate (t/ha)</th><th>Field rate quantile</th><th>Released (share of charge)</th><th>Held on exchanger</th><th>In effluent</th><th>pH change 0-10 cm</th><th>Base saturation change 0-10 cm</th></tr></thead><tbody><tr><td>40</td><td>P10</td><td>0.0038</td><td>1.000</td><td>0.0000</td><td>0.015</td><td>0.009</td></tr><tr><td>40</td><td>P50</td><td>0.0095</td><td>1.000</td><td>0.0000</td><td>0.037</td><td>0.022</td></tr><tr><td>40</td><td>P90</td><td>0.0230</td><td>1.000</td><td>0.0000</td><td>0.090</td><td>0.054</td></tr><tr><td>100</td><td>P10</td><td>0.0038</td><td>1.000</td><td>0.0000</td><td>0.037</td><td>0.022</td></tr><tr><td>100</td><td>P50</td><td>0.0092</td><td>1.000</td><td>0.0000</td><td>0.090</td><td>0.054</td></tr><tr><td>100</td><td>P90</td><td>0.0217</td><td>1.000</td><td>0.0000</td><td>0.216</td><td>0.128</td></tr></tbody></table></div>
+<p>Reading: nearly all released charge stays on the exchanger, so effluent chemistry alone would miss the dissolution. End-of-test destructive sampling by depth (exchangeable Ca, Mg, Na, K, Al and pH) is the measurement that matters.</p>
+<h3 id="mesocosms">Mesocosms</h3>
+<p>Simulated: Model 2 at central field conditions for 12 months; leachate collected at 30 cm; rock in 0-10 cm. Between-mesocosm SD for homogenised soil: base saturation 0.02, pH 0.05 (A36).</p>
+<div class="tw"><table><thead><tr><th>Rate (t/ha)</th><th>Field rate quantile</th><th>Released after 12 months</th><th>Held in 0-30 cm</th><th>Leached past 30 cm</th><th>pH change 0-10 cm</th><th>Base saturation change 0-10 cm</th></tr></thead><tbody><tr><td>40</td><td>P10</td><td>0.0131</td><td>1.000</td><td>0.0000</td><td>0.052</td><td>0.031</td></tr><tr><td>40</td><td>P50</td><td>0.0316</td><td>1.000</td><td>0.0000</td><td>0.127</td><td>0.075</td></tr><tr><td>40</td><td>P90</td><td>0.0717</td><td>1.000</td><td>0.0000</td><td>0.296</td><td>0.169</td></tr><tr><td>100</td><td>P10</td><td>0.0127</td><td>1.000</td><td>0.0000</td><td>0.127</td><td>0.075</td></tr><tr><td>100</td><td>P50</td><td>0.0292</td><td>1.000</td><td>0.0000</td><td>0.301</td><td>0.172</td></tr><tr><td>100</td><td>P90</td><td>0.0601</td><td>1.000</td><td>0.0000</td><td>0.728</td><td>0.354</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Rate (t/ha)</th><th>Mesocosms per treatment</th><th>Power, base saturation (homogenised / field-core SD)</th><th>Power, pH (homogenised / field-core SD)</th><th>Field log10 rate SD before -&gt; after</th></tr></thead><tbody><tr><td>40</td><td>3</td><td>0.98 / 0.45</td><td>0.81 / 0.22</td><td>0.289 -&gt; 0.151</td></tr><tr><td>40</td><td>4</td><td>1.00 / 0.59</td><td>0.93 / 0.28</td><td>0.289 -&gt; 0.147</td></tr><tr><td>40</td><td>6</td><td>1.00 / 0.78</td><td>0.99 / 0.39</td><td>0.289 -&gt; 0.143</td></tr><tr><td>40</td><td>8</td><td>1.00 / 0.88</td><td>1.00 / 0.48</td><td>0.289 -&gt; 0.141</td></tr><tr><td>40</td><td>12</td><td>1.00 / 0.97</td><td>1.00 / 0.64</td><td>0.289 -&gt; 0.138</td></tr><tr><td>100</td><td>3</td><td>1.00 / 0.96</td><td>1.00 / 0.65</td><td>0.289 -&gt; 0.137</td></tr><tr><td>100</td><td>4</td><td>1.00 / 1.00</td><td>1.00 / 0.80</td><td>0.289 -&gt; 0.136</td></tr><tr><td>100</td><td>6</td><td>1.00 / 1.00</td><td>1.00 / 0.94</td><td>0.289 -&gt; 0.135</td></tr><tr><td>100</td><td>8</td><td>1.00 / 1.00</td><td>1.00 / 0.98</td><td>0.289 -&gt; 0.135</td></tr><tr><td>100</td><td>12</td><td>1.00 / 1.00</td><td>1.00 / 1.00</td><td>0.289 -&gt; 0.134</td></tr></tbody></table></div>
+<h3 id="recommended-sequence">Recommended sequence</h3>
+<ol>
+<li>Feedstock characterisation first (replicate oxides, XRD, particle size): it sets the denominator of every rate. Results go to <code>data/raw/private/feedstock_analyses.csv</code> only (NDA).
+</li>
+<li>Batch reactors, 3 pH x 3 replicates: for the pH order. Indicative cost 2,750 EUR.
+</li>
+<li>Mesocosms at 100 t/ha equivalent plus controls, at least 3 per treatment, sampled destructively at 12 months: the main lab route to the field rate.
+</li>
+<li>Two to four soil columns (indicative 5,500 EUR per series) to confirm the exchanger-first behaviour and the depth profile.
+</li>
+<li>Enter results in the templates under <code>data/field/templates/</code>, run <code>update_with_field_data.py</code>, review <code>data/field/overrides_proposed.yaml</code>, then rename it <code>overrides.yaml</code> and rerun <code>run_all.py</code>.
+</li></ol>
+<h3 id="measurements-and-quality-control">Measurements and quality control</h3>
+<ul>
+<li>Solutions: Ca, Mg, Na, K, Si by ICP-OES; alkalinity by titration; pH; blanks and a certified reference water in every run.
+</li>
+<li>Soils: exchangeable Ca, Mg, Na, K (NH4OAc pH 7) and exchangeable Al (1 M KCl); pH in water and CaCl2; total digest Ca, Mg, Ti, Zr for the mass balance.
+</li>
+<li>Mass balance closure target: released charge accounted for within 10% (solution plus exchanger plus leachate).
+</li></ul>
+<p>Costs are indicative 2026 assumptions (config.yaml costs_eur, A28), not quotes.</p><h2 id="field">Field and lab data: how results update the model</h2><p>No field or lab data exist yet. This folder holds empty templates and, once results arrive, the files the updater reads. Nothing here is a measurement until you put one here.</p>
+<h3 id="workflow">Workflow</h3>
+<ol>
+<li>Copy a template from <code>templates/</code> to this folder under the name below and fill it, one row per sample.
+</li>
+<li>Run <code>.venv/bin/python models/update_with_field_data.py</code> (or <code>run_all.py update</code>).
+</li>
+<li>Read <code>data/derived/update_posterior_inputs.csv</code> and <code>update_posterior_outputs.csv</code> (prior against updated P5, P30, P50, P90, P95 for every input and for net removal at years 1, 3, 5, 10 and 30).
+</li>
+<li>Review <code>overrides_proposed.yaml</code>. To apply it in every model, rename it <code>overrides.yaml</code> and run <code>run_all.py</code>.
+</li></ol>
+<div class="tw"><table><thead><tr><th>File the updater reads</th><th>Template</th><th>What it gives the model</th></tr></thead><tbody><tr><td><code>observations.csv</code></td><td><code>observations_template.csv</code></td><td>Any summary observation (allowed names and units are listed in the template)</td></tr><tr><td><code>soil_cores.csv</code></td><td><code>soil_cores_template.csv</code></td><td>Baseline 0-10 cm CEC, base saturation, pH and bulk density (plot means, then field mean)</td></tr><tr><td><code>lysimeters.csv</code></td><td><code>lysimeters_template.csv</code></td><td>Annual drainage; treated minus control base-cation export per year and rate. Lysimeters at 30 cm or shallower (column <code>depth_cm</code>) are read as the flux leaving the 20 cm near-field zone, deeper ones as the flux leaving 60 cm</td></tr><tr><td><code>lab_batch.csv</code></td><td><code>lab_batch_template.csv</code></td><td>pH order of dissolution and a field-equivalent rate (wide: the lab-to-field factor, A36)</td></tr><tr><td><code>../raw/private/feedstock_analyses.csv</code></td><td><code>feedstock_analyses_template.csv</code></td><td>Feedstock cation content relative to the planning value (NDA: private folder only)</td></tr></tbody></table></div>
+<p>Column, mesocosm and later soil rounds are entered as summary rows in <code>observations.csv</code>:</p>
+<ul>
+<li>Mesocosm rate: release fraction F after t years from the mass balance (exchangeable gain in all layers plus leachate, treated minus control, as a share of the rock's charge). Enter <code>log10_diss_rate_per_yr</code> = log10(-ln(1 - F) / t), its standard error as <code>sd</code> with <code>n = 1</code>, and <code>extra_sd = 0.15</code> for the mesocosm-to-field difference (config <code>lab.mesocosm_field_log10_sd</code>).
+</li>
+<li>Field pH response: <code>delta_ph_0_20cm</code> (treated minus control change since spreading, 0-20 cm, with year and rate).
+</li>
+<li>Soil mass balance: <code>tau_visible_0_10cm</code> (dissolved fraction from total Ca+Mg against an immobile tracer). The model knows this sees only cations that left the sampled layer (DECISIONS D15), so a small value is expected.
+</li></ul>
+<h3 id="rules">Rules</h3>
+<ul>
+<li>Feedstock analyses are under NDA: keep them in <code>data/raw/private/</code> only. Never paste raw values into <code>observations.csv</code>; the updater uses only a ratio to the planning value.
+</li>
+<li>Keep one units system: the template headers state them.
+</li>
+<li>The updater never writes <code>overrides.yaml</code> itself. A person decides when the model's priors change.
+</li>
+<li>Planning outputs stay planning outputs: an updated distribution is still a model, not measured removal.
+</li></ul><h2 id="templates">Templates</h2><p>Empty templates; no lab or field data exist yet. The interactive <a href="guide.html">guide</a> lists each planned test with its predicted result.</p><ul><li><a href="templates/feedstock_analyses_template.csv">feedstock_analyses_template.csv</a><br><span class="note">Columns: # units: wt% oxides,  ppm traces. NDA: store filled copies ONLY as data/raw/private/feedstock_analyses.csv (gitignored). </span></li><li><a href="templates/lab_batch_template.csv">lab_batch_template.csv</a><br><span class="note">Columns: # units: pH-stat reactors; blanks have solid_g = 0; concentrations in mg/L. </span></li><li><a href="templates/lab_column_effluent_template.csv">lab_column_effluent_template.csv</a><br><span class="note">Columns: # units: one row per effluent composite; concentrations in mg/L. </span></li><li><a href="templates/lab_column_soil_template.csv">lab_column_soil_template.csv</a><br><span class="note">Columns: # units: end-of-test destructive sampling by depth; same units as soil_cores. </span></li><li><a href="templates/lysimeters_template.csv">lysimeters_template.csv</a><br><span class="note">Columns: # units: drainage in mm since the previous sample; concentrations in mg/L; alkalinity meq/L; rate_t_ha = 0 for controls. </span></li><li><a href="templates/mesocosm_template.csv">mesocosm_template.csv</a><br><span class="note">Columns: # units: record = leachate (fill the water columns) or soil (fill the soil columns,  end of test); mg/L,  cmolc/kg. </span></li><li><a href="templates/observations_template.csv">observations_template.csv</a><br><span class="note">Columns: # Summary observations for models/update_with_field_data.py. One row per observation.</span></li><li><a href="templates/soil_cores_template.csv">soil_cores_template.csv</a><br><span class="note">Columns: # units: sampling_round = baseline | year1 | year3 ...; cation exchange in cmolc/kg (NH4OAc pH 7; Al in 1 M KCl); totals in mg/kg (total digest); bulk density g/cm3. </span></li></ul>
+</main>
+<footer>Planning and decision model, not a carbon claim. No rock has been spread and no field data exist yet; nothing on this site is measured or creditable removal. Feedstock: São Miguel quarry basalt (anonymised). Built on 4 December 2026 by run_all.py from the same files as the report. Private: these pages are not indexed and sit behind a login.</footer>
+</body>
+</html>

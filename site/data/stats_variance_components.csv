@@ -1,0 +1,4 @@
+layout,year,var_ratio,true_between_plot_share,est_share_p10,est_share_p50,est_share_p90,p_share_zero
+planned_5x4_80m,5,0.05,0.048,0.0,0.015,0.188,0.463
+planned_5x4_80m,5,0.25,0.2,0.0,0.185,0.383,0.15
+planned_5x4_80m,5,1.0,0.5,0.273,0.494,0.64,0.01
