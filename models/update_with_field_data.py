@@ -67,7 +67,7 @@ MODEL = {
     "drainage_mm": ("mm/yr", "Annual drainage below the root zone (lysimeters)", (30.0, 0.0)),
     "delta_ph_0_20cm": ("pH", "Treated minus control change in 0-20 cm pH since spreading, year t, rate r", (0.02, 0.0)),
     "tau_visible_0_10cm": ("fraction", "Dissolved fraction seen by total-element soil mass balance in 0-10 cm, year t, rate r", (0.005, 0.0)),
-    "export_flux_eq_ha_yr": ("eq/ha/yr", "Treated minus control base-cation export below 60 cm in year t, rate r", (20.0, 0.3)),
+    "export_flux_eq_ha_yr": ("eq/ha/yr", "Treated minus control base-cation export below 60 cm in year t, rate r", (20.0, 0.3)),  # plus emulator CV error
 }
 OBS_COLS = ["observation", "value", "sd", "n", "year", "rate_t_ha", "extra_sd", "unit", "source", "note"]
 
@@ -246,6 +246,19 @@ def predict_model_obs(name, year, rate, inp, emu, eq_kg):
     raise ValueError(name)
 
 
+def export_emulator_sd(year, rate, inp, emu, eq_kg):
+    """Emulator error of the export flux: cross-validated RMSE of the export share (years 1, 5, 10, 30;
+    model2_emulator_cv.csv, chosen smoothing) times the released charge. Conservative: an error of the
+    cumulative share applied to one year's flux."""
+    cv = pd.read_csv(OUT / "model2_emulator_cv.csv").query("chosen == 1").iloc[0]
+    ys = [1, 5, 10, 30]
+    rmse = float(np.interp(year, ys, [cv[f"rmse_export_share_y{y}"] for y in ys]))
+    em = emulator_outputs(inp, emu, rate)
+    t = int(np.clip(round(year), 1, m4.NY)) - 1
+    tau = np.maximum.accumulate(em["release_frac"], axis=1)[:, t]
+    return rmse * tau * rate * 1000.0 * eq_kg * inp["fs_potential_rel"]
+
+
 def stage2_weights(obs, inp, emu, eq_kg):
     logw = np.zeros(len(inp["cec7_cmolc_kg"]))
     for _, r in obs[obs.observation.isin(list(MODEL))].iterrows():
@@ -253,7 +266,10 @@ def stage2_weights(obs, inp, emu, eq_kg):
         year = 1.0 if pd.isna(r["year"]) else float(r["year"])
         pred = predict_model_obs(r["observation"], year, rate, inp, emu, eq_kg)
         a, rel = MODEL[r["observation"]][2]
-        se = np.sqrt(_se(r) ** 2 + a ** 2 + (rel * np.abs(pred)) ** 2)
+        se2 = _se(r) ** 2 + a ** 2 + (rel * np.abs(pred)) ** 2
+        if r["observation"] == "export_flux_eq_ha_yr":
+            se2 = se2 + export_emulator_sd(year, rate, inp, emu, eq_kg) ** 2
+        se = np.sqrt(se2)
         logw += -0.5 * ((float(r["value"]) - pred) / se) ** 2 - np.log(se)
     w = np.exp(logw - logw.max())
     w /= w.sum()

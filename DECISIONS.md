@@ -10,18 +10,18 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | 1 Protocol | done: table, fact check, feedstock-module score, 10 questions | report/protocol_requirements.md |
 | 2 Parameters | done: tables, private overlay, config.yaml priors, loader and sampler | models/phase2_parameters.py, data/*.csv, config.yaml |
 | 3 Model 1 | done: sweep, contrast classes, prior power, sensitivity, Appendix 3 sample numbers, tests | models/model1_detectability.py |
-| 4 Model 2 | not started | models/model2_cation_fate.py |
-| 5 Model 3 | not started | models/model3_downstream.py |
-| 6 Model 4 | not started | models/model4_net_removal.py |
-| 6A Rock-char and trial statistics | not started | models/rockchar.py, models/trial_statistics.py |
-| 6B Lab simulator | not started | models/lab_simulator.py, report/lab_test_plan.md |
-| 6C Explorer | not started | report/interactive/explorer.html |
-| 7 Report | not started | report/Andosol_Isometric_Assessment.md and .pdf |
+| 4 Model 2 | done: PHREEQC column, scenarios, 300-run hypercube, emulator with cross-validation, Methods B and C | models/model2_cation_fate.py |
+| 5 Model 3 | done: river mixing, ocean factor, eta samples | models/model3_downstream.py |
+| 6 Model 4 | done: Monte Carlo, Sobol, tornado, value of information with noise floor; updater and templates | models/model4_net_removal.py, models/update_with_field_data.py |
+| 6A Rock-char and trial statistics | done: PHREEQC cases, proton-budget ledger, power, ANOVA, MANOVA, mixed models | models/rockchar.py, models/trial_statistics.py |
+| 6B Lab simulator | done: batch, columns, mesocosms, test plan, recalibration self-test | models/lab_simulator.py, report/lab_test_plan.md |
+| 6C Explorer | done: offline, black and white, seven tabs | models/build_explorer.py, report/interactive/explorer.html |
+| 7 Report | in progress | models/build_report.py, report/Andosol_Isometric_Assessment.md and .pdf |
 | 8 Verify | not started | tests/ |
 
 ## D1. Scope of the second brief
 
-The second brief (received during Phase 2) replaces the first. It keeps everything from the first and adds config.yaml priors, a fourth model (net removal with Sobol and value of information), a field-data updater, a lab simulator, an offline explorer, pytest checks and commits after each phase. A third message asked for (a) biochar and rock-char parameters in the model and (b) ANOVA, MANOVA and other variance-based statistics. Both are built: rock-char as a modelled scenario in Model 4 and the explorer, and trial statistics as a separate module (see A20 for how the request was read).
+The second brief (received during Phase 2) replaces the first. It keeps everything from the first and adds config.yaml priors, a fourth model (net removal with Sobol and value of information), a field-data updater, a lab simulator, an offline explorer, pytest checks and commits after each phase. A third message asked for (a) biochar and rock-char parameters in the model and (b) ANOVA, MANOVA and other variance-based statistics. Both are built as separate modules: rock-char in models/rockchar.py (PHREEQC cases in the Model 2 column, a proton-budget ledger and a check of soil mass balance bias, also shown in the explorer) and trial statistics in models/trial_statistics.py (see A20 for how the request was read).
 
 ## D2. Reuse of existing local work
 
@@ -112,3 +112,6 @@ At the user's request (third message), biochar and rock-char parameters and "ano
 
 The updater (models/update_with_field_data.py) works in two stages. Observations of a single prior (baseline soil, subsoil, feedstock ratio, soil heterogeneity, a lab or mesocosm rate) update that prior exactly on a 4,001-point grid in probability space; because the priors are independent these posteriors factorise, so they cannot collapse however precise the data. Observations that need the soil model (drainage, treated-minus-control pH change, dissolution visible to soil mass balance, cation export) then reweight the sample through the Model 2 emulator, and the effective sample size is reported. The updater writes proposed prior overrides for review and never applies them itself. A batch dissolution rate enters only through the wide lab-to-field factor, so by design it barely moves the field rate (lab_batch_design.csv); mesocosms are the lab route to the field rate. The self-test on synthetic data recovers the synthetic truth for every directly observed input, but leaves net removal almost unchanged, because net removal at 40 t/ha is dominated by monitoring emissions, which only the trial's own logistics records can inform.
 
+## D18. Value of information: noise floor and targets
+
+The value-of-information estimator (D12) bins the Monte Carlo sample by the inputs a measurement informs and averages the P30 within bins. With 10 bins and 10,000 draws this has a positive bias: random inputs that do nothing also show a small gain. Each target is therefore given a noise floor, the largest gain the same estimator finds for five sets of random dummy inputs of the same dimension, and a measurement is ranked only if it clears that floor (model4_voi.csv, column above_floor). Two further changes followed. First, net removal at 40 t/ha is dominated by the monitoring-emissions prior (Sobol first-order share about 0.95), and no soil measurement can move it; a first-year monitoring logistics log (trips, distances, sample shipping; indicative cost 200 EUR, A28) was added to the menu because it is the only measurement that informs that prior. Second, the first measurements are ranked on the targets that carry signal: the net balance after the measurement penalty at year 30 (dominated by the soil heterogeneity term), the fraction of rock dissolved at year 10 and the physical removal at year 30. The ranking on net removal itself is reported, with the note that most measurements on it do not clear the floor.

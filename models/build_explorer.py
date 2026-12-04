@@ -120,8 +120,12 @@ def m4_block():
         h = h.sort_values("year")
         out.setdefault(case, {})[metric] = dict(year=h.year.astype(int).tolist(), P30=arr(h.P30), P50=arr(h.P50), P90=arr(h.P90))
     voi = pd.read_csv(OUT / "model4_voi.csv")
-    voi = voi[voi.target == "net_y30_A_net"].sort_values("voi_per_eur", ascending=False)
-    return out, [dict(m=r.measurement, cost=sig(r.cost_eur), voi=sig(r.voi_t_ha), per=sig(r.voi_per_eur)) for r in voi.itertuples()]
+    packed = {}
+    for t, h in voi.groupby("target"):
+        h = h.sort_values(["above_floor", "voi_per_eur"], ascending=False)
+        packed[t] = [dict(m=r.measurement, cost=sig(r.cost_eur), voi=sig(r.voi_t_ha), floor=sig(r.noise_floor_t_ha),
+                          above=int(bool(r.above_floor)), per=sig(r.voi_per_eur)) for r in h.itertuples()]
+    return out, packed
 
 
 def rc_block():
@@ -270,7 +274,17 @@ button.play{border:1.5px solid #000;background:#fff;padding:3px 12px;cursor:poin
 <div class="panel"><h3>Net removal (t CO2e/ha): stored minus project emissions</h3><svg id="m_c1" width="460" height="270"></svg>
 <div class="note">Band: P30 to P90 of the prior Monte Carlo; solid line P50; dashed P30. The table also gives the net value after the measurement penalty (stored minus 0.524 standard errors of the soil mass balance with 30 samples, minus emissions).</div></div>
 <div class="panel"><h3>Percentiles by year</h3><div id="m_tab"></div></div>
-<div class="panel"><h3>Value of information (net removal at year 30)</h3><div id="m_voi"></div><div class="note">Expected gain in the P30 of net removal per euro of measurement (Model 4, D12). Costs are indicative assumptions (A28).</div></div>
+<div class="panel"><h3>Value of information of the first measurements</h3>
+<label class="ctl">Target<select id="m_voit">
+<option value="cert_y30_A_net" selected>Net after measurement penalty, year 30 (method A)</option>
+<option value="net_y30_A_net">Net removal, year 30 (method A)</option>
+<option value="net_y10_A_net">Net removal, year 10 (method A)</option>
+<option value="net_y30_B_insitu_net">Net removal, year 30 (method B, in situ)</option>
+<option value="stored_y30_A_net">Stored removal before emissions, year 30</option>
+<option value="physical_y30">Physical removal (charge leaving the soil), year 30</option>
+<option value="tau_y10">Fraction of rock dissolved, year 10 (a fraction, not t/ha)</option>
+</select></label>
+<div id="m_voi"></div><div class="note">Expected gain in the planning P30 of the chosen target if the measurement removed the uncertainty of its inputs (Model 4, D12, D18). The noise floor is the gain the same method finds for random inputs that do nothing; rows marked "no" do not clear it and should not be ranked. Costs are indicative assumptions (A28).</div></div>
 </div>
 </section>
 
@@ -431,7 +445,9 @@ function drawNet(){const r=$('m_rate').value,n=$('m_n').value,acc=$('m_acc').val
  const rows=[];metrics.forEach(([m,lab])=>{if(!c[m])return;c[m].year.forEach((y,i)=>{rows.push([lab,y,fmt(c[m].P30[i],3),fmt(c[m].P50[i],3),fmt(c[m].P90[i],3)]);});});
  $('m_tab').innerHTML=table(['Quantity','Year','P30','P50','P90'],rows);}
 ['m_rate','m_n','m_acc','m_par'].forEach(id=>$(id).addEventListener('input',drawNet));drawNet();
-$('m_voi').innerHTML=table(['First measurement','Cost (EUR)','Gain in P30 (t/ha)','Per EUR'],D.voi.map(v=>[v.m,fmt(v.cost,0),fmt(v.voi,4),ok(v.per)?Number(v.per).toExponential(1):'n/a']));
+function drawVOI(){const t=$('m_voit').value,v=D.voi[t]||[];const dp=t==='tau_y10'?5:4;
+ $('m_voi').innerHTML=table(['First measurement','Cost (EUR)','Gain in P30','Noise floor','Above floor','Gain per EUR'],v.map(r=>[r.m,fmt(r.cost,0),fmt(r.voi,dp),fmt(r.floor,dp),r.above?'yes':'no',(r.above&&ok(r.per))?Number(r.per).toExponential(1):'not ranked']));}
+$('m_voit').addEventListener('input',drawVOI);drawVOI();
 
 /* ---------------- rock-char ---------------- */
 const SC={rock:'Rock only',rock_lime:'Rock plus lime (2 t/ha)',rock_biochar:'Rock plus biochar (central)',rock_biochar_best:'Rock plus biochar (favourable case)',rockchar:'Rock-char blend'};

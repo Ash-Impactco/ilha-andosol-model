@@ -226,34 +226,50 @@ def measurement_menu(cfg):
         ("Soil heterogeneity pilot (30 cores, tracers)", ["soil_cv"], 30 * c["soil_total_digest_icp"]),
         ("Grazing offtake from farm records", ["biomass_export_frac"], 250.0),
         ("Bulk density and field water content (20 rings)", ["bulk_density_g_cm3", "theta_fc"], 20 * 15.0),
+        ("Monitoring logistics log (first year: trips, distances, sample shipping)", ["monitoring_t_ha_yr"], 200.0),
     ]
 
 
-def voi(cfg, inp, out_key_values, n_bins=10, seed=5):
-    """VOI_i = E[P30(Y | theta_i)] - P30(Y) (D12): bins of the informed inputs (quantile bins for one
-    input, k-means clusters for several), P30 within each bin, averaged over bins."""
+def _voi_from_labels(y, lab, p30):
+    cond = [(np.sum(lab == b), np.percentile(y[lab == b], 30)) for b in np.unique(lab) if np.sum(lab == b) >= 20]
+    return sum(w * v for w, v in cond) / sum(w for w, _ in cond) - p30
+
+
+def _labels(X, n_bins, seed):
     from scipy.cluster.vq import kmeans2
+    X = (X - X.mean(0)) / np.where(X.std(0) > 0, X.std(0), 1)
+    if X.shape[1] == 1:
+        edges = np.quantile(X[:, 0], np.linspace(0, 1, n_bins + 1))
+        return np.clip(np.searchsorted(edges, X[:, 0], side="right") - 1, 0, n_bins - 1)
+    _, lab = kmeans2(X, 2 * n_bins, seed=seed, minit="++")
+    return lab
+
+
+def voi(cfg, inp, out_key_values, n_bins=10, seed=5, n_dummy=5):
+    """VOI_i = E[P30(Y | theta_i)] - P30(Y) (D12): bins of the informed inputs (quantile bins for one
+    input, k-means clusters for several), P30 within each bin, averaged over bins. The same estimator
+    applied to random dummy inputs (n_dummy draws, one and several dimensions) gives a noise floor: a
+    measurement whose VOI is not above the floor for its dimensionality is indistinguishable from
+    learning nothing (D18)."""
     y = out_key_values
     p30 = np.percentile(y, 30)
+    rng = np.random.default_rng(seed + 100)
+    floors = {}
+    for dim in (1, 2, 3, 4):
+        floors[dim] = max(_voi_from_labels(y, _labels(rng.random((len(y), dim)), n_bins, seed + j), p30) for j in range(n_dummy))
     rows = []
     for name, keys, cost in measurement_menu(cfg):
         X = np.column_stack([inp[k] for k in keys])
-        X = (X - X.mean(0)) / np.where(X.std(0) > 0, X.std(0), 1)
-        if X.shape[1] == 1:
-            edges = np.quantile(X[:, 0], np.linspace(0, 1, n_bins + 1))
-            lab = np.clip(np.searchsorted(edges, X[:, 0], side="right") - 1, 0, n_bins - 1)
-        else:
-            _, lab = kmeans2(X, 2 * n_bins, seed=seed, minit="++")
-        cond = [(np.sum(lab == b), np.percentile(y[lab == b], 30)) for b in np.unique(lab) if np.sum(lab == b) >= 20]
-        e_p30 = sum(w * v for w, v in cond) / sum(w for w, _ in cond)
+        v = _voi_from_labels(y, _labels(X, n_bins, seed), p30)
+        fl = floors[min(len(keys), 4)]
         rows.append(dict(measurement=name, informs=", ".join(LABELS[k] for k in keys), cost_eur=round(cost, -1),
-                         voi_t_ha=e_p30 - p30))
+                         voi_t_ha=v, noise_floor_t_ha=fl, above_floor=bool(v > fl)))
     d = pd.DataFrame(rows)
     area = cfg["design"]["area_ha"]
     price = sum(cfg["costs_eur"]["carbon_price_eur_t"]) / 2
     d["voi_eur_trial"] = d.voi_t_ha * area * price
     d["voi_per_eur"] = d.voi_eur_trial / d.cost_eur
-    return d.sort_values("voi_per_eur", ascending=False)
+    return d.sort_values(["above_floor", "voi_per_eur"], ascending=[False, False])
 
 
 # ---------------------------------------------------------------------------------------
@@ -297,8 +313,11 @@ def figures(summary, sob, tor, voi_t, fan):
     savefig(fig, "fig_m4_sensitivity.png")
     fig, ax = plt.subplots(figsize=(6.4, 3.4))
     v = voi_t.iloc[::-1]
-    ax.barh([m[:48] for m in v.measurement], v.voi_t_ha, color="0.4")
-    ax.set_xlabel("Gain in expected planning P30 of net removal, t CO2e/ha (year 10)"); ax.set_title("Model 4: value of information of first measurements", fontsize=8)
+    ax.barh([m[:48] for m in v.measurement], v.voi_t_ha, color=["0.2" if a else "0.75" for a in v.above_floor], edgecolor="0.0", lw=0.4)
+    for j, fl in enumerate(v.noise_floor_t_ha):
+        ax.plot([fl, fl], [j - 0.4, j + 0.4], color="0.0", ls=":", lw=1.0)
+    ax.set_xlabel("Gain in expected planning P30, t CO2e/ha (net after measurement penalty, year 30)")
+    ax.set_title("Model 4: value of information (dark: above the noise floor, dotted)", fontsize=8)
     fig.tight_layout()
     savefig(fig, "fig_m4_voi.png")
 
@@ -372,9 +391,13 @@ def main():
     voi_cert = voi(cfg, inp, out["cert"][:, 29])
     outB = forward(inp, emu, eq_kg, se_tab, **{**kw, "accounting": "B_insitu_net"})
     voiB = voi(cfg, inp, outB["net"][:, 29])
+    voi_phys = voi(cfg, inp, out["physical"][:, 29])
+    voi_tau = voi(cfg, inp, out["tau"][:, 9])
+    voi_stored = voi(cfg, inp, out["stored"][:, 29])
     pd.concat([voi10.assign(target="net_y10_A_net"), voi30.assign(target="net_y30_A_net"), voi_cert.assign(target="cert_y30_A_net"),
-               voiB.assign(target="net_y30_B_insitu_net")]).to_csv(OUT / "model4_voi.csv", index=False)
-    figures(summary, sob, tor, voi10, fan)
+               voiB.assign(target="net_y30_B_insitu_net"), voi_phys.assign(target="physical_y30"), voi_tau.assign(target="tau_y10"),
+               voi_stored.assign(target="stored_y30_A_net")]).to_csv(OUT / "model4_voi.csv", index=False)
+    figures(summary, sob, tor, voi_cert, fan)
 
     def get(case, metric, year, p="P50"):
         h = summary[(summary.case == case) & (summary.metric == metric) & (summary.year == year)]
@@ -412,6 +435,13 @@ def main():
         "voi_top5_y30": voi30.head(5)[["measurement", "voi_t_ha", "cost_eur", "voi_per_eur"]].round(4).values.tolist(),
         "voi_top3_cert_y30": voi_cert.head(3)[["measurement", "voi_t_ha", "cost_eur", "voi_per_eur"]].round(4).values.tolist(),
         "voi_top3_B_y30": voiB.head(3)[["measurement", "voi_t_ha", "cost_eur", "voi_per_eur"]].round(4).values.tolist(),
+        "voi_above_floor_count": {t: int(v.above_floor.sum()) for t, v in [("net_y10", voi10), ("net_y30", voi30), ("cert_y30", voi_cert),
+                                                                         ("net_y30_B", voiB), ("physical_y30", voi_phys), ("tau_y10", voi_tau),
+                                                                         ("stored_y30", voi_stored)]},
+        "voi_cert_y30_above_floor": voi_cert[voi_cert.above_floor][["measurement", "voi_t_ha", "noise_floor_t_ha", "cost_eur"]].round(4).values.tolist(),
+        "voi_tau_y10_above_floor": voi_tau[voi_tau.above_floor][["measurement", "voi_t_ha", "noise_floor_t_ha", "cost_eur"]].round(5).values.tolist(),
+        "voi_physical_y30_above_floor": voi_phys[voi_phys.above_floor][["measurement", "voi_t_ha", "noise_floor_t_ha", "cost_eur"]].round(5).values.tolist(),
+        "voi_net_y30_above_floor": voi30[voi30.above_floor][["measurement", "voi_t_ha", "noise_floor_t_ha", "cost_eur"]].round(4).values.tolist(),
     }
     update_results("model4", res, replace=True)
     print("Model 4 done:", res)
