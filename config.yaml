@@ -321,6 +321,13 @@ priors:
     units: t CO2e per ha per yr
     source: assume
     note: "Sampling travel and sample shipping."
+  lab_field_factor:
+    dist: loguniform
+    low: 10
+    high: 1000
+    units: ratio of laboratory to field dissolution rate
+    source: white2003; assume
+    note: "Laboratory silicate dissolution rates commonly exceed field rates by one to several orders of magnitude; a wide prior until mesocosms calibrate it (A36)."
   # ---------------- biochar and rock-char (scenario module) --------------------------------
   biochar_pyrolysis_c:
     dist: uniform
@@ -409,3 +416,20 @@ statistics:
   core_sd_bs: 0.05                   # core-to-core standard deviation of base saturation, as a fraction (A35)
   alley_m: 8                         # untreated strip between plots (user's earlier trial model)
   plot_sides_m: [80, 64, 48]         # 5, 4 and 3 spreading bouts of 16 m
+
+lab:                                 # lab simulator settings (models/lab_simulator.py; A36)
+  batch_ph: [4.0, 5.0, 6.0]          # pH-stat batch reactors
+  batch_days: [1, 3, 7, 14, 28]
+  batch_replicates: 3
+  batch_solid_g_per_l: 10
+  batch_analytical_cv: 0.05
+  batch_replicate_cv: 0.10
+  icp_loq_meq_l: 0.005               # sum of Ca, Mg, Na and K at the limit of quantification
+  lab_order_extra_sd: 0.05           # allowance for the lab pH order differing from the field order
+  column_weeks: 16
+  column_field_years_of_drainage: 3
+  column_pco2_ppm: 1000              # free-draining columns open to air with some respiration
+  column_intervals: 4                # effluent composites per column run
+  mesocosm_sd_bs: 0.02               # replicate-to-replicate SD of base saturation in homogenised mesocosm soil
+  mesocosm_sd_ph: 0.05
+  mesocosm_field_log10_sd: 0.15      # mesocosm rate differs from the field rate by about a factor of 1.4 (1 SD)

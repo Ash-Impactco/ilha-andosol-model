@@ -1,0 +1,3 @@
+# units: one row per effluent composite; concentrations in mg/L. 
+# Delete these comment lines or keep them (the readers skip lines starting with #). One row per sample.
+column_id,treatment,rate_t_ha_equiv,interval,effluent_ml,cumulative_pore_volumes,ph,alkalinity_meq_l,ca_mg_l,mg_mg_l,na_mg_l,k_mg_l,si_mg_l,no3_n_mg_l,cl_mg_l,notes

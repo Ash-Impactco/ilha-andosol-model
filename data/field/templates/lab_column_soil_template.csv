@@ -1,0 +1,3 @@
+# units: end-of-test destructive sampling by depth; same units as soil_cores. 
+# Delete these comment lines or keep them (the readers skip lines starting with #). One row per sample.
+column_id,treatment,rate_t_ha_equiv,depth_top_cm,depth_bottom_cm,ph_h2o,ph_cacl2,cec7_cmolc_kg,exch_ca_cmolc_kg,exch_mg_cmolc_kg,exch_k_cmolc_kg,exch_na_cmolc_kg,exch_al_cmolc_kg,total_ca_mg_kg,total_mg_mg_kg,total_ti_mg_kg,notes

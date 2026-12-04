@@ -1,0 +1,3 @@
+# units: pH-stat reactors; blanks have solid_g = 0; concentrations in mg/L. 
+# Delete these comment lines or keep them (the readers skip lines starting with #). One row per sample.
+reactor_id,size_fraction,ph_target,ph_measured,temp_c,solid_g,solution_ml,time_days,ca_mg_l,mg_mg_l,na_mg_l,k_mg_l,si_mg_l,notes
