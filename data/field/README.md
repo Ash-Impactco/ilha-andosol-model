@@ -15,7 +15,7 @@ updater reads. Nothing here is a measurement until you put one here.
 |---|---|---|
 | `observations.csv` | `observations_template.csv` | Any summary observation (allowed names and units are listed in the template) |
 | `soil_cores.csv` | `soil_cores_template.csv` | Baseline 0-10 cm CEC, base saturation, pH and bulk density (plot means, then field mean) |
-| `lysimeters.csv` | `lysimeters_template.csv` | Annual drainage; treated minus control base-cation export per year and rate |
+| `lysimeters.csv` | `lysimeters_template.csv` | Annual drainage; treated minus control base-cation export per year and rate. Lysimeters at 30 cm or shallower (column `depth_cm`) are read as the flux leaving the 20 cm near-field zone, deeper ones as the flux leaving 60 cm |
 | `lab_batch.csv` | `lab_batch_template.csv` | pH order of dissolution and a field-equivalent rate (wide: the lab-to-field factor, A36) |
 | `../raw/private/feedstock_analyses.csv` | `feedstock_analyses_template.csv` | Feedstock cation content relative to the planning value (NDA: private folder only) |
 

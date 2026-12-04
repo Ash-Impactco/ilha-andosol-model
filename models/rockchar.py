@@ -344,7 +344,7 @@ def main():
     print("  ledger done; running PHREEQC amendment cases")
     ph = run_phreeqc_cases(cfg)
     keep = ["scenario", "product_t_ha", "rock", "biochar", "lime", "cec_gain", "mult", "year", "release_frac", "release",
-            "net_sorption", "alk_export", "export_share", "sorb_share", "fill_rock", "fill_amendment", "d_lime", "cap_eq_ha", "ph_top_t", "ph_top_c",
+            "net_sorption", "alk_export", "export_share", "sorb_share", "nfz_share", "nfz_hco3_share", "fill_rock", "fill_amendment", "d_lime", "cap_eq_ha", "ph_top_t", "ph_top_c",
             "bs_top_t", "bs_top_c", "ph_c1", "ph_ctrl_c1", "bs_c1", "bs_ctrl_c1", "method_b_insitu", "mass_balance_rel"]
     ph = ph[[c for c in keep if c in ph.columns]]
     mc.to_csv(OUT / "rockchar_ledger_mc.csv", index=False)
@@ -366,6 +366,7 @@ def main():
         "ledger_sobol_top": sob.head(3)[["label", "ST"]].round(3).to_dict("records"),
         "phreeqc_y30_release_frac": {f"{s}_{int(r)}": round(float(v), 3) for (s, r), v in y30.release_frac.items()},
         "phreeqc_y30_export_share": {f"{s}_{int(r)}": round(float(v), 4) for (s, r), v in y30.export_share.items()},
+        "phreeqc_y30_nfz_share": {f"{s}_{int(r)}": round(float(v), 4) for (s, r), v in y30.nfz_share.items()},
         "phreeqc_y30_ph_top_treated": {f"{s}_{int(r)}": round(float(v), 2) for (s, r), v in y30.ph_top_t.items()},
         "biochar_co2_t_ha_10t_100yr": {q: round(float(mc[(mc.scenario == "rock_biochar") & (mc.product_t_ha == 40)][f"biochar_co2_100yr_p{q}"].iloc[0]), 1)
                                        for q in (10, 50, 90)},

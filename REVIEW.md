@@ -202,34 +202,40 @@ of the Model 2 runs and are clamped (issue m4). The sliders themselves cannot le
 
 ## Step 2: fix log
 
-### Status on 4 December 2026, 02:45 UTC: paused at the usage limit, resumes when it resets
+### Status on 4 December 2026, 06:35 UTC: fixes coded and run, report not yet rebuilt
 
-Done so far:
+This block is a checkpoint and is replaced by the full fix log when the report has been rebuilt. Until then
+the committed report, summary and explorer are the unrevised ones (60 cm reading only).
 
-- **C1, first part.** `models/model2_cation_fate.py` now records, treated minus control, the fluxes of base
-  cations, alkalinity and bicarbonate across 20 cm, the bicarbonate that leaves 60 cm, and the share of
-  released charge that is past 20 cm taken from the balance of the subsoil (`nfz_share`; the subsoil has no
-  source of base cations, so this balance is exact and is not a residual of the inputs). `nfz_share` is a
-  new emulator output and gets its own cross-validation row. The 300-run hypercube is being rerun.
-- **First numbers, central pasture column (direct PHREEQC runs, not yet the Monte Carlo).** Share of
-  released charge past 20 cm: at 40 t/ha 0.4% at year 10 and 4.3% at year 30; at 100 t/ha 1.3% and 22.5%.
-  The advected flux agrees with the balance to within 0.03 of release; the difference is dispersive
-  transport.
-- **M2 confirmed.** Only part of the flux across 20 cm is carbonic. Bicarbonate is 40% of it at 40 t/ha and
-  89% at 100 t/ha (year 30); the rest is base cations that took the place of acid cations beside the same
-  strong-acid anions. Method B's factor at the in-situ pH (about 0.4) is close to the column's own carbonic
-  share, so Method B is shown beside the zero-deduction case from here on. The same holds at 60 cm, where
-  bicarbonate is 45% of the alkalinity gain: the "physical removal" of the first report is alkalinity in
-  the wide sense, about twice the bicarbonate.
+Coded and run (Model 2 hypercube rerun, Model 4 and the ranking rerun; `data/derived` is from these runs):
 
-Pending, in this order:
+- **C1.** Model 2 records, treated minus control, the base cations, alkalinity and bicarbonate that cross
+  20 cm and the bicarbonate that leaves 60 cm. The share of released charge past 20 cm is taken from the
+  balance of the subsoil, which has no source of base cations. Model 4 carries two labelled readings:
+  "protocol arithmetic at a 20 cm near-field zone" and "alkalinity past 60 cm". Neither is called creditable.
+- **M1.** Biomass and new carbonate now scale the pool that leaves (one minus their sum); the first report's
+  additive rule is kept as a sensitivity and reproduces the first report's stored figure exactly.
+- **M2.** The 20 cm reading is given under three variants: no deduction, Method B at in-situ pH on the flux
+  that leaves (the headline), and the bicarbonate the column itself carries across 20 cm (stricter; not a
+  protocol method). Three literal readings (Method A on all anions, Method B on gross weathering, Method C)
+  give zero.
+- **M3.** The ranking now uses the floored penalty balance under the 20 cm reading first. Finding: with 30
+  samples of 0 to 20 cm the penalty exceeds what is stored in every draw at 40 t/ha, so that target equals
+  minus the emissions and only the monitoring log moves it. The premise of the fix (that measurement
+  precision changes what is counted) turned out false on these soils; the soil heterogeneity pilot drops
+  out of the list for that reason, although the protocol requires it as a baseline.
+- **M4.** The share of draws at or below the pH 5.2 screen is computed (baseline, control and treated plots).
 
-1. Model 4: two labelled readings (protocol arithmetic at a 20 cm near-field zone; alkalinity past 60 cm),
-   biomass and carbonate deducted in proportion with the additive form kept as a sensitivity (M1), Method B
-   beside the zero-deduction case (M2), the floored balance and a new ranking of the first measurements
-   (M3), and the sign of net removal re-derived for each rate.
-2. Report and explorer rebuilt on the two readings; the pH screen (M4); minor issues m1 to m5.
-3. Full rerun, tests, and the change in the headline P30 numbers against the first report.
+First numbers at 40 t/ha, 50 kg N/ha, year 30, planning P30 / P50 / P90 (t CO2e/ha):
 
-Until item 3 is done, the committed report, summary and explorer are the unrevised ones. They give the
-60 cm reading only and must be read with issue C1 in mind.
+| Quantity | First report | 20 cm reading, Method B | 20 cm reading, column bicarbonate | 60 cm reading |
+|---|---|---|---|---|
+| Stored | 0 / 0 / 0.015 | 0.086 / 0.162 / 0.654 | 0.042 / 0.083 / 0.387 | 0.009 / 0.016 / 0.052 |
+| Net removal | -1.36 / -1.10 / -0.55 | -1.14 / -0.86 / -0.21 | -1.24 / -0.96 / -0.38 | -1.35 / -1.09 / -0.54 |
+
+At 40 t/ha net removal stays negative at planning P30 and P50 in every year under every reading. The
+numbers for 100 t/ha are held back: the emulator's share past 20 cm at that rate is being checked against
+direct PHREEQC runs, because the central direct run is about three times the Monte Carlo median there.
+
+Still to do: check at 100 t/ha; report, summary and explorer on the two readings; minor issues m1 to m5
+(m1 and m3 are coded); full rerun and tests; the change in the headline numbers against the first report.

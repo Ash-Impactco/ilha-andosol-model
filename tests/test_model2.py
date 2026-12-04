@@ -87,6 +87,38 @@ def test_treated_minus_control_ledger_adds_up():
     assert np.max(np.abs(total - d.release) / rel) < 0.01
 
 
+@pytest.mark.skipif(not HAVE_PRIVATE, reason="private feedstock overlay not present")
+def test_charge_past_20cm_adds_up():
+    """REVIEW.md C1: the rock-derived charge that has crossed 20 cm, taken from the balance of the subsoil (held
+    or dissolved below 20 cm plus what left 60 cm), agrees with the charge advected across 20 cm; it is at least
+    what has left 60 cm; and the bicarbonate carried across 20 cm is no more than the cation charge."""
+    import model2_cation_fate as m
+    m._CONTROL_CACHE.clear()
+    p = _short(m.central_params(load_config()), years=6)
+    p["rate_t_ha"] = 100.0
+    d = m.paired_run(p)
+    rel = np.maximum(d.release, 1.0)
+    assert np.max(np.abs(d.base_past20 - d.base_flux20) / rel) < 0.02
+    assert np.all(d.base_past20 >= d.base_export - 0.001 * rel)
+    assert np.all(d.hco3_flux20 <= d.base_flux20 + 0.001 * rel)
+    assert np.all(d.base_past20 <= d.release + 0.001 * rel)
+
+
+def test_hypercube_file_has_the_20cm_columns():
+    """The emulator is fitted on the charge past 20 cm and its bicarbonate part as well as the 60 cm export."""
+    path = ROOT / "data" / "derived" / "model2_lhs_runs.csv"
+    if not path.exists():
+        pytest.skip("Model 2 hypercube not run yet")
+    import pandas as pd
+    import model2_cation_fate as m
+    lhs = pd.read_csv(path)
+    for col in ("nfz_share", "nfz_hco3_share", "export_hco3_share", "export_share"):
+        assert col in lhs.columns and col in m.EMU_OUTPUTS, col
+    y30 = lhs[lhs.year == lhs.year.max()]
+    assert (y30.nfz_share >= y30.export_share - 0.01).mean() > 0.99
+    assert set(m.LOG_OUT) <= set(m.EMU_OUTPUTS)
+
+
 def test_no_rock_no_nitrogen_column_is_near_steady():
     import model2_cation_fate as m
     p = _short(m.central_params(load_config()), years=5)

@@ -68,6 +68,8 @@ MODEL = {
     "delta_ph_0_20cm": ("pH", "Treated minus control change in 0-20 cm pH since spreading, year t, rate r", (0.02, 0.0)),
     "tau_visible_0_10cm": ("fraction", "Dissolved fraction seen by total-element soil mass balance in 0-10 cm, year t, rate r", (0.005, 0.0)),
     "export_flux_eq_ha_yr": ("eq/ha/yr", "Treated minus control base-cation export below 60 cm in year t, rate r", (20.0, 0.3)),  # plus emulator CV error
+    # lysimeters at the bottom of the near-field zone (the protocol asks for samples at or below it, typically 20 cm)
+    "export_flux20_eq_ha_yr": ("eq/ha/yr", "Treated minus control base-cation export below 20 cm in year t, rate r", (20.0, 0.3)),  # plus emulator CV error
 }
 OBS_COLS = ["observation", "value", "sd", "n", "year", "rate_t_ha", "extra_sd", "unit", "source", "note"]
 
@@ -103,24 +105,29 @@ def observations_from_soil_cores(df):
 
 def observations_from_lysimeters(df, area_note="per lysimeter"):
     """Annual drainage (mean over lysimeters) and treated-minus-control base-cation export per year and rate.
-    Flux (eq/ha) = drainage (mm = L/m2) x charge (meq/L) x 10."""
+    Flux (eq/ha) = drainage (mm = L/m2) x charge (meq/L) x 10. Lysimeters at 30 cm or shallower (column depth_cm)
+    are read as the flux leaving the 20 cm near-field zone; deeper ones, or files without the column, as the flux
+    leaving 60 cm."""
     d = df.copy()
     d["year"] = d.year_since_spreading.astype(int)
+    shallow = (pd.to_numeric(d["depth_cm"], errors="coerce") <= 30.0) if "depth_cm" in d else pd.Series(False, index=d.index)
+    d["obs_name"] = np.where(shallow, "export_flux20_eq_ha_yr", "export_flux_eq_ha_yr")
     meq = 2 * d.ca_mg_l / 40.078 + 2 * d.mg_mg_l / 24.305 + d.na_mg_l / 22.990 + d.k_mg_l / 39.098
     d["flux_eq_ha"] = d.drainage_mm_since_last * meq * 10.0
-    per = d.groupby(["lysimeter_id", "treatment", "rate_t_ha", "year"], as_index=False)[["drainage_mm_since_last", "flux_eq_ha"]].sum()
+    per = d.groupby(["lysimeter_id", "treatment", "rate_t_ha", "year", "obs_name"], as_index=False)[["drainage_mm_since_last", "flux_eq_ha"]].sum()
     rows = []
     for y, h in per.groupby("year"):
         dr = h.drainage_mm_since_last
         if len(dr) >= 2:
             rows.append(dict(observation="drainage_mm", value=dr.mean(), sd=dr.std(ddof=1), n=len(dr), year=y,
                              source="lysimeters.csv", note=area_note))
-        ctrl = h[h.rate_t_ha == 0].flux_eq_ha
-        for r, g in h[h.rate_t_ha > 0].groupby("rate_t_ha"):
-            if len(g) >= 2 and len(ctrl) >= 2:
-                se = np.sqrt(g.flux_eq_ha.var(ddof=1) / len(g) + ctrl.var(ddof=1) / len(ctrl))
-                rows.append(dict(observation="export_flux_eq_ha_yr", value=g.flux_eq_ha.mean() - ctrl.mean(), sd=se, n=1,
-                                 year=y, rate_t_ha=r, source="lysimeters.csv", note="treated minus control"))
+        for name, hh in h.groupby("obs_name"):
+            ctrl = hh[hh.rate_t_ha == 0].flux_eq_ha
+            for r, g in hh[hh.rate_t_ha > 0].groupby("rate_t_ha"):
+                if len(g) >= 2 and len(ctrl) >= 2:
+                    se = np.sqrt(g.flux_eq_ha.var(ddof=1) / len(g) + ctrl.var(ddof=1) / len(ctrl))
+                    rows.append(dict(observation=name, value=g.flux_eq_ha.mean() - ctrl.mean(), sd=se, n=1,
+                                     year=y, rate_t_ha=r, source="lysimeters.csv", note="treated minus control"))
     return rows
 
 
@@ -238,21 +245,24 @@ def predict_model_obs(name, year, rate, inp, emu, eq_kg):
     tau = np.maximum.accumulate(em["release_frac"], axis=1)
     if name == "tau_visible_0_10cm":
         return tau[:, t] * visible_ratio(year, rate)
-    if name == "export_flux_eq_ha_yr":
+    if name in ("export_flux_eq_ha_yr", "export_flux20_eq_ha_yr"):
         applied = rate * 1000.0 * eq_kg * inp["fs_potential_rel"]
-        cum = np.clip(em["export_share"], 0, 1) * tau * applied[:, None]
+        if name == "export_flux_eq_ha_yr":
+            cum = np.clip(em["export_share"], 0, 1) * tau * applied[:, None]
+        else:                                           # as Model 4: the amount past 20 cm does not fall
+            cum = np.maximum.accumulate(np.clip(em["nfz_share"], 0, 1) * tau * applied[:, None], axis=1)
         prev = cum[:, t - 1] if t > 0 else 0.0
         return cum[:, t] - prev
     raise ValueError(name)
 
 
-def export_emulator_sd(year, rate, inp, emu, eq_kg):
-    """Emulator error of the export flux: cross-validated RMSE of the export share (years 1, 5, 10, 30;
-    model2_emulator_cv.csv, chosen smoothing) times the released charge. Conservative: an error of the
-    cumulative share applied to one year's flux."""
+def export_emulator_sd(year, rate, inp, emu, eq_kg, share="export_share"):
+    """Emulator error of the export flux: cross-validated RMSE of the export share, or of the share past 20 cm
+    (years 1, 5, 10, 30; model2_emulator_cv.csv, chosen smoothing) times the released charge. Conservative: an
+    error of the cumulative share applied to one year's flux."""
     cv = pd.read_csv(OUT / "model2_emulator_cv.csv").query("chosen == 1").iloc[0]
     ys = [1, 5, 10, 30]
-    rmse = float(np.interp(year, ys, [cv[f"rmse_export_share_y{y}"] for y in ys]))
+    rmse = float(np.interp(year, ys, [cv[f"rmse_{share}_y{y}"] for y in ys]))
     em = emulator_outputs(inp, emu, rate)
     t = int(np.clip(round(year), 1, m4.NY)) - 1
     tau = np.maximum.accumulate(em["release_frac"], axis=1)[:, t]
@@ -269,6 +279,8 @@ def stage2_weights(obs, inp, emu, eq_kg):
         se2 = _se(r) ** 2 + a ** 2 + (rel * np.abs(pred)) ** 2
         if r["observation"] == "export_flux_eq_ha_yr":
             se2 = se2 + export_emulator_sd(year, rate, inp, emu, eq_kg) ** 2
+        elif r["observation"] == "export_flux20_eq_ha_yr":
+            se2 = se2 + export_emulator_sd(year, rate, inp, emu, eq_kg, share="nfz_share") ** 2
         se = np.sqrt(se2)
         logw += -0.5 * ((float(r["value"]) - pred) / se) ** 2 - np.log(se)
     w = np.exp(logw - logw.max())
@@ -287,7 +299,7 @@ def wq(x, w, q):
     return np.interp(np.asarray(q) / 100.0, c, x)
 
 
-def update(cfg, obs, n, seed, rate=40.0, n_kg=50.0, accounting="A_net"):
+def update(cfg, obs, n, seed, rate=40.0, n_kg=50.0, accounting=m4.HEADLINE):
     rng = np.random.default_rng(seed)
     emu = m2.load_emulator()
     _, eq_kg = m2.rock_moles_per_kg()
@@ -321,7 +333,7 @@ def summarise(res, truth_inp=None, truth_out=None):
             row.update(truth=t, truth_in_post90=bool(p1[0] <= t <= p1[2]))
         rows_in.append(row)
     rows_out = []
-    for key in ["net", "cert", "stored", "credit_frac", "tau"]:
+    for key in ["net_nfz", "stored_nfz", "cert_nfz", "nfz_share", "credit_frac_nfz", "net", "cert", "stored", "credit_frac", "tau"]:
         for y in m4.YEARS_OUT:
             a, b = res["out0"][key][:, y - 1], res["out1"][key][:, y - 1]
             p0, p1 = wq(a, w0, [5, 30, 50, 90, 95]), wq(b, res["w"], [5, 30, 50, 90, 95])
@@ -369,7 +381,7 @@ SELFTEST_OBS = [
     ("fs_potential_rel", 0.03, None, None), ("soil_cv", 0.03, None, None), ("log10_diss_rate_per_yr", 0.15, None, None),
     ("diss_ph_order", 0.06, None, None), ("drainage_mm", 60.0, 1, 0.0),
     ("delta_ph_0_20cm", 0.03, 1, 40.0), ("delta_ph_0_20cm", 0.03, 3, 40.0), ("tau_visible_0_10cm", 0.05, 3, 40.0),
-    ("export_flux_eq_ha_yr", 200.0, 3, 40.0),
+    ("export_flux_eq_ha_yr", 200.0, 3, 40.0), ("export_flux20_eq_ha_yr", 200.0, 3, 40.0),
 ]
 
 
@@ -418,7 +430,7 @@ def figure(si, so, res):
         a.set_title(m4.LABELS[k])
         a.set_yticks([])
         a.legend(frameon=False, fontsize=7)
-    h = so[so.metric == "net"].sort_values("year")
+    h = so[so.metric == "net_nfz"].sort_values("year")
     a = ax[2]
     a.fill_between(h.year, h.prior_P5, h.prior_P95, color="0.88", label="prior P5-P95")
     a.plot(h.year, h.prior_P50, color="0.55", label="prior P50")
@@ -427,7 +439,7 @@ def figure(si, so, res):
     a.plot(h.year, h.truth, color="0.0", ls=":", marker="o", ms=3, label="synthetic truth")
     a.axhline(0, color="0.3", lw=0.6)
     a.set_xlabel("Years after spreading")
-    a.set_ylabel("Net removal, t CO2e/ha (40 t/ha)")
+    a.set_ylabel("Net removal, 20 cm reading, t CO2e/ha (40 t/ha)")
     a.legend(frameon=False, fontsize=7)
     fig.suptitle("Updater self-test on SYNTHETIC data (not field results)", fontsize=9)
     savefig(fig, "fig_update_selftest")
@@ -454,6 +466,14 @@ def main():
         "selftest_net_y30_prior_p30_p50_p90": [round(float(net30[c]), 3) for c in ("prior_P30", "prior_P50", "prior_P90")],
         "selftest_net_y30_post_p30_p50_p90": [round(float(net30[c]), 3) for c in ("post_P30", "post_P50", "post_P90")],
         "selftest_net_truth_in_post90_all_years": bool(so[so.metric == "net"].truth_in_post90.all()),
+        **{f"selftest_net_nfz_y30_{k}": v for k, v in (lambda r: dict(
+            truth=round(float(r.truth), 3), prior_p30_p50_p90=[round(float(r[c]), 3) for c in ("prior_P30", "prior_P50", "prior_P90")],
+            post_p30_p50_p90=[round(float(r[c]), 3) for c in ("post_P30", "post_P50", "post_P90")]))(
+                so[(so.metric == "net_nfz") & (so.year == 30)].iloc[0]).items()},
+        "selftest_nfz_share_y30_prior_post_p50": [round(float(so[(so.metric == "nfz_share") & (so.year == 30)].iloc[0][c]), 4)
+                                                   for c in ("prior_P50", "post_P50")],
+        "selftest_nfz_share_y30_truth": round(float(so[(so.metric == "nfz_share") & (so.year == 30)].iloc[0].truth), 4),
+        "selftest_net_nfz_truth_in_post90_all_years": bool(so[so.metric == "net_nfz"].truth_in_post90.all()),
     }
     real = load_observations()
     if real is not None:

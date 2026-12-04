@@ -278,7 +278,7 @@ priors:
     high: 7.6
     units: "-"
     source: assume; cruz2015
-    note: "Above the module's pH 6 threshold for omitting degassing (River and Ocean Losses v1.0)."
+    note: "The stream itself is above pH 6. The module asks for outgassing to be quantified when the effluent or the mixture is below pH 6 (River and Ocean Losses v1.0); the drainage is, so Model 3 re-equilibrates every mixture with the stream's pCO2 and the river factor includes the effect (REVIEW.md m3)."
   # ---------------- emissions -----------------------------------------------------------------
   haul_km:
     dist: uniform

@@ -63,6 +63,57 @@ def test_deductions_never_raise_stored_removal(run):
 
 @needs_emulator
 @needs_private
+def test_two_readings_are_ordered(run):
+    """The 20 cm reading (protocol arithmetic at a 20 cm near-field zone) and the 60 cm reading (REVIEW.md C1):
+    what has crossed 20 cm includes what has left 60 cm, so the 20 cm reading stores at least as much with no
+    acid deduction; net is stored minus emissions under both; the measurement penalty only lowers the result; the
+    deeper sample layer has the larger standard error; and nothing stored exceeds the potential."""
+    cfg, m4, inp, model = run
+    o = m4.forward(inp, *model, rate=40.0, n_kg=50.0, accounting="A_net")
+    assert np.all(o["stored_nfz"] >= o["stored"] - 1e-12)
+    assert np.all(o["nfz_share"] >= o["exp_share"] - 1e-12)
+    assert np.allclose(o["net_nfz"], o["stored_nfz"] - o["emissions"])
+    assert np.all(o["cert_nfz"] <= o["net_nfz"] + 1e-12)
+    assert np.all(o["cert_nfz"] >= -o["emissions"] - 1e-12)             # floored: never worse than the emissions
+    assert np.all(o["stored_nfz"] >= 0) and np.all(o["stored_nfz"] <= o["potential_t"][:, None] + 1e-9)
+    assert np.all((o["credit_frac_nfz"] >= 0) & (o["credit_frac_nfz"] <= 1))
+    assert np.all(np.diff(o["stored_nfz"], axis=1) >= -1e-12)           # cumulative charge past 20 cm does not fall
+    assert np.all(o["se_stored_nfz"] >= 0)
+    assert np.median(o["se_stored_nfz"][:, -1]) > np.median(o["se_stored"][:, -1])
+    assert np.all(o["nfz_hco3_share"] <= o["nfz_share"] + 1e-12)        # bicarbonate is a part of the flux
+
+
+@needs_emulator
+@needs_private
+def test_proportional_rule_keeps_at_least_the_additive_rule(run):
+    """Biomass and new carbonate (REVIEW.md M1): scaling the pool that leaves by the share not taken off stores
+    at least as much as subtracting both terms in full from that pool, under both readings; and the share kept
+    lies between 0 and 1."""
+    cfg, m4, inp, model = run
+    for acc in ("A_net", m4.HEADLINE, "column_hco3"):
+        o = m4.forward(inp, *model, rate=40.0, n_kg=50.0, accounting=acc)
+        assert np.all((o["keep"] >= 0) & (o["keep"] <= 1))
+        assert np.all(o["stored_nfz"] >= o["stored_nfz_additive"] - 1e-12), acc
+        if acc != "column_hco3":
+            assert np.all(o["stored_additive"] >= 0)
+
+
+@needs_emulator
+@needs_private
+def test_every_acid_reading_stores_no_more_than_no_deduction(run):
+    """Under the 20 cm reading too, every reading of the non-carbonic deduction, and the column's own
+    bicarbonate, stores no more than the case with no deduction (REVIEW.md M2)."""
+    cfg, m4, inp, model = run
+    base = m4.forward(inp, *model, accounting="A_net")
+    for acc in m4.ACCOUNTING[1:]:
+        o = m4.forward(inp, *model, accounting=acc)
+        assert np.all(o["stored_nfz"] <= base["stored_nfz"] + 1e-12), acc
+        assert np.all(o["stored"] <= base["stored"] + 1e-12), acc
+    assert m4.HEADLINE in m4.ACCOUNTING and m4.HEADLINE != "A_net"      # the headline carries a deduction
+
+
+@needs_emulator
+@needs_private
 def test_rate_scaling(run):
     """Potential and the one-off emissions scale with the rate; monitoring does not."""
     cfg, m4, inp, model = run
@@ -97,27 +148,27 @@ def test_first_measurements_rule(monkeypatch):
     """The merging rule on a made-up table: floor and materiality tests, target priority, clear rows before
     marginal rows, each measurement once, no padding."""
     import first_measurements as F
-    monkeypatch.setattr(F, "resolvable_gain", lambda: {"cert_y30_A_net": 2.0, "net_y30_A_net": 1.0, "physical_y30": 0.1, "tau_y10": 0.1})
+    monkeypatch.setattr(F, "resolvable_gain", lambda *a, **k: {"cert_nfz_y30": 2.0, "net_nfz_y30": 1.0, "physical_y30": 0.1, "tau_y10": 0.1})
     rows = []
 
     def add(m, target, gain, floor, cost):
         rows.append(dict(measurement=m, informs="x", target=target, voi_t_ha=gain, noise_floor_t_ha=floor,
                          above_floor=gain > floor, cost_eur=cost, voi_per_eur=gain / cost))
-    add("A clear on cert", "cert_y30_A_net", 1.0, 0.1, 1000.0)
-    add("B marginal on cert", "cert_y30_A_net", 0.15, 0.1, 10.0)           # 1.5 x floor: marginal, although cheapest
-    add("C immaterial on cert", "cert_y30_A_net", 0.005, 0.001, 10.0)      # clears the floor, 0.25% of resolvable
-    add("C immaterial on cert", "net_y30_A_net", 0.3, 0.01, 10.0)          # counts here
-    add("D nothing", "cert_y30_A_net", 0.05, 0.1, 10.0)
+    add("A clear on cert", "cert_nfz_y30", 1.0, 0.1, 1000.0)
+    add("B marginal on cert", "cert_nfz_y30", 0.15, 0.1, 10.0)           # 1.5 x floor: marginal, although cheapest
+    add("C immaterial on cert", "cert_nfz_y30", 0.005, 0.001, 10.0)      # clears the floor, 0.25% of resolvable
+    add("C immaterial on cert", "net_nfz_y30", 0.3, 0.01, 10.0)          # counts here
+    add("D nothing", "cert_nfz_y30", 0.05, 0.1, 10.0)
     add("D nothing", "physical_y30", -0.01, 0.001, 10.0)
     add("E physical", "physical_y30", 0.02, 0.001, 500.0)
     add("E physical", "tau_y10", 0.03, 0.001, 500.0)
-    add("A clear on cert", "net_y30_A_net", 0.5, 0.01, 1000.0)
+    add("A clear on cert", "net_nfz_y30", 0.5, 0.01, 1000.0)
     d = F.first_measurements(pd.DataFrame(rows))
     assert list(d.measurement) == ["A clear on cert", "C immaterial on cert", "E physical", "B marginal on cert"]
     assert list(d["rank"]) == [1, 2, 3, 4]
-    assert list(d.target) == ["cert_y30_A_net", "net_y30_A_net", "physical_y30", "cert_y30_A_net"]
+    assert list(d.target) == ["cert_nfz_y30", "net_nfz_y30", "physical_y30", "cert_nfz_y30"]
     assert list(d.marginal) == [False, False, False, True]
-    assert d.iloc[0].also_clears == "net_y30_A_net" and d.iloc[2].also_clears == "tau_y10"
+    assert d.iloc[0].also_clears == "net_nfz_y30" and d.iloc[2].also_clears == "tau_y10"
     assert "D nothing" not in set(d.measurement)
     assert np.isclose(d.iloc[0].share_of_resolvable, 0.5) and np.isclose(d.iloc[0].share_per_keur, 0.5)
 

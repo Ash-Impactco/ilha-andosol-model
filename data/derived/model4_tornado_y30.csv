@@ -4,23 +4,23 @@ feedstock_embodied_kg_t,Quarry fines allocation,0.08000000000000007,-0.079999999
 haul_km,Haul distance,0.05040000000000022,-0.05039999999999978,0.1008
 road_ef_kg_tkm,Road emission factor,0.036000000000000254,-0.03599999999999981,0.07200000000000006
 spread_diesel_l_t,Spreading diesel,0.030016000000000043,-0.03001599999999982,0.06003199999999986
-cec7_cmolc_kg,Topsoil CEC at pH 7,0.0,0.0,0.0
-n_leach_frac,Nitrate leaching share,0.0,0.0,0.0
-soil_cv,Soil heterogeneity (CV),0.0,0.0,0.0
+cec7_cmolc_kg,Topsoil CEC at pH 7,0.015537534324633118,-0.00927057279621235,0.02480810712084547
+n_leach_frac,Nitrate leaching share,-0.010612987152987197,0.011673267477955385,0.02228625463094258
+base_saturation,Topsoil base saturation,0.01359567837536546,-0.0041422293932780185,0.01773790776864348
+rainfall_mm,Rainfall,-0.0062815594025176225,0.009282018468867559,0.015563577871385181
+sub_sum_bases_cmolc_kg,Subsoil exchangeable bases,0.01043846804040438,-0.004094934300723718,0.014533402341128099
+bulk_density_g_cm3,Topsoil bulk density,0.00784284010217906,-0.0036493492183833354,0.011492189320562396
+diss_rate_per_yr,Rock dissolution rate,-0.0031939062476247226,0.004850772264637371,0.008044678512262093
+diss_ph_order,pH order of dissolution,0.004926582736781704,-0.0014377330873269756,0.0063643158241086795
+runoff_frac,Surface runoff,0.0021989924929104454,-0.0020904024564072365,0.004289394949317682
+theta_fc,Soil water content,0.004638107522624724,0.0015093557617871234,0.0031287517608376003
+aet_mm,Evapotranspiration,0.0013812704813840337,-0.001520156977670828,0.0029014274590548617
+fs_potential_rel,Rock cation content,-0.0009682011711669158,0.0009682011711666938,0.0019364023423336096
+soil_ph_lab,Topsoil pH (lab),0.001103230340568473,-0.0004205113478985556,0.0015237416884670285
+sub_cec_ph_slope,Subsoil variable charge,0.001150397057309016,0.002582033912720494,0.0014316368554114778
+biomass_export_frac,Grazing removal,0.00017591844589093242,-0.00027199052502902,0.0004479089709199524
+new_carbonate_frac,New carbonate,7.517633219444875e-05,-0.0001216378606401225,0.00019681419283457124
+eta_total,River and ocean retention,-5.177835568970224e-05,4.953073887836723e-05,0.00010130909456806947
 method_b_logk,Method B constant,0.0,0.0,0.0
-new_carbonate_frac,New carbonate,0.0,0.0,0.0
-biomass_export_frac,Grazing removal,0.0,0.0,0.0
+soil_cv,Soil heterogeneity (CV),0.0,0.0,0.0
 h_per_n,Acid per unit N (Method C),0.0,0.0,0.0
-fs_potential_rel,Rock cation content,0.0,0.0,0.0
-base_saturation,Topsoil base saturation,0.0,0.0,0.0
-diss_ph_order,pH order of dissolution,0.0,0.0,0.0
-diss_rate_per_yr,Rock dissolution rate,0.0,0.0,0.0
-sub_cec_ph_slope,Subsoil variable charge,0.0,0.0,0.0
-sub_sum_bases_cmolc_kg,Subsoil exchangeable bases,0.0,0.0,0.0
-runoff_frac,Surface runoff,0.0,0.0,0.0
-aet_mm,Evapotranspiration,0.0,0.0,0.0
-rainfall_mm,Rainfall,0.0,0.0,0.0
-theta_fc,Soil water content,0.0,0.0,0.0
-bulk_density_g_cm3,Topsoil bulk density,0.0,0.0,0.0
-soil_ph_lab,Topsoil pH (lab),0.0,0.0,0.0
-eta_total,River and ocean retention,0.0,0.0,0.0

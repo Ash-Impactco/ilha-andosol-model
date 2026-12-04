@@ -47,9 +47,17 @@ N_YEARS = 30
 EMU_INPUTS = ["cec7", "bs", "ph_lab", "rho_b", "theta", "drain_mm", "k_per_yr", "ph_order", "n_leach_frac",
               "n_kg_ha", "rate_t_ha", "sub_sb", "sub_slope"]
 EMU_LOG = {"k_per_yr", "rate_t_ha", "sub_slope"}
-EMU_OUTPUTS = ["release_frac", "sorb_share", "export_share", "dph_top", "dph_ctrl", "nfz_share"]
+EMU_OUTPUTS = ["release_frac", "sorb_share", "export_share", "dph_top", "dph_ctrl", "nfz_share", "nfz_hco3_share",
+               "export_hco3_share"]
 EXP_FLOOR = 1e-3        # log-space offset for the export-share emulator
 EXP_SMOOTH = 0.1        # its smoothing (5-fold CV on the 300-run hypercube, D14)
+NFZ_FLOOR = 1e-4        # log-space offset for the emulator of the share past 20 cm (heavy-tailed like the export share)
+NFZ_SMOOTH = 0.01       # its smoothing: on held-out runs the log-space form is unbiased at the median and low in the upper
+                        # tail, where the linear form doubled the median (REVIEW.md, fix of C1)
+# heavy-tailed shares interpolated in log space: output -> (offset, smoothing). The bicarbonate parts use the
+# settings of the flux they are part of.
+LOG_OUT = {"export_share": (EXP_FLOOR, EXP_SMOOTH), "nfz_share": (NFZ_FLOOR, NFZ_SMOOTH),
+           "nfz_hco3_share": (NFZ_FLOOR, NFZ_SMOOTH), "export_hco3_share": (NFZ_FLOOR, EXP_SMOOTH)}
 
 _PP = None
 # PHREEQC keeps reactants (KINETICS, REACTION, saved solutions) between runs in one instance:
@@ -519,7 +527,8 @@ def lhs_design(cfg, n, seed=11):
                              sorb_share=r.sorb_share, export_share=r.export_share, dph_top=r.dph_top, dph_ctrl=r.dph_ctrl,
                              ph_top0=r.ph_top0, method_b_insitu=r.method_b_insitu, method_b_lab=r.method_b_lab,
                              mass_balance_rel=r.mass_balance_rel, nfz_share=r.nfz_share, nfz_flux_share=r.nfz_flux_share,
-                             nfz_alk_share=r.nfz_alk_share, nfz_hco3_share=r.nfz_hco3_share))
+                             nfz_alk_share=r.nfz_alk_share, nfz_hco3_share=r.nfz_hco3_share,
+                             export_hco3_share=r.export_hco3_share))
     return pd.DataFrame(rows), failed
 
 
@@ -546,8 +555,9 @@ def _emu_y(lhs):
 
 
 class Emulator:
-    """Interpolates the PHREEQC trajectories (years 1-30) of release fraction, sorbed share,
-    exported share and topsoil pH change from the 13 emulator inputs."""
+    """Interpolates the PHREEQC trajectories (years 1-30) of release fraction, sorbed share, topsoil pH change,
+    and the shares of released charge that have crossed 20 cm and 60 cm (all of it, and the part carried as
+    bicarbonate) from the 13 emulator inputs."""
 
     def __init__(self, lhs, smoothing=1e-3):
         from scipy.interpolate import RBFInterpolator
@@ -557,28 +567,36 @@ class Emulator:
         self.y = _emu_y(lhs)
         self.ny = N_YEARS
         self.rbf = RBFInterpolator(self.x, self.y, kernel="thin_plate_spline", smoothing=smoothing, degree=1)
-        # export share is tiny and heavy-tailed: interpolate it in log space, which halves the median bias of the
-        # clipped prediction on held-out runs (emulator_cv; DECISIONS D14)
-        j = EMU_OUTPUTS.index("export_share")
-        ye = np.log10(np.clip(self.y[:, j * N_YEARS:(j + 1) * N_YEARS], 0.0, None) + EXP_FLOOR)
-        self.rbf_exp = RBFInterpolator(self.x, ye, kernel="thin_plate_spline", smoothing=EXP_SMOOTH, degree=1)
+        # the shares that cross a depth are tiny and heavy-tailed: interpolate them in log space, which removes most
+        # of the median bias of the clipped prediction on held-out runs (emulator_cv; DECISIONS D14, D20)
+        self.rbf_log = {}
+        for o, (floor, sm) in LOG_OUT.items():
+            j = EMU_OUTPUTS.index(o)
+            yl = np.log10(np.clip(self.y[:, j * N_YEARS:(j + 1) * N_YEARS], 0.0, None) + floor)
+            self.rbf_log[o] = RBFInterpolator(self.x, yl, kernel="thin_plate_spline", smoothing=sm, degree=1)
+
+    def log_from_x(self, o, x):
+        return np.clip(10.0 ** self.rbf_log[o](x) - LOG_OUT[o][0], 0.0, 1.0)
 
     def export_from_x(self, x):
-        return np.clip(10.0 ** self.rbf_exp(x) - EXP_FLOOR, 0.0, 1.0)
+        return self.log_from_x("export_share", x)
+
+    def predict_x(self, xx) -> dict:
+        yy = self.rbf(xx)
+        out = {name: yy[:, j * self.ny:(j + 1) * self.ny] for j, name in enumerate(EMU_OUTPUTS)}
+        out["release_frac"] = np.clip(out["release_frac"], 0.0, 1.0)
+        out["sorb_share"] = np.clip(out["sorb_share"], 0.0, 1.0)
+        for o in LOG_OUT:
+            out[o] = self.log_from_x(o, xx)
+        out["nfz_share"] = np.maximum(out["nfz_share"], out["export_share"])       # past 20 cm includes past 60 cm
+        out["nfz_hco3_share"] = np.minimum(out["nfz_hco3_share"], out["nfz_share"])            # a part of the flux
+        out["export_hco3_share"] = np.minimum(out["export_hco3_share"], out["export_share"])
+        return out
 
     def predict(self, inputs: dict) -> dict:
         n = len(np.atleast_1d(inputs[EMU_INPUTS[0]]))
         df = {k: np.clip(np.broadcast_to(np.asarray(inputs[k], dtype=float), (n,)), *self.bounds[k]) for k in EMU_INPUTS}
-        xx = _emu_x(df, self.bounds)
-        yy = self.rbf(xx)
-        out = {}
-        for j, name in enumerate(EMU_OUTPUTS):
-            out[name] = yy[:, j * self.ny:(j + 1) * self.ny]
-        out["release_frac"] = np.clip(out["release_frac"], 0.0, 1.0)
-        out["sorb_share"] = np.clip(out["sorb_share"], 0.0, 1.0)
-        out["nfz_share"] = np.clip(out["nfz_share"], 0.0, 1.0)
-        out["export_share"] = self.export_from_x(xx)
-        return out
+        return self.predict_x(_emu_x(df, self.bounds))
 
 
 def load_emulator(smoothing=None):
@@ -608,22 +626,25 @@ def emulator_cv(lhs, folds=5, seed=3):
             e = Emulator(tr, smoothing=sm)
             te_runs = te.groupby("run").first().sort_index()
             xx = _emu_x({k: np.clip(te_runs[k].values, *e.bounds[k]) for k in EMU_INPUTS}, e.bounds)
-            yhat = e.rbf(xx)
-            je = EMU_OUTPUTS.index("export_share")
-            yhat[:, je * N_YEARS:(je + 1) * N_YEARS] = e.export_from_x(xx)      # as predict() does
+            pred = e.predict_x(xx)                                                # exactly what predict() returns
+            yhat = np.hstack([pred[o] for o in EMU_OUTPUTS])
             ytrue = _emu_y(te)
             for j, o in enumerate(EMU_OUTPUTS):
                 err[o].append((yhat[:, j * N_YEARS:(j + 1) * N_YEARS] - ytrue[:, j * N_YEARS:(j + 1) * N_YEARS]))
             pred_rows.append((ytrue, yhat))
         rec = dict(smoothing=sm)
-        if pred_rows:       # skill of the (clipped) export prediction: correlation and bias of mean and median
-            je = EMU_OUTPUTS.index("export_share")
-            yt = np.vstack([a for a, _ in pred_rows])[:, je * N_YEARS:(je + 1) * N_YEARS]
-            yp = np.clip(np.vstack([b for _, b in pred_rows])[:, je * N_YEARS:(je + 1) * N_YEARS], 0.0, 1.0)
-            for y in [10, 30]:
-                rec[f"corr_export_share_y{y}"] = float(np.corrcoef(yp[:, y - 1], yt[:, y - 1])[0, 1]) if yt[:, y - 1].std() > 0 else float("nan")
-                rec[f"mean_export_share_y{y}_true_pred"] = f"{yt[:, y - 1].mean():.4f}/{yp[:, y - 1].mean():.4f}"
-                rec[f"median_export_share_y{y}_true_pred"] = f"{np.median(yt[:, y - 1]):.4f}/{np.median(yp[:, y - 1]):.4f}"
+        if pred_rows:       # skill of the log-space predictions: correlation, bias of mean, median and P90, error factor
+            for o, (floor, _) in LOG_OUT.items():
+                jo = EMU_OUTPUTS.index(o)
+                yt = np.vstack([a for a, _ in pred_rows])[:, jo * N_YEARS:(jo + 1) * N_YEARS]
+                yp = np.clip(np.vstack([b for _, b in pred_rows])[:, jo * N_YEARS:(jo + 1) * N_YEARS], 0.0, 1.0)
+                for y in [10, 30]:
+                    a, b = yt[:, y - 1], yp[:, y - 1]
+                    rec[f"corr_{o}_y{y}"] = float(np.corrcoef(b, a)[0, 1]) if a.std() > 0 and b.std() > 0 else float("nan")
+                    rec[f"mean_{o}_y{y}_true_pred"] = f"{a.mean():.4f}/{b.mean():.4f}"
+                    rec[f"median_{o}_y{y}_true_pred"] = f"{np.median(a):.4f}/{np.median(b):.4f}"
+                    rec[f"p90_{o}_y{y}_true_pred"] = f"{np.quantile(a, 0.9):.4f}/{np.quantile(b, 0.9):.4f}"
+                    rec[f"log10_rmse_{o}_y{y}"] = float(np.sqrt(np.mean((np.log10(np.clip(a, 0, None) + floor) - np.log10(b + floor)) ** 2)))
         for o in EMU_OUTPUTS:
             if err[o]:
                 a = np.vstack(err[o])
@@ -638,6 +659,27 @@ def emulator_cv(lhs, folds=5, seed=3):
         best = 1e-3
     cv["chosen"] = (cv.smoothing == best).astype(int)
     return cv, preds[best]
+
+
+def _hco3_part(lhs, year, part="nfz_hco3_share", whole="nfz_flux_share"):
+    """Share of the treated-minus-control base-cation flux across 20 cm (or of the alkalinity past 60 cm) that
+    travels as bicarbonate; runs where the whole is below one part in 10,000 of the release are left out."""
+    s = lhs[(lhs.year == year) & (lhs[whole] > 1e-4)]
+    r = s[part] / s[whole]
+    return [round(float(x), 2) for x in np.nanpercentile(r, [10, 50, 90])]
+
+
+def _monotone_check(lhs):
+    """Do the cumulative treated-minus-control amounts ever fall from one year to the next in the direct runs?"""
+    d = lhs.sort_values(["run", "year"])
+    rel = d.release.values.reshape(-1, N_YEARS)
+    out = {}
+    for col, key in (("nfz_share", "past20"), ("export_share", "past60")):
+        step = np.diff(d[col].values.reshape(-1, N_YEARS) * rel, axis=1)
+        drop = -step.min(axis=1) / np.maximum(rel[:, -1], 1.0)
+        out[f"lhs_runs_with_falling_{key}"] = int((drop > 1e-6).sum())
+        out[f"lhs_largest_fall_{key}_share_of_release"] = round(float(max(drop.max(), 0.0)), 5)
+    return out
 
 
 # ---------------------------------------------------------------------------------------
@@ -704,19 +746,27 @@ def figures(grid, lime, lhs, cv_pred):
         savefig(fig, "fig_m2_emulator_cv.png")
 
 
-def main():
+def main(reuse=False):
+    """reuse=True rebuilds the emulator check, the figures and the headline numbers from the PHREEQC runs already
+    saved in data/derived (same numbers, minutes saved); a full run recomputes every column run."""
     t0 = time.time()
     cfg = load_config()
     _CONTROL_CACHE.clear()
-    grid, lime, low = scenario_grid(cfg)
-    grid.to_csv(OUT / "model2_scenarios.csv", index=False)
-    lime.to_csv(OUT / "model2_lime.csv", index=False)
-    low.to_csv(OUT / "model2_low_rainfall.csv", index=False)
-    print(f"  grid done in {time.time() - t0:.0f} s")
     n_lhs = 24 if QUICK else 300
-    lhs, failed = lhs_design(cfg, n_lhs)
-    lhs.to_csv(OUT / "model2_lhs_runs.csv", index=False)
-    print(f"  hypercube ({n_lhs} runs, {failed} failed) done in {time.time() - t0:.0f} s")
+    if reuse:
+        grid, lime, low, lhs = (pd.read_csv(OUT / f) for f in ("model2_scenarios.csv", "model2_lime.csv",
+                                                                "model2_low_rainfall.csv", "model2_lhs_runs.csv"))
+        failed = n_lhs - lhs.run.nunique()
+        print(f"  reusing saved column runs ({lhs.run.nunique()} hypercube runs)")
+    else:
+        grid, lime, low = scenario_grid(cfg)
+        grid.to_csv(OUT / "model2_scenarios.csv", index=False)
+        lime.to_csv(OUT / "model2_lime.csv", index=False)
+        low.to_csv(OUT / "model2_low_rainfall.csv", index=False)
+        print(f"  grid done in {time.time() - t0:.0f} s")
+        lhs, failed = lhs_design(cfg, n_lhs)
+        lhs.to_csv(OUT / "model2_lhs_runs.csv", index=False)
+        print(f"  hypercube ({n_lhs} runs, {failed} failed) done in {time.time() - t0:.0f} s")
     cv, cv_pred = emulator_cv(lhs, folds=3 if QUICK else 5)
     cv.to_csv(OUT / "model2_emulator_cv.csv", index=False)
     figures(grid, lime, lhs, cv_pred)
@@ -763,6 +813,27 @@ def main():
         "lhs_nfz_share_y10_p10_p50_p90": [round(float(x), 3) for x in np.nanpercentile(lhs[lhs.year == 10].nfz_share, [10, 50, 90])],
         "lhs_nfz_share_y30_p10_p50_p90": [round(float(x), 3) for x in np.nanpercentile(lhs30.nfz_share, [10, 50, 90])],
         "emulator_rmse_nfz_share_y30": round(float(chosen.get("rmse_nfz_share_y30", np.nan)), 3),
+        "emulator_nfz_share_y30_corr": round(float(chosen.get("corr_nfz_share_y30", np.nan)), 2),
+        "emulator_nfz_share_y30_median_true_pred": chosen.get("median_nfz_share_y30_true_pred"),
+        "emulator_nfz_share_y30_mean_true_pred": chosen.get("mean_nfz_share_y30_true_pred"),
+        "emulator_nfz_share_y30_p90_true_pred": chosen.get("p90_nfz_share_y30_true_pred"),
+        "emulator_nfz_share_y10_median_true_pred": chosen.get("median_nfz_share_y10_true_pred"),
+        "emulator_nfz_share_y30_error_factor": round(float(10 ** chosen.get("log10_rmse_nfz_share_y30", np.nan)), 2),
+        "emulator_nfz_share_y10_error_factor": round(float(10 ** chosen.get("log10_rmse_nfz_share_y10", np.nan)), 2),
+        # bicarbonate part of the base-cation flux across 20 cm over the hypercube, and how often the cumulative
+        # amounts fall from one year to the next in the direct runs (used to decide what to force to be monotone)
+        "lhs_nfz_hco3_part_y10_p10_p50_p90": _hco3_part(lhs, 10), "lhs_nfz_hco3_part_y30_p10_p50_p90": _hco3_part(lhs, 30),
+        "lhs_export_hco3_part_y30_p10_p50_p90": _hco3_part(lhs, 30, "export_hco3_share", "export_share"),
+        "export_hco3_part_of_alk_y30": {r: round(at(r, 30, "export_hco3_share") / max(at(r, 30, "export_share"), 1e-9), 2) for r in (40, 100)},
+        "lhs_nfz_hco3_share_y30_p10_p50_p90": [round(float(x), 4) for x in np.nanpercentile(lhs30.nfz_hco3_share, [10, 50, 90])],
+        "emulator_nfz_hco3_share_y30_median_true_pred": chosen.get("median_nfz_hco3_share_y30_true_pred"),
+        "emulator_nfz_hco3_share_y30_error_factor": round(float(10 ** chosen.get("log10_rmse_nfz_hco3_share_y30", np.nan)), 2),
+        "emulator_export_hco3_share_y30_median_true_pred": chosen.get("median_export_hco3_share_y30_true_pred"),
+        "emulator_export_hco3_share_y30_error_factor": round(float(10 ** chosen.get("log10_rmse_export_hco3_share_y30", np.nan)), 2),
+        "emulator_export_share_y30_error_factor": round(float(10 ** chosen.get("log10_rmse_export_share_y30", np.nan)), 2),
+        "lhs_method_b_insitu_y30_p10_p50_p90": [round(float(x), 2) for x in np.nanpercentile(lhs30.method_b_insitu, [10, 50, 90])],
+        "lhs_nfz_flux_over_balance_y30_p10_p50_p90": [round(float(x), 2) for x in np.nanpercentile(lhs30.nfz_flux_share / lhs30.nfz_share.clip(lower=1e-9), [10, 50, 90])],
+        **_monotone_check(lhs),
         "emulator_smoothing": float(chosen.smoothing),
         "emulator_rmse_export_share_y10": round(float(chosen.get("rmse_export_share_y10", np.nan)), 3),
         "emulator_rmse_export_share_y30": round(float(chosen.get("rmse_export_share_y30", np.nan)), 3),
@@ -773,9 +844,13 @@ def main():
         "lime_ph_gain_y1": round(float(lime.ph_top_lime.iloc[0] - lime.ph_top_ctrl.iloc[0]), 2),
         "low_rain_export_share_40t_y30": round(float(low[low.year == 30].export_share.iloc[0]), 3),
     }
+    if reuse:           # keep the runtime of the run that produced the column runs
+        from common import load_results
+        res["runtime_s"] = load_results().get("model2", {}).get("runtime_s", res["runtime_s"])
     update_results("model2", res, replace=True)
     print("Model 2 done:", res)
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(reuse="--reuse" in sys.argv)
