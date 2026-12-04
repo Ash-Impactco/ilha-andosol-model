@@ -11,6 +11,8 @@ analysis values or about this scan. The last rule exists because a note explaini
 alarm once quoted the number that caused it (DECISIONS D11). A failure names the file, the
 line and the kind of match, never the matched text, so that a test log cannot leak either.
 """
+import functools
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -115,6 +117,7 @@ def _kind(label):
     return "name on the private list"
 
 
+@functools.lru_cache(maxsize=1)
 def _history_texts():
     """Every blob reachable from any ref, plus all commit messages."""
     objs = subprocess.run(["git", "rev-list", "--all", "--objects"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
@@ -190,28 +193,35 @@ def test_no_forbidden_names_or_raw_values_in_git_history():
     assert not hits, "NDA check failed in git history:\n" + "\n".join(hits[:40])
 
 
+@functools.lru_cache(maxsize=1)
+def _pdf_texts():
+    """The text of every PDF that is published: the report and its copy in site/."""
+    import pdfplumber
+    out = []
+    for p in list((ROOT / "report").glob("*.pdf")) + list((ROOT / "site").rglob("*.pdf")):
+        with pdfplumber.open(p) as pdf:
+            out.append((str(p.relative_to(ROOT)), "\n".join((pg.extract_text() or "") for pg in pdf.pages)))
+    return tuple(out)
+
+
 @pytest.mark.skipif(not FORBIDDEN.exists(), reason="private forbidden-strings list not present")
 def test_no_forbidden_names_or_raw_values_in_pdf():
-    pdfs = list((ROOT / "report").glob("*.pdf")) + list((ROOT / "site").rglob("*.pdf"))
-    if not pdfs:
+    texts = _pdf_texts()
+    if not texts:
         pytest.skip("no PDF report built yet")
-    import pdfplumber
-    texts = []
-    for p in pdfs:
-        with pdfplumber.open(p) as pdf:
-            texts.append((str(p.relative_to(ROOT)), "\n".join((pg.extract_text() or "") for pg in pdf.pages)))
-    hits = _scan(texts, _all_patterns())
+    hits = _scan(list(texts), _all_patterns())
     assert not hits, "NDA check failed in PDF:\n" + "\n".join(hits)
 
 
 ALLOWED_REMOTE = re.compile(r"^(https://github\.com/|git@github\.com:)[A-Za-z0-9_.-]+/ilha-andosol-model(\.git)?$")
 
 
-def test_raw_data_is_ignored_and_only_the_private_remote():
-    """data/raw stays out of git, and the only remote allowed is 'origin' at the private repository ilha-andosol-model.
+def test_raw_data_is_ignored_and_only_the_one_remote():
+    """data/raw stays out of git, and the only remote allowed is 'origin' at the repository ilha-andosol-model.
 
-    Until 4 December 2026 no remote at all was allowed (DECISIONS.md, D24). Whether the repository is private cannot
-    be checked without the network: tools/pre-push asks GitHub before every push and refuses without a clear answer.
+    Until 4 December 2026 no remote at all was allowed (DECISIONS.md, D24). The repository was private at first and is
+    public since D28 by the owner's decision. Who can read it cannot be checked without the network: tools/pre-push
+    asks GitHub before every push and refuses unless the answer is the visibility on record.
     """
     r = subprocess.run(["git", "check-ignore", "-q", "data/raw/local/quarry_oxides.txt"], cwd=ROOT)
     assert r.returncode == 0, "data/raw is not gitignored"
@@ -221,5 +231,54 @@ def test_raw_data_is_ignored_and_only_the_private_remote():
     for line in listing.splitlines():
         name, url = line.split()[:2]
         assert name == "origin" and ALLOWED_REMOTE.match(url), (
-            f"the git remote '{name}' is not the private repository ilha-andosol-model; "
+            f"the git remote '{name}' is not the repository ilha-andosol-model; "
             "this project may be pushed there and nowhere else")
+
+
+def _identifier_pattern():
+    """The owner's account names and address, this machine's folder names and hosting identifiers, as one pattern.
+    The names are read from git and from the machine at run time, so none of them is written in this file."""
+    needles = set()
+    url = subprocess.run(["git", "remote", "get-url", "origin"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    m = re.match(r"^(?:https://github\.com/|git@github\.com:)([^/]+)/", url)
+    if m:
+        needles.add(m.group(1))
+    for key in ("user.name", "user.email"):
+        v = subprocess.run(["git", "config", "--global", key], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        needles.update({v, v.split("@")[0]})
+    needles.update({Path.home().name, str(Path.home())})
+    parts = [re.escape(n.lower()) for n in sorted(needles) if len(n) >= 4]
+    parts += [r"(?:prj|team|dpl)_[a-z0-9]{16,}", r"/users/[a-z0-9._-]+/", r"/home/[a-z0-9._-]+/", r"[a-z0-9-]+-projects\.vercel\.app"]
+    return re.compile("|".join(parts))
+
+
+def test_nothing_published_names_the_owners_accounts_or_this_machine():
+    """While the repository is public (DECISIONS D28) every tracked file and the whole history can be read by anyone.
+    None of it may hold the owner's account names or address, a folder path of this machine or a hosting identifier.
+    The commit author is not part of this check: it is the owner's own choice (D27). A failure names the file and
+    the kind of match, never the matched text."""
+    pat = _identifier_pattern()
+    what = "an account name, an address, a local folder path or a hosting identifier"
+    hits = [f"{f.relative_to(ROOT)}: {what}" for f in _candidate_files() if pat.search(f.read_bytes().decode("latin-1").lower())]
+    hits += [f"{name}: {what}, in the history" for name, text in _history_texts() if pat.search(text.lower())]
+    hits += [f"{name}: {what}, in the PDF text" for name, text in _pdf_texts() if pat.search(text.lower())]
+    assert not hits, "published material would identify the owner's accounts or this machine:\n" + "\n".join(hits[:40])
+
+
+@pytest.mark.parametrize("case", ["no answer", "the other visibility"])
+def test_push_guard_refuses_unless_github_reports_the_visibility_on_record(tmp_path, case):
+    """tools/pre-push must stop when GitHub gives no answer, or reports the other visibility than the owner's decision
+    on record (tools/repository_visibility, DECISIONS D28). gh is replaced by a stand-in, so nothing touches the
+    network. The matching case is left out on purpose: the guard would then go on to run this very file."""
+    record = (ROOT / "tools" / "repository_visibility").read_text(encoding="utf-8").split("\n")[0].strip()
+    assert record in ("public", "private")
+    answer = "" if case == "no answer" else ("true" if record == "public" else "false")
+    fake = tmp_path / "bin"
+    fake.mkdir()
+    (fake / "gh").write_text('#!/bin/sh\nprintf "%s\\n" "$FAKE_GH_ANSWER"\n', encoding="utf-8")
+    (fake / "gh").chmod(0o755)
+    env = dict(os.environ, PATH=f"{fake}{os.pathsep}{os.environ['PATH']}", FAKE_GH_ANSWER=answer)
+    r = subprocess.run(["sh", str(ROOT / "tools" / "pre-push"), "origin", "https://github.com/someone/ilha-andosol-model.git"],
+                       cwd=ROOT, env=env, capture_output=True, text=True)
+    assert r.returncode == 1 and "nothing was pushed" in r.stderr, r.stderr
+

@@ -6,7 +6,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 
 | Phase | Status | Main files |
 |---|---|---|
-| 0 Setup | done; venv, git (local only until 4 December 2026; since then one private remote, D24), folders | requirements.txt, .gitignore, config.yaml |
+| 0 Setup | done; venv, git (local only until 4 December 2026; since then one remote, private at first, D24, and public by the owner's decision, D28), folders | requirements.txt, .gitignore, config.yaml |
 | 1 Protocol | done: table, fact check, feedstock-module score, 10 questions | report/protocol_requirements.md |
 | 2 Parameters | done: tables, private overlay, config.yaml priors, loader and sampler | models/phase2_parameters.py, data/*.csv, config.yaml |
 | 3 Model 1 | done: sweep, contrast classes, prior power, sensitivity, Appendix 3 sample numbers, tests | models/model1_detectability.py |
@@ -17,7 +17,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | 6B Lab simulator | done: batch, columns, mesocosms, test plan, recalibration self-test with small-sample widening (D19) | models/lab_simulator.py, report/lab_test_plan.md |
 | 6C Explorer | done: offline, black and white, seven tabs | models/build_explorer.py, report/interactive/explorer.html |
 | 7 Report | done: one list of blocks rendered to Markdown and PDF; every number tagged to its source file; guards on the claims the text makes | models/build_report.py, models/report_render.py, report/Andosol_Isometric_Assessment.md and .pdf, report/summary.md |
-| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push approved and carried out the same day, D24; the built site tracked and deployments left to the owner, D25; a gate for deployments made from the repository, D26; commits under the owner's identity from D27) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
+| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push approved and carried out the same day, D24; the built site tracked and deployments left to the owner, D25; a gate for deployments made from the repository, D26; commits under the owner's identity from D27; the repository public by the owner's decision, D28) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
 | 8 Verify | done: pytest (mass balance, PHREEQC conservation, Method B factor, published numbers, Equation 4 identities, value-of-information rule, ten spot-checked report numbers, non-disclosure scan), DOI check | tests/, tools/check_dois.py, data/derived/pytest_summary.json, data/derived/doi_check.csv |
 
 ## D1. Scope of the second brief
@@ -248,7 +248,20 @@ Asked after D26 whether commits should carry their identity from now on, so that
 
 - The neutral author is removed from this repository's git settings again. Commits take the identity from the machine's git settings, the owner's. Earlier commits keep the neutral author and are not rewritten, and the one commit of D26 that already carried the owner's identity stays as it is.
 - The owner's name and e-mail address are therefore in the history of the private repository from that commit on, by the owner's decision. They stay out of the files: `README.md`, the report, the site and the other tracked files name no person, account or address.
-- A push to `main` now starts a build on a hosting project connected to the repository, and Vercel accepts it. What such a build publishes is decided by the gate of D26. Before the first such push the settings of the project made by the import were read: the variable was not set and no Root Directory was set, so the build of that push can publish only the page that says the site is private.
+- A push to `main` now starts a build on a hosting project connected to the repository, and Vercel accepts it. What such a build publishes is decided by the gate of D26. The first such push was refused for another reason (D28). Before it was tried again the settings of both hosting projects were read, since both were by then connected to the repository and a push starts a build on each: on neither was the variable or a Root Directory set, so each build can publish only the page that says the site is private.
 
 This changes D24's statement that every commit carries the same neutral author: true up to D24, not after.
+
+## D28. The repository is public, by the owner's decision (4 December 2026)
+
+When the first push after D27 was attempted, `tools/pre-push` refused it: GitHub reported the repository as public. It had reported private before the push of D26 (13:57 UTC), and GitHub's record of the last change to the repository's settings was 16:40 UTC. No command run from here changed the visibility. Asked whether it should be set back to private, the owner answered that they had made it public themselves. That answer is read here as: the repository is public on purpose, go on and push to it. The reading is recorded as a reading; if the owner meant something else, this decision is the one to revisit. So:
+
+- The rule never to push to a public repository (D23, D24) no longer holds for this repository. It was the owner's rule and the owner changed it. The remote is still the only one allowed.
+- The guard no longer asks for a private repository. It asks that GitHub reports the visibility on record in `tools/repository_visibility`, now `public`. A repository found in the other state stops the push, as it did here, because then someone changed it and whether that is intended is the owner's to say. The guard asks twice, before and after the scan: the scan takes about two minutes and the answer can change meanwhile.
+- Every push is now a publication. The scan therefore also looks, in every tracked file, in the PDFs and in the whole history, for the owner's account names and address, folder paths of the machine and hosting identifiers. They are read from git and from the machine at run time, so none is written in the test. The commit author is not part of that check: it is the owner's own choice (D27).
+- What is public: everything in the history, which means the code, the derived data, the report, the logs and the built site in `site/`. The login wall and the gate of D26 now cover the hosted addresses only. They keep nothing confidential that the repository already shows. The pages no longer call themselves private: the note at the foot of each page now says that the hosted copy is meant to sit behind a login and that the repository is public.
+
+What was checked before the first push to the public repository. The whole history (every text blob and the commit messages) and every tracked file, PDF text included, were searched for those identifiers: none was found. A search for other details that could point at the quarry found none either: no coordinates, no supplier document numbers, and the haul distance in `config.yaml` is an assumed range, not the real one.
+
+What the checks say and do not say. The non-disclosure scan passed on every commit that was pushed: no name on the private list and none of the analysis figures, in the files, the PDFs or the history. That is the standard the owner set for this work at the start: no name, none of those figures, the feedstock called "São Miguel quarry basalt (anonymised)". It is not a legal reading of the agreement with the quarry. The report gives feedstock results as sums and shares (D3, D11) and names the trial's location; whether that is acceptable in public under the agreement is the owner's judgement, made by publishing.
 

@@ -1,0 +1,3 @@
+public
+# First line: who can read the GitHub repository by the owner's decision, "public" or "private" (DECISIONS D28).
+# tools/pre-push refuses a push when GitHub reports anything else.

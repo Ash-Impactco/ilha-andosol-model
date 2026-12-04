@@ -83,14 +83,14 @@ review before it is applied. It never changes the priors itself.
   scan is skipped: a commit then goes ahead, a push does not.
 - Never give a number as an example of something the scan found, in a note, a comment or a commit
   message: that is how a value gets out (DECISIONS D11, fourth addendum).
-- `data/raw` is not in git. The only remote allowed is `origin` at the private GitHub repository
-  `ilha-andosol-model` (see Remote copies below): add no other and push nowhere else.
+- `data/raw` is not in git. The only remote allowed is `origin` at the GitHub repository
+  `ilha-andosol-model` (public since D28; see Remote copies below): add no other and push nowhere else.
 - Every number in the report is either cited or read from `data/derived` at build time; ranges are given,
   not single values; planning percentiles are not the protocol's percentiles of measured removal (D12).
 
 ## Private site
 
-`site/` is a static copy of the deliverables for private hosting: a landing page, the guide, the explorer, the report as web pages with the PDF, methods, parameters, results, validation, the logs, the lab plan with the field templates, the protocol checklist and the references. `models/build_site.py` builds it (`.venv/bin/python run_all.py site`, and at the end of every full run) only from files that git can see, and the build fails if the non-disclosure scan finds anything. `site/` is tracked in git since 4 December 2026 (DECISIONS D25), so the repository holds the pages as last built; the link to a hosting project (`site/.vercel`) stays out of git. Open `site/index.html` in a browser to read it locally.
+`site/` is a static copy of the deliverables for private hosting: a landing page, the guide, the explorer, the report as web pages with the PDF, methods, parameters, results, validation, the logs, the lab plan with the field templates, the protocol checklist and the references. `models/build_site.py` builds it (`.venv/bin/python run_all.py site`, and at the end of every full run) only from files that git can see, and the build fails if the non-disclosure scan finds anything. `site/` is tracked in git since 4 December 2026 (DECISIONS D25), so the repository holds the pages as last built; the link to a hosting project (`site/.vercel`) stays out of git. Since D28 the repository is public, so anyone can read these pages there; the login wall described below covers the hosted addresses only. Open `site/index.html` in a browser to read it locally.
 
 Hosting: a Vercel project named `ilha-andosol-model` in the owner's team, with Vercel Authentication covering all deployments (only signed-in members of the team can open any address), no custom domain, and robots noindex on every page and as a response header.
 
@@ -108,6 +108,6 @@ Later the same day (D25, D26): `site/` was put into git and the gate for deploym
 
 ## Remote copies (rule changed on 4 December 2026)
 
-The original rule was never to push anywhere. The owner has since asked for two private copies, both named `ilha-andosol-model`: a new private GitHub repository and the Vercel project above. No other remote is allowed: never push to an existing or a public repository.
+The original rule was never to push anywhere. The owner then asked for two copies, both named `ilha-andosol-model`: a new GitHub repository, private at first, and the Vercel project above. On 4 December 2026 the owner made the repository public (DECISIONS D28). No other remote is allowed: never push to any other repository.
 
-The repository was created as private on 4 December 2026 and `main` was pushed after the owner's approval (DECISIONS D24). GitHub reported the repository as private before the push, and a request without a login got HTTP 404. `tests/test_nda.py` allows exactly one remote, `origin` at that repository. `tools/pre-push` runs before every push and lets it through only if the address is that repository, GitHub confirms at that moment that it is private, and the non-disclosure scan passes with no test skipped. If git asks for a password when pushing, run `gh auth setup-git` once. Do not make the repository public: its history was checked against the non-disclosure list, which is not the same as being cleared for publication.
+The repository was created as private on 4 December 2026 and `main` was pushed after the owner's approval (DECISIONS D24). GitHub reported the repository as private before the push, and a request without a login got HTTP 404. `tests/test_nda.py` allows exactly one remote, `origin` at that repository. `tools/pre-push` runs before every push and lets it through only if the address is that repository, GitHub reports at that moment the visibility on record in `tools/repository_visibility` (private until D28, public since), and the non-disclosure scan passes with no test skipped. If git asks for a password when pushing, run `gh auth setup-git` once. Since D28 every push publishes what it carries. The scan covers the non-disclosure list, the raw analysis values and, since D28, the owner's account names, folder paths of the machine and hosting identifiers, in every tracked file, the PDFs and the whole history. It does not judge whether the material is otherwise fit to be public: that was the owner's decision.

@@ -1,4 +1,4 @@
-"""Build site/: a private, static technical site made only from files that git can see (review step 5).
+"""Build site/: a static technical site made only from files that git can see (review step 5).
 
 Pages: a landing page with the five headline findings; the guide and the explorer, copied unchanged; the full report
 as a web page with the PDF; methods (what each model does as its code documents it, the PHREEQC input of the central
@@ -14,6 +14,7 @@ Rules the builder enforces and fails on:
   * the finished folder passes the name and raw-value scan of tests/test_nda.py.
 
 site/ is tracked in git since DECISIONS D25 (it is still rebuilt from the repository, never edited by hand).
+Since D28 the repository is public, so these pages are too; only the hosted copy is meant to sit behind a login.
 site/.vercel, the link to a hosting project, is not tracked and survives a rebuild. Deployment is a separate,
 explicit step that the owner takes; nothing here touches the network.
 
@@ -405,7 +406,8 @@ def page(fname, title, body, toc=None) -> None:
         toc_html = f'<div class="toc"><strong>On this page</strong><ul>{lis}</ul></div>' if lis else ""
     foot = ("Planning and decision model, not a carbon claim. No rock has been spread and no field data exist yet; nothing on this site "
             f"is measured or creditable removal. Feedstock: {esc(FEEDSTOCK_LABEL)}. Built on {date.today().strftime('%-d %B %Y')} by "
-            "run_all.py from the same files as the report. Private: these pages are not indexed and sit behind a login.")
+            "run_all.py from the same files as the report. These pages ask search engines not to index them. The hosted copy is meant to sit behind a login; "
+            "the repository that holds them is public.")
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -413,11 +415,11 @@ def page(fname, title, body, toc=None) -> None:
 <meta name="robots" content="{ROBOTS}">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} | Andosol planning model (private)</title>
+<title>{esc(title)} | Andosol planning model</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="t">Enhanced weathering on Azorean Andosols: planning model (private; not a carbon claim)</div><nav>{nav}</nav></header>
+<header><div class="t">Enhanced weathering on Azorean Andosols: planning model (not a carbon claim)</div><nav>{nav}</nav></header>
 <main>
 <h1>{esc(title)}</h1>
 {toc_html}

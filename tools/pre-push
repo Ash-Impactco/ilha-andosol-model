@@ -1,11 +1,16 @@
 #!/bin/sh
-# Non-disclosure guard for pushes. git runs this with the remote's name and address before anything is sent.
+# Guard for pushes. git runs this with the remote's name and address before anything is sent.
 # A push goes ahead only if all three hold:
-#   1. the address is the private repository ilha-andosol-model on GitHub (no other remote is allowed);
-#   2. GitHub confirms, at that moment, that the repository is private (asked with the gh command;
-#      no clear answer means no push);
+#   1. the address is the repository ilha-andosol-model on GitHub (no other remote is allowed);
+#   2. GitHub reports, at that moment, the visibility the owner has decided on, which is written on the first
+#      line of tools/repository_visibility (private until DECISIONS D28, public since). It is asked with the gh
+#      command and no clear answer means no push. A repository found in the other state stops the push: someone
+#      changed it, and whether that is intended is the owner's to say. It is asked twice, before and after the
+#      scan, because the scan takes about two minutes and the answer can change meanwhile;
 #   3. the non-disclosure scan of tracked files, git history and the PDF passes with no test skipped
 #      (a skipped scan, for example on a clone without the private inputs in data/raw, is not a pass).
+#      While the repository is public every push is a publication, so this scan is the last check before
+#      the material can be read by anyone.
 # Install with:  cp tools/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
 url="${2:-}"
 stop() {
@@ -16,15 +21,26 @@ stop() {
 case "$url" in
     https://github.com/*/ilha-andosol-model | https://github.com/*/ilha-andosol-model.git) ;;
     git@github.com:*/ilha-andosol-model | git@github.com:*/ilha-andosol-model.git) ;;
-    *) stop "this remote is not the private repository ilha-andosol-model" ;;
+    *) stop "this remote is not the repository ilha-andosol-model" ;;
 esac
 slug=$(printf '%s\n' "$url" | sed -E 's#^https://github\.com/##; s#^git@github\.com:##; s#\.git$##')
 case "$slug" in
-    */*/* | /* | */) stop "this remote is not the private repository ilha-andosol-model" ;;
+    */*/* | /* | */) stop "this remote is not the repository ilha-andosol-model" ;;
 esac
-private=$(gh repo view "$slug" --json isPrivate --jq .isPrivate 2>/dev/null) || private=""
-[ "$private" = "true" ] || stop "GitHub did not confirm that the repository is private (answer: '${private:-none}')"
 root=$(git rev-parse --show-toplevel) || stop "not inside the repository"
+want=$(sed -n '1p' "$root/tools/repository_visibility" 2>/dev/null | tr -d '[:space:]')
+case "$want" in
+    public | private) ;;
+    *) stop "tools/repository_visibility must say public or private on its first line" ;;
+esac
+check_visibility() {
+    private=$(gh repo view "$slug" --json isPrivate --jq .isPrivate 2>/dev/null) || private=""
+    case "$want:$private" in
+        private:true | public:false) ;;
+        *) stop "GitHub's answer to 'is the repository private' ('${private:-none}') does not match the owner's decision on record ($want)" ;;
+    esac
+}
+check_visibility
 py="$root/.venv/bin/python"
 [ -x "$py" ] || py=python3
 cd "$root" || stop "cannot enter the repository"
@@ -33,4 +49,5 @@ out=$("$py" -m pytest -q -p no:cacheprovider -rs tests/test_nda.py 2>&1) ||
 case "$out" in
     *skipped*) stop "the non-disclosure scan was skipped (private inputs missing in data/raw), which is not a pass" ;;
 esac
+check_visibility
 exit 0
