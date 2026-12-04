@@ -57,6 +57,7 @@ def test_only_published_material_is_in_the_folder():
     is shown with the feedstock lines withheld."""
     names = [str(f.relative_to(SITE)) for f in SITE.rglob("*") if f.is_file() and ".vercel" not in f.parts]
     assert not [n for n in names if re.search(r"(^|/)(raw|private)(/|$)", n)], "a raw or private folder was copied"
+    assert not list(SITE.glob(".env*")), "an environment file (token) is in site/: delete it"
     home = str(Path.home())
     leaks = [n for n in names if n.endswith((".html", ".csv", ".json", ".md", ".txt", ".yaml")) and home in (SITE / n).read_text(encoding="utf-8", errors="ignore")]
     assert not leaks, f"local folder path in: {leaks}"

@@ -730,6 +730,8 @@ def check_site() -> dict:
                     continue
                 if not (SITE / url.split("#")[0]).is_file():
                     bad.append(f"{p.name}: broken link {url}")
+    for f in SITE.glob(".env*"):                   # `vercel link` can drop a token file here; it must never be hosted or kept
+        f.unlink()
     home_dir = str(Path.home())
     for f in SITE.rglob("*"):
         if f.is_file() and ".vercel" not in f.parts and f.suffix.lower() in {".html", ".csv", ".json", ".md", ".txt", ".yaml", ".css"}:
@@ -798,6 +800,7 @@ def main() -> None:
     md_page("readme.html", "README.md")
 
     (SITE / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (SITE / ".vercelignore").write_text(".env*\n.gitignore\n", encoding="utf-8")      # never upload what the CLI's link step may leave here
     (SITE / "vercel.json").write_text(json.dumps({
         "$schema": "https://openapi.vercel.sh/vercel.json", "cleanUrls": False, "trailingSlash": False,
         "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": ROBOTS},
