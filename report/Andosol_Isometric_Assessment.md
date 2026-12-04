@@ -1,6 +1,6 @@
 # Enhanced weathering of basalt on Azorean Andosols under grazed pasture: a planning assessment against Isometric Enhanced Weathering in Agriculture v1.3
 
-Lomba da Maia trial, São Miguel. Prepared for Ilha Carbon. Built on 4 December 2026 from the code in this repository (code state d19cddf). Feedstock: São Miguel quarry basalt (anonymised).
+Lomba da Maia trial, São Miguel. Prepared for Ilha Carbon. Built on 4 December 2026 from the code in this repository (code state 67d36ba). Feedstock: São Miguel quarry basalt (anonymised).
 
 > Planning model only. No rock has been spread and no field data exist. Nothing in this report is measured or creditable removal, and nothing in it should be quoted as a carbon claim. Its purpose is to decide what to measure, how many samples to take and what the first field results are likely to mean.
 
@@ -431,7 +431,7 @@ Table 17. Main files. Raw inputs, including the feedstock analysis, are in `data
 | `report/interactive/guide.html` | Offline guide for readers who are not specialists; same data as the explorer. |
 | `site/` | Landing page, guide and explorer for private hosting; built from files in git only. |
 | `REVIEW.md` | Review of the first version: issues, evidence, fixes, and the change in the headline numbers. |
-| `ASSUMPTIONS.md`, `DECISIONS.md` | Every assumption (A1 to A38) and decision (D1 to D26) with its reason. |
+| `ASSUMPTIONS.md`, `DECISIONS.md` | Every assumption (A1 to A38) and decision (D1 to D27) with its reason. |
 | `README.md` | How to run, what is where, and the three assumptions that matter most. |
 | `tests/` | pytest checks, including the non-disclosure scan of files, history and this PDF. |
 
