@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -826,19 +827,37 @@ def verification_rows(N, cite):
     return rows
 
 
-def write_summary(N, fm, path):
-    """Short summary for the hand-over: five findings are in the report; here the measurements and the files."""
+def headline_findings(md):
+    """The five numbered findings of section 1 exactly as the report gives them, without the source tags."""
+    block = md.split("### Five headline findings", 1)[1].split("\n### ", 1)[0]
+    items = [re.sub(r" \[m\d+\]", "", x) for x in re.findall(r"^\d+\. .+$", block, flags=re.M)]
+    if len(items) != 5:
+        raise SystemExit(f"expected five headline findings in the report, found {len(items)}")
+    return items
+
+
+def write_summary(N, fm, path, md):
+    """Short summary for the hand-over: the five findings as in the report, the first measurements, the files."""
     lines = ["# Summary for hand-over (planning model, not a carbon claim)", "",
-             "First measurements ranked by value of information (data/derived/model4_first_measurements.csv):", ""]
+             "No rock has been spread and no field data exist. Nothing below is measured or creditable removal. Percentiles are "
+             "planning percentiles of what is not yet known about the site and the rock (D12).", "",
+             "## Five headline findings", "", *headline_findings(md), "",
+             "## First measurements ranked by value of information", "",
+             "Source: data/derived/model4_first_measurements.csv; rule in models/first_measurements.py (D18). The gain is the rise in "
+             "the planning P30 of the named quantity if the measurement were made. Quantities are taken in priority order and, within "
+             "one quantity, measurements are ordered by gain per euro, which is why a cheaper measurement can stand above one with a "
+             "larger gain. The ranking is not a financial return: at 40 t/ha the net balance stays negative from planning P30 to P90, "
+             "so no measurement changes what a trial would be issued. It ranks what each euro teaches.", ""]
     for _, r in fm.head(5).iterrows():
-        lines.append(f"{int(r['rank'])}. {r.measurement}: gain {fsig(r.gain, 2)} on \"{r.target_label}\" (noise floor {fsig(r.noise_floor, 2)}; "
-                     f"{fnum(100 * r.share_of_resolvable, 1)}% of the resolvable gain), indicative cost {fnum(r.cost_eur, 0)} EUR"
-                     + (", marginal" if bool(r.marginal) else ""))
+        unit = "" if r.unit == "fraction" else f" {r.unit}"
+        lines.append(f"{int(r['rank'])}. {r.measurement}: gain {fsig(r.gain, 2)}{unit} on \"{r.target_label}\" (noise floor "
+                     f"{fsig(r.noise_floor, 2)}{unit}; {fnum(100 * r.share_of_resolvable, 1)}% of the resolvable gain), indicative cost "
+                     f"{fnum(r.cost_eur, 0)} EUR" + (", marginal" if bool(r.marginal) else ""))
     if len(fm) < 5:
         lines.append(f"Only {len(fm)} measurements clear the noise floor; the list is not padded.")
-    lines += ["", "Main files:", "", f"- report/{NAME}.md and report/{NAME}.pdf", "- report/protocol_requirements.md", "- report/lab_test_plan.md",
+    lines += ["", "## Main files", "", f"- report/{NAME}.md and report/{NAME}.pdf", "- report/protocol_requirements.md", "- report/lab_test_plan.md",
               "- report/interactive/explorer.html", "- models/ (run_all.py runs them in order)", "- data/derived/ (tables and results.json)",
-              "- data/field/ (templates for field and lab data)", "- ASSUMPTIONS.md, DECISIONS.md, README.md", "- tests/"]
+              "- data/field/ (templates for field and lab data)", "- ASSUMPTIONS.md, DECISIONS.md, README.md", "- tests/ and tools/"]
     path.write_text("\n".join(lines) + "\n")
 
 
@@ -861,7 +880,7 @@ def main(argv=None):
         raise SystemExit("PDF text could not be extracted with pdfplumber")
     if not draft:
         N.frame().to_csv(OUT / "report_numbers.csv", index=False)
-        write_summary(N, fm, REPORT / "summary.md")
+        write_summary(N, fm, REPORT / "summary.md", md)
         update_results("report", dict(tagged_numbers=len(N.rows), tables=D.n_tab, figures=D.n_fig, references=len(cite.used),
                                       md_chars=len(md), pdf_chars=len(text)), replace=True)
     print(f"Report written: {out_dir / (NAME + '.md')} and .pdf ({len(N.rows)} tagged numbers, {D.n_tab} tables, {D.n_fig} figures)")
