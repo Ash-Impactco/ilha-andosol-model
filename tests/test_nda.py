@@ -44,7 +44,9 @@ def _raw_value_patterns():
     txt = OXIDES.read_text(encoding="utf-8")
     first = txt.split("| **Oxide Name**")[1] if "| **Oxide Name**" in txt else txt
     vals = set(re.findall(r"\|\s*([0-9]+\.[0-9]{2})\s*\|", first))
-    vals = {v for v in vals if len(v) >= 4 and v not in {"0.00", "1.00", "2.00", "0.05", "0.10"}}
+    # values below 1.0 are too generic to flag on their own: they collide with ordinary model
+    # outputs such as a statistical power. They are caught next to their oxide name instead (D11).
+    vals = {v for v in vals if len(v) >= 4 and float(v) >= 1.0 and v not in {"1.00", "2.00"}}
     return [(v, re.compile(r"(?<![\d.])" + re.escape(v) + r"(?![\d])")) for v in sorted(vals)]
 
 
@@ -61,9 +63,14 @@ def _oxide_context_patterns():
             continue
         seen.add(oxide)
         v = float(value)
-        if v < 0.5:
+        if v <= 0:
             continue
-        variants = {f"{v:.2f}", f"{v:.1f}", f"{math.floor(v * 10) / 10:.1f}", f"{math.ceil(v * 10) / 10:.1f}"}
+        if v < 0.5:     # small values: only the exact two-decimal form next to the oxide name
+            if oxide == "CO2":      # "CO2" is everywhere in this project as the gas (t CO2 per ha)
+                continue
+            variants = {f"{v:.2f}"}
+        else:
+            variants = {f"{v:.2f}", f"{v:.1f}", f"{math.floor(v * 10) / 10:.1f}", f"{math.ceil(v * 10) / 10:.1f}"}
         name = re.sub(r"\d", lambda m: f"[{m.group()}{chr(0x2080 + int(m.group()))}]", oxide)
         for var in variants:
             num = r"(?<![\d.])" + re.escape(var) + r"(?![\d])"

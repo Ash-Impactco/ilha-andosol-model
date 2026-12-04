@@ -202,7 +202,47 @@ priors:
     high: 2.0
     units: mol H+ per mol N applied
     source: assume
-    note: "Nitrification of ammonium-based N gives 2 mol H+ per mol N; plant uptake of nitrate returns some. Used for Method C and the N scenarios (A24)."
+    note: "Nitrification of ammonium gives 2 mol H+ per mol NH4-N; urea and ammonium nitrate give about 1 per mol of total N. Used for the protocol's Method C deduction (A24)."
+  n_leach_frac:
+    dist: uniform
+    low: 0.1
+    high: 0.4
+    units: fraction of applied N leached below 60 cm as nitrate
+    source: assume
+    note: "Leached nitrate is the acid that stays in the Model 2 column (nitrate taken up by grass returns its alkalinity). A24."
+  sub_sum_bases_cmolc_kg:
+    dist: uniform
+    low: 0.8
+    high: 2.5
+    units: cmolc/kg
+    source: brief; assume
+    note: "Sum of exchangeable bases in the 20-60 cm Bw horizon: Ca 0.4-0.56 (brief) plus assumed Mg, K and Na (A31)."
+  sub_cec_ph_slope:
+    dist: loguniform
+    low: 1.0
+    high: 16.5
+    units: cmolc/kg per pH unit
+    source: assume; code
+    note: "Variable charge of the allophanic Bw horizon; no subsoil CEC data, so the topsoil-derived range is used (A31)."
+  sub_ph_lab:
+    dist: fixed
+    value: 5.8
+    units: "-"
+    source: assume
+    note: "Bw horizon water pH (A31)."
+  sub_bulk_density:
+    dist: fixed
+    value: 0.75
+    units: g/cm3
+    source: assume
+    note: "Bw horizon (A31)."
+  diss_ph_order:
+    dist: uniform
+    low: 0.2
+    high: 0.6
+    units: "-"
+    source: palandri2004; gislason2003; assume
+    note: "Order of the dissolution rate in H+ activity (rate scales with 10^(-n x pH change)); acid-mechanism orders of basaltic minerals and glass fall in this range. Model 2 slows dissolution as the rock raises pH (A31)."
   # ---------------- downstream (Model 3) ----------------------------------------------------
   sst_c:
     dist: uniform
@@ -225,6 +265,13 @@ priors:
     units: uatm
     source: assume
     note: "2026-2030 atmosphere (A25)."
+  stream_alk_meq_l:
+    dist: uniform
+    low: 0.2
+    high: 1.0
+    units: meq/L
+    source: assume
+    note: "Low-alkalinity stream water draining young volcanic soils; no chemistry for the trial catchment was found (A32)."
   stream_ph:
     dist: uniform
     low: 6.3
@@ -311,6 +358,28 @@ priors:
     units: t CaCO3-eq per t biochar
     source: assume
     note: "Liming value of biochar ash (A27)."
+  biochar_rate_t_ha:
+    dist: triangular
+    low: 5.0
+    mode: 10.0
+    high: 20.0
+    units: t/ha dry biochar
+    source: assume
+    note: "Biochar spread with the rock in the rock + biochar scenario (A34)."
+  rockchar_biochar_share:
+    dist: uniform
+    low: 0.1
+    high: 0.3
+    units: mass fraction of biochar in the blend
+    source: assume
+    note: "Rock-char is modelled as a premixed blend of rock and biochar spread at the same product rate as rock alone; a co-pyrolysed product is not modelled (A34)."
+  breakthrough_fill_frac:
+    dist: uniform
+    low: 0.7
+    high: 1.0
+    units: fraction of 0-60 cm exchange acidity (to pH 7)
+    source: assume
+    note: "Proton-budget ledger only: share of the exchange acidity that must be neutralised before carbonic alkalinity leaves 60 cm. Model 2 resolves this explicitly (A34)."
 
 costs_eur:                           # indicative 2026 prices, all assumptions (A28): replace with quotes
   soil_total_digest_icp: [40, 80]
@@ -333,3 +402,10 @@ statistics:
   tail: one-sided                    # protocol line 1132 (R-GHTQ-1)
   n_sim_power: 400
   tests: [t_test, mann_whitney, anova_blocks, manova_pillai, mixed_model, holm_contrasts, variance_components]
+  plot_var_ratio: [0.05, 0.25, 1.0]  # plot-to-plot variance of a change, as a share of the core-to-core variance; swept (A35)
+  plot_app_cv: 0.10                  # plot-to-plot error in the applied rate, checked with catch trays (A35)
+  plot_tau_cv: 0.25                  # plot-to-plot variation in how much rock dissolved (A35)
+  core_sd_ph: 0.15                   # core-to-core standard deviation of soil pH (A35)
+  core_sd_bs: 0.05                   # core-to-core standard deviation of base saturation, as a fraction (A35)
+  alley_m: 8                         # untreated strip between plots (user's earlier trial model)
+  plot_sides_m: [80, 64, 48]         # 5, 4 and 3 spreading bouts of 16 m
