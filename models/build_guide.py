@@ -66,7 +66,7 @@ GLOSSARY = [
 ]
 
 
-def _tri(s4, case, metric, year, scale=1.0, n=4):
+def _tri(s4, case, metric, year, scale=1.0, n=6):
     r = s4[(s4.case == case) & (s4.metric == metric) & (s4.year == year)]
     if len(r) != 1:
         raise KeyError(f"model4_summary.csv: {case}, {metric}, year {year} matched {len(r)} rows")

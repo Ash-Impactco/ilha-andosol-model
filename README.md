@@ -84,3 +84,22 @@ review before it is applied. It never changes the priors itself.
 - `data/raw` is not in git. There is no git remote, and none should be added: do not push.
 - Every number in the report is either cited or read from `data/derived` at build time; ranges are given,
   not single values; planning percentiles are not the protocol's percentiles of measured removal (D12).
+
+## Private site
+
+`site/` is a static copy of the deliverables for private hosting: a landing page, the guide, the explorer, the report as web pages with the PDF, methods, parameters, results, validation, the logs, the lab plan with the field templates, the protocol checklist and the references. `models/build_site.py` builds it (`.venv/bin/python run_all.py site`, and at the end of every full run) only from files that git can see, and the build fails if the non-disclosure scan finds anything. `site/` itself is not tracked. Open `site/index.html` in a browser to read it locally.
+
+Hosting: a Vercel project named `ilha-andosol-model` in the owner's team, with Vercel Authentication covering all deployments (only signed-in members of the team can open any address), no custom domain, and robots noindex on every page and as a response header.
+
+    cd site && vercel link --yes --project ilha-andosol-model --scope <team-slug>
+    tools/deploy_site.sh --first
+    tools/deploy_site.sh
+
+The first line is needed once per machine; delete any `.env` file it writes into `site/`. Vercel assigns a project's first deployment to production, so `--first` (one time only) deploys an empty placeholder page as that deployment and the real site only as a preview. Without an argument the script makes a new preview deployment of the same project; run it after every rerun. It requests every address without cookies afterwards and removes the deployment if one answers without the login wall. Do not add a custom domain and do not promote a preview to production. Vercel's Hobby plan is meant for non-commercial use; check that the plan fits before relying on it.
+
+Status on 4 December 2026: the project exists with protection on and `site/` is linked to it. No deployment has been made, because the first one is a production deployment and that step waits for the owner's approval. `tools/deploy_site.sh` has not been run end to end.
+
+## Remote copies (rule changed on 4 December 2026)
+
+The original rule was never to push anywhere. The owner has since asked for two private copies, both named `ilha-andosol-model`: a new private GitHub repository and the Vercel project above. No other remote is allowed: never push to an existing or a public repository. As of this build no git remote is configured and nothing has been pushed. `tests/test_nda.py` fails while any remote exists; when the private repository is created, change that test so that it allows this one remote and no other.
+

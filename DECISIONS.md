@@ -17,7 +17,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | 6B Lab simulator | done: batch, columns, mesocosms, test plan, recalibration self-test with small-sample widening (D19) | models/lab_simulator.py, report/lab_test_plan.md |
 | 6C Explorer | done: offline, black and white, seven tabs | models/build_explorer.py, report/interactive/explorer.html |
 | 7 Report | done: one list of blocks rendered to Markdown and PDF; every number tagged to its source file; guards on the claims the text makes | models/build_report.py, models/report_render.py, report/Andosol_Isometric_Assessment.md and .pdf, report/summary.md |
-| 9 Review | in progress: audit in REVIEW.md, two accounting depths (D20), emulator retrained at the design rates, report, explorer and guide rebuilt | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
+| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push wait for approval, D23) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
 | 8 Verify | done: pytest (mass balance, PHREEQC conservation, Method B factor, published numbers, Equation 4 identities, value-of-information rule, ten spot-checked report numbers, non-disclosure scan), DOI check | tests/, tools/check_dois.py, data/derived/pytest_summary.json, data/derived/doi_check.csv |
 
 ## D1. Scope of the second brief
@@ -181,3 +181,13 @@ A consistency test written for the review failed on the direct column runs. In a
 4. The test now checks the order like for like (bicarbonate past 60 cm against bicarbonate past 20 cm) and bounds the size of the effect.
 
 Both changes can only lower what is counted, so they are conservative. The first version of the report counted the whole alkalinity difference at 60 cm.
+
+## D23. Private hosting and the private repository: prepared, not carried out (4 December 2026)
+
+The owner asked for a private technical site on Vercel (project `ilha-andosol-model`, Vercel Authentication on, noindex, no custom domain, a preview deployment) and for a push to a new private GitHub repository of the same name. Two things stood in the way, and in both cases the conservative reading was taken.
+
+1. Vercel. The project was created and Vercel Authentication was set to cover all deployments; the setting was read back from the API. The CLI then refused to make a preview the project's first deployment: the first deployment is assigned to production, and the CLI marks a production deployment as needing the owner's approval. A production deployment is not what was asked for, and a stored protection setting is not proof that a production address shows the login wall on this plan; only a request without cookies shows that. So nothing was deployed. The prepared route is `tools/deploy_site.sh --first`: an empty placeholder page as the production deployment, a check of every address without cookies, then `site/` as a preview.
+2. GitHub. The same message asked for the push and said not to push anywhere. Nothing was pushed and no remote was added. The pre-push checks were made (`data/raw` ignored; non-disclosure scan on tracked files, history, PDF and `site/`).
+
+Both steps need one word from the owner. The link step of the CLI wrote a token file into `site/`; it was deleted, the site builder now deletes any such file, and the upload ignores them.
+

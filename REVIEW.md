@@ -202,40 +202,158 @@ of the Model 2 runs and are clamped (issue m4). The sliders themselves cannot le
 
 ## Step 2: fix log
 
-### Status on 4 December 2026, 06:35 UTC: fixes coded and run, report not yet rebuilt
+Written on 4 December 2026 after the fixes, a full rerun from a clean state and the tests. Every number below is
+produced by the code (`data/derived/model4_summary.csv` and `data/derived/results.json`) unless a source is named.
+All figures are model projections; none is measured or creditable removal.
 
-This block is a checkpoint and is replaced by the full fix log when the report has been rebuilt. Until then
-the committed report, summary and explorer are the unrevised ones (60 cm reading only).
+### Fixes to the issues of step 1
 
-Coded and run (Model 2 hypercube rerun, Model 4 and the ranking rerun; `data/derived` is from these runs):
+- **C1 (critical), fixed.** Model 2 now records, rock column minus control column, the base cations, the alkalinity
+  and the bicarbonate that cross 20 cm, and the same at 60 cm. Model 4, the report, the summary, the explorer and
+  the guide carry two labelled readings: "counted at the 20 cm near-field zone" (the protocol's arithmetic on
+  untilled land, decision D20) and "counted where alkalinity leaves 60 cm" (the first report's depth). Neither is
+  called creditable. The report takes the sign of net removal per rate from the data, and the build stops if a
+  sentence and the numbers disagree. The zone depth is logged as a design choice and put to Isometric in questions
+  15 and 16 of `report/protocol_requirements.md`. Files: `models/model2_cation_fate.py`,
+  `models/model4_net_removal.py`, `models/build_report.py`, `models/build_explorer.py`, `tests/test_model2.py`,
+  `tests/test_model4.py`.
+- **M1 (major), fixed.** Biomass uptake and new carbonate now scale what leaves the zone: keep = 1 minus their sum
+  (planning P30 / P50 / P90 of keep: 0.967 / 0.974 / 0.988). The additive rule of the first report is kept as a
+  labelled sensitivity (assumption A38, decision D21).
+- **M2 (major), fixed.** Eight readings of the acid correction are run at 40 t/ha. The headline is Method B at
+  in-situ pH applied to the flux that leaves 20 cm; beside it stand the case with no deduction and a stricter case
+  that counts only the bicarbonate the column itself carries past 20 cm (not a protocol method). Method B counts
+  about twice what the column's own bicarbonate counts at the planning median, and the report says so. Three
+  literal readings (Method A on all anions, Method B on gross weathering, Method C) leave nothing at the planning
+  median; the report lists them.
+- **M3 (major), fixed, with a finding.** The ranking now uses, in order: net after the soil-balance penalty at
+  20 cm floored at zero, net at 20 cm, alkalinity leaving 60 cm, fraction dissolved. With 30 samples of 0 to 20 cm
+  the penalty exceeds what is counted in 99.98% of draws at 40 t/ha and 96% at 100 t/ha, so the first target is
+  minus the emissions in nearly every draw and the monitoring log ranks first by construction. The order of the
+  first five changed: (1) monitoring logistics log, (2) topsoil CEC, base saturation and pH, (3) batch reactor
+  series, (4) rock in soil columns, (5) subsoil 20 to 60 cm CEC and bases. The soil heterogeneity pilot, first in
+  the first report, no longer qualifies; it stays a baseline requirement of the protocol.
+- **M4 (major), fixed.** The report states the pH 5.2 slurry screen of section 10.4.5.7 with the share of draws
+  at or below it: none at baseline; on control plots 14% at year 1, 64% at year 10 and 91% at year 30 as
+  fertiliser acid accumulates; on plots with 40 t/ha of rock 5%, 2% and 0.4%.
+- **m1, fixed.** `run_all.py` rebuilds the report, the guide and the site once more after the tests, so the
+  verification table states the result of the same run.
+- **m2, fixed.** The report says which potential is used where. The 15.01 t CO2e/ha at 40 t/ha (planning median)
+  counts all four base cations at one mole of CO2 per mole of charge, before river and ocean losses.
+- **m3, fixed.** The note in `config.yaml` was reworded.
+- **m4, fixed.** The explorer states that 4.3% of its grid points (52 of 1,215) lie outside the range of the
+  column runs and greys them out; the sliders move only between grid points.
+- **m5, partly fixed.** A running maximum is enforced on the charge and the bicarbonate past 20 cm. It is not
+  enforced on the alkalinity leaving 60 cm, because the direct column runs show that this difference can fall
+  (29 of 300 hypercube runs, by at most 0.0008 of the release); see D22 below.
+- **m6, not fixed.** The commit printed in the report header is the one before the commit that holds the report.
 
-- **C1.** Model 2 records, treated minus control, the base cations, alkalinity and bicarbonate that cross
-  20 cm and the bicarbonate that leaves 60 cm. The share of released charge past 20 cm is taken from the
-  balance of the subsoil, which has no source of base cations. Model 4 carries two labelled readings:
-  "protocol arithmetic at a 20 cm near-field zone" and "alkalinity past 60 cm". Neither is called creditable.
-- **M1.** Biomass and new carbonate now scale the pool that leaves (one minus their sum); the first report's
-  additive rule is kept as a sensitivity and reproduces the first report's stored figure exactly.
-- **M2.** The 20 cm reading is given under three variants: no deduction, Method B at in-situ pH on the flux
-  that leaves (the headline), and the bicarbonate the column itself carries across 20 cm (stricter; not a
-  protocol method). Three literal readings (Method A on all anions, Method B on gross weathering, Method C)
-  give zero.
-- **M3.** The ranking now uses the floored penalty balance under the 20 cm reading first. Finding: with 30
-  samples of 0 to 20 cm the penalty exceeds what is stored in every draw at 40 t/ha, so that target equals
-  minus the emissions and only the monitoring log moves it. The premise of the fix (that measurement
-  precision changes what is counted) turned out false on these soils; the soil heterogeneity pilot drops
-  out of the list for that reason, although the protocol requires it as a baseline.
-- **M4.** The share of draws at or below the pH 5.2 screen is computed (baseline, control and treated plots).
+### Found and fixed during the fix phase
 
-First numbers at 40 t/ha, 50 kg N/ha, year 30, planning P30 / P50 / P90 (t CO2e/ha):
+- **Emulator at high application rates.** The first retrained emulator, fitted to the 300 hypercube runs alone,
+  damped the share past 20 cm at 100 t/ha. 360 column runs at the design rates were added (200 at 100 t/ha, 120
+  at 40 t/ha, 40 at 1 t/ha; 660 training runs in all), the heavy-tailed shares are fitted in log space, and the
+  cross-validation is also reported per design rate. A direct PHREEQC check on 40 draws at 100 t/ha shows that the
+  cure is partial: at year 30 the P90 of net removal with no acid deduction is 2.80 t CO2e/ha in the direct runs
+  against 1.36 from the emulator, and 13 against 12 draws are positive (13 against 7 with the column's own
+  bicarbonate; 3 against 0 under the 60 cm reading). The medians agree. The report therefore calls the upper
+  tails of both readings lower bounds.
+- **Export past 60 cm.** The emulator reproduces the median of held-out runs (0.0069 against 0.0072 of the
+  release at year 30) and understates their mean (0.0310 against 0.0183; correlation 0.70). The report now says
+  so; it had claimed that the mean was reproduced.
+- **Avoided acid export at 60 cm (decision D22).** A consistency test written for this review failed: in 5.7% of
+  the hypercube runs the alkalinity leaving 60 cm, rock minus control, was larger than the cation charge that had
+  crossed 20 cm (by up to 0.034 of the release). One such run was examined year by year: fertiliser acid strips
+  the control topsoil of its own base cations, they displace acidity in the subsoil, and that acidity leaves at
+  60 cm, while the rock plot keeps its topsoil cations. The protocol notes avoided acid export and does not credit
+  it, so what is counted at 60 cm is now capped at the charge that crossed 20 cm, a forced order between the two
+  shares was taken out of the emulator, and the test compares like with like. The first report counted the whole
+  alkalinity difference. The cap moves the planning percentiles of net removal at 40 t/ha by about 0.0001
+  t CO2e/ha or less.
+- **Mass-balance row of the verification table.** The first report quoted the error of the scenario runs as if it
+  covered all runs. The training runs reach 0.077 of the release in year 1, when the release is smallest, and
+  0.0079 from year 10 on (median 0.00046). The row now says this, and a test bounds it.
+- **Statements that the rebuilt numbers did not support** were corrected in the report: the share of positive
+  draws under the 60 cm reading (0.2%, which had been shown as 0%), a share still sorbed that rounded to 100.0%,
+  and "in every draw" for the penalised balance (it is 99.98% of draws).
+- **Rounding.** The explorer's About tab showed the headline P30 as -1.13 where the report has -1.12 (the value is
+  -1.1245), because the embedded numbers were rounded twice. They now carry five or six significant figures.
+- **Guide checklist.** The guide's parser read a second table of the requirements file; it now reads only the
+  requirements table.
 
-| Quantity | First report | 20 cm reading, Method B | 20 cm reading, column bicarbonate | 60 cm reading |
+### Not redone, simplified or still open
+
+- Model 1 (the tracer mass balance) still uses a 0 to 10 cm sample layer; the 0 to 20 cm balance enters only
+  through the measurement penalty in Model 4.
+- All eight readings of the acid correction were run at 40 t/ha with 50 kg N/ha. Other rates and fertiliser levels
+  have three: no deduction, Method B in situ on the flux that leaves, and the column's own bicarbonate.
+- The upper tail at 100 t/ha is understated by the emulator (see above); the medians and the sign are not affected.
+- The review was done by the session that built the project, not by a separate reviewer (see the top of this
+  file), and the points under "Not checked, or not checked independently" remain open.
+
+### Headline numbers before and after
+
+40 t/ha, 50 kg N/ha, net removal in t CO2e/ha, planning P30 / P50 / P90 unless one value is given.
+
+| Quantity | First report (60 cm, additive rule) | Now: 20 cm, Method B (headline) | Now: 20 cm, column bicarbonate | Now: 60 cm |
 |---|---|---|---|---|
-| Stored | 0 / 0 / 0.015 | 0.086 / 0.162 / 0.654 | 0.042 / 0.083 / 0.387 | 0.009 / 0.016 / 0.052 |
-| Net removal | -1.36 / -1.10 / -0.55 | -1.14 / -0.86 / -0.21 | -1.24 / -0.96 / -0.38 | -1.35 / -1.09 / -0.54 |
+| Net removal, year 1, P30 | -0.34 | -0.34 | -0.34 | -0.34 |
+| Net removal, year 10, P30 | -0.64 | -0.62 | -0.63 | -0.64 |
+| Net removal, year 30 | -1.36 / -1.10 / -0.55 | -1.12 / -0.83 / -0.09 | -1.22 / -0.93 / -0.33 | -1.33 / -1.06 / -0.51 |
+| Counted before emissions, year 30 | 0 / 0 / 0.015 | 0.085 / 0.172 / 0.833 | 0.042 / 0.087 / 0.507 | 0.009 / 0.018 / 0.111 |
 
-At 40 t/ha net removal stays negative at planning P30 and P50 in every year under every reading. The
-numbers for 100 t/ha are held back: the emulator's share past 20 cm at that rate is being checked against
-direct PHREEQC runs, because the central direct run is about three times the Monte Carlo median there.
+The headline P30 at year 30 moved from -1.36 to -1.12 t CO2e/ha (0.24 less negative) under the 20 cm reading with
+Method B, to -1.22 (0.15 less negative) with the column's own bicarbonate, and to -1.33 (0.04 less negative) at
+the first report's depth. At year 10 the change is 0.02 or less, and at year 1 there is none. The sign did not
+change: at 40 t/ha net removal is negative at planning P30 and P50 in every year from 1 to 30 under every reading,
+and 8.2%, 3.8% and 0.2% of draws are positive at year 30 under the three readings of the table. At 100 t/ha the
+20 cm reading with Method B gives -1.09 / -0.59 / 3.88 at year 30: positive at planning P90 from year 14, with 36%
+of draws positive, while P30 and P50 stay negative.
 
-Still to do: check at 100 t/ha; report, summary and explorer on the two readings; minor issues m1 to m5
-(m1 and m3 are coded); full rerun and tests; the change in the headline numbers against the first report.
+### What still needs real data
+
+Nothing in this model has been tested against the site: no rock has been spread and no field or lab data exist.
+In the order the model ranks them, followed by what else the protocol and the model need:
+
+1. A log of monitoring logistics (trips, distances, sample shipping). Monitoring emissions are a placeholder (A26)
+   and one of the two largest terms in the variance of net removal.
+2. CEC, base saturation and pH of the topsoil (0 to 20 cm) and of 20 to 60 cm. They decide how much charge crosses
+   20 cm and how much the subsoil then holds.
+3. The rock's dissolution rate in this soil: a batch series for the pH dependence, and columns or mesocosms for the
+   rate itself.
+4. Tracer concentrations of the soil and their spread across the plots. They decide whether a soil mass balance
+   can detect anything (basaltic against trachytic parent material).
+5. Water and solutes leaving 20 cm (lysimeters): cations, alkalinity, the bicarbonate share and strong-acid anions.
+   These settle the reading of the acid correction and test the avoided-acid finding of D22.
+6. Rainfall and drainage at the site, and the fertiliser regime.
+7. Answers from Isometric to the questions listed in `report/protocol_requirements.md`, including the two added by
+   this review (15 and 16) on where removal is counted.
+
+The templates in `data/field/templates` take these data, and `run_all.py update` reruns the model with them.
+
+### Steps 4 and 5
+
+- **Guide (step 4).** `report/interactive/guide.html` is one offline file built from the same data files as the
+  explorer and from the report's own findings. Both files were opened in a browser after the last build: no console
+  errors, no requests to other hosts, and all 1,215 slider combinations of the explorer stay on the grid.
+- **Site (step 5).** `models/build_site.py` writes `site/` (17 pages) from files that git can see; the folder passes
+  the non-disclosure scan and `tests/test_site.py`, and every page carries a robots noindex tag. A Vercel project
+  named `ilha-andosol-model` was created with Vercel Authentication covering all deployments, and `site/` is linked
+  to it. **No deployment has been made.** The Vercel CLI refuses a preview as a project's first deployment (the
+  first one is assigned to production) and marks a production deployment as needing the owner's approval, so the
+  step was not worked around (decision D23). `tools/deploy_site.sh --first` holds the prepared route: an empty
+  placeholder page as the production deployment, the site as a preview, and every address requested without
+  cookies. That script has not been run.
+- **GitHub.** Nothing was pushed and no remote is configured. The request asked for a push to a new private
+  repository and also said not to push anywhere, so the push waits for the owner's word. Checks made for it:
+  `data/raw` is ignored by git, and the non-disclosure scan passes on the tracked files, the git history, the PDF
+  and `site/`.
+
+### Verdict after the fixes
+
+The critical issue and the four major issues are fixed and logged above; one minor issue is partly fixed for a
+stated reason and one is inherent. The conclusions did not change in sign: at 40 t/ha net removal is negative at
+planning P30 and P50 in every year, wherever it is counted. What changed is the size (the headline P30 at year 30
+is 0.24 t CO2e/ha less negative), the framing (two readings of where removal is counted and eight of the acid
+correction), the ranking of the first measurements, and three statements of the first report that were wrong: the
+depth it attributed to the protocol, the mass-balance row, and the emulator's mean export.

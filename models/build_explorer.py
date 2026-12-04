@@ -119,7 +119,7 @@ def m4_block():
     out = {}
     for (case, metric), h in s.groupby(["case", "metric"]):
         h = h.sort_values("year")
-        out.setdefault(case, {})[metric] = dict(year=h.year.astype(int).tolist(), P30=arr(h.P30), P50=arr(h.P50), P90=arr(h.P90))
+        out.setdefault(case, {})[metric] = dict(year=h.year.astype(int).tolist(), P30=arr(h.P30, 5), P50=arr(h.P50, 5), P90=arr(h.P90, 5))   # five figures: the page rounds once more for display
     voi = pd.read_csv(OUT / "model4_voi.csv")
     packed = {}
     for t, h in voi.groupby("target"):
@@ -182,7 +182,7 @@ def headline():
 
     def tri(case, metric, year=30):
         r = s4[(s4.case == case) & (s4.metric == metric) & (s4.year == year)].iloc[0]
-        return [sig(r.P30, 4), sig(r.P50, 4), sig(r.P90, 4)]
+        return [sig(r.P30, 6), sig(r.P50, 6), sig(r.P90, 6)]     # six figures: rounding twice would not match the report
 
     hb, hc, ca = "40t_N50_B_insitu_net", "40t_N50_column_hco3", "40t_N50_A_net"
     rows = [["Net removal at year 30, counted at 20 cm, Method B (t CO2e/ha)", tri(hb, "net_nfz"), 2],
