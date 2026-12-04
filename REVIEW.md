@@ -72,6 +72,7 @@ A fresh `git clone` with `data/raw` copied in and every generated file deleted w
 - `pytest`: 37 passed, 1 failed. The failure is `tests/test_nda.py::test_raw_data_is_ignored_and_no_remote`
   and is an artefact of the audit method: a clone has a remote called `origin` that points at the local
   folder. In the project folder itself all 38 tests pass.
+  (The test was renamed on 4 December 2026 and now allows one remote, the private repository: decision D24.)
 - Two rows of the report's verification table read "not yet run for this build" after a clean run, because
   the report is built before `pytest` and the DOI check is a separate network step (issue m1).
 - `data/derived/doi_check.csv` is not produced by `run_all.py` (network step, by design).
@@ -339,15 +340,19 @@ The templates in `data/field/templates` take these data, and `run_all.py update`
 - **Site (step 5).** `models/build_site.py` writes `site/` (17 pages) from files that git can see; the folder passes
   the non-disclosure scan and `tests/test_site.py`, and every page carries a robots noindex tag. A Vercel project
   named `ilha-andosol-model` was created with Vercel Authentication covering all deployments, and `site/` is linked
-  to it. **No deployment has been made.** The Vercel CLI refuses a preview as a project's first deployment (the
-  first one is assigned to production) and marks a production deployment as needing the owner's approval, so the
-  step was not worked around (decision D23). `tools/deploy_site.sh --first` holds the prepared route: an empty
-  placeholder page as the production deployment, the site as a preview, and every address requested without
-  cookies. That script has not been run.
-- **GitHub.** Nothing was pushed and no remote is configured. The request asked for a push to a new private
-  repository and also said not to push anywhere, so the push waits for the owner's word. Checks made for it:
-  `data/raw` is ignored by git, and the non-disclosure scan passes on the tracked files, the git history, the PDF
-  and `site/`.
+  to it. The Vercel CLI refuses a preview as a project's first deployment (the first one is assigned to
+  production) and marks a production deployment as needing the owner's approval, so the step was held and not
+  worked around (decision D23). The owner approved it on 4 December 2026 and it was carried out that day (decision
+  D24). An empty placeholder page is the production deployment, and each of its three addresses answered a request
+  without cookies with a redirect to Vercel's login page. The site is deployed as a preview by
+  `tools/deploy_site.sh`, and every address requested on it gave the same redirect. Not checked: the pages as a
+  signed-in member sees them, which needs the owner's own login.
+- **GitHub.** The request asked for a push to a new private repository and also said not to push anywhere, so the
+  push was held (decision D23). The owner approved it on 4 December 2026 (decision D24). Checked before the push:
+  `data/raw` is ignored by git; the non-disclosure scan passes, with no test skipped, on the tracked files, the git
+  history, the PDF and `site/`; no account name, e-mail address or local folder path is in a tracked file or in
+  the history. The repository was created as private, GitHub confirmed that before the push, and a request
+  without a login got HTTP 404. `tools/pre-push` repeats these checks before every push.
 
 ### Verdict after the fixes
 

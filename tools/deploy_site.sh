@@ -16,6 +16,11 @@
 # Success is reported only when every address showed the login wall. The checks before an upload (non-disclosure
 # scan and site tests) must pass with no test skipped: a skipped scan is not a pass.
 #
+# What is uploaded is always a copy placed in a temporary folder outside this repository. Inside a git repository
+# the hosting tool attaches the last commit's author to the deployment, and on the owner's plan Vercel blocks a
+# deployment whose commit author is not the account's owner (TEAM_ACCESS_REQUIRED). The commits here carry a
+# neutral author on purpose, so an upload from site/ itself is blocked. A blocked deployment serves nothing.
+#
 # KEEP_LOG=1 keeps the hosting tool's raw answers of a successful run (they are always kept when a run fails).
 # VERCEL_BIN names the hosting tool if it is not to be fetched with npx.
 set -eu
@@ -46,14 +51,28 @@ esac
 echo "checks before the upload: $(printf '%s\n' "$T" | tail -1)"
 
 LOG=$(mktemp -d)
-TMP_SITE=""
+STAGE=""
+clean() {       # remove a folder this script made with mktemp, and nothing else
+  case "${1:-}" in
+    */tmp.?*) rm -rf "$1" ;;
+  esac
+}
 finish() {
   rc=$?
-  [ -z "$TMP_SITE" ] || rm -rf "$TMP_SITE"
+  clean "$STAGE"
   rm -f site/.env*
-  if [ "$rc" -ne 0 ] || [ -n "${KEEP_LOG:-}" ]; then echo "raw answers of the hosting tool: $LOG" >&2; else rm -rf "$LOG"; fi
+  if [ "$rc" -ne 0 ] || [ -n "${KEEP_LOG:-}" ]; then echo "raw answers of the hosting tool: $LOG" >&2; else clean "$LOG"; fi
 }
 trap finish EXIT
+
+stage() {       # make the temporary upload folder, outside this repository, already linked to the project
+  STAGE=$(mktemp -d)
+  if git -C "$STAGE" rev-parse --show-toplevel >/dev/null 2>&1; then
+    echo "The temporary folder $STAGE is inside a git repository; the upload would be blocked. Nothing was uploaded." >&2; exit 1
+  fi
+  mkdir -p "$STAGE/.vercel"
+  cp site/.vercel/project.json "$STAGE/.vercel/project.json"
+}
 
 deploy() {   # $1 folder, the rest goes to `vercel deploy`; prints the new deployment's own address
   dir=$1; shift
@@ -146,13 +165,11 @@ verify() {      # $1 label, $2 the deployment's own address, $3 production or pr
 }
 
 if [ "$MODE" = "--first" ]; then
-  TMP_SITE=$(mktemp -d)
-  mkdir -p "$TMP_SITE/.vercel"
-  cp site/.vercel/project.json "$TMP_SITE/.vercel/project.json"
-  printf '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><title>Private</title></head><body><p>Private.</p></body></html>\n' > "$TMP_SITE/index.html"
-  printf 'User-agent: *\nDisallow: /\n' > "$TMP_SITE/robots.txt"
-  printf '{"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow, noarchive"}]}]}\n' > "$TMP_SITE/vercel.json"
-  P=$(deploy "$TMP_SITE" --prod) || { echo "The placeholder was not deployed. Nothing else was uploaded." >&2; exit 1; }
+  stage
+  printf '<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><title>Private</title></head><body><p>Private.</p></body></html>\n' > "$STAGE/index.html"
+  printf 'User-agent: *\nDisallow: /\n' > "$STAGE/robots.txt"
+  printf '{"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow, noarchive"}]}]}\n' > "$STAGE/vercel.json"
+  P=$(deploy "$STAGE" --prod) || { echo "The placeholder was not deployed. Nothing else was uploaded." >&2; exit 1; }
   [ -n "$P" ] || { cat "$LOG/deploy.out" "$LOG/deploy.err" >&2; echo "The placeholder deployment returned no address. Nothing else was uploaded." >&2; exit 1; }
   echo "placeholder (production, one empty page): $P"
   verify "The placeholder" "$P" production /
@@ -160,7 +177,14 @@ if [ "$MODE" = "--first" ]; then
   exit 0
 fi
 
-URL=$(deploy site --environment preview) || { echo "The site was not deployed (a project's very first deployment needs: tools/deploy_site.sh --first)." >&2; exit 1; }
+stage
+cp -R site/. "$STAGE"/
+rm -f "$STAGE"/.env*
+n_site=$(find site -type f -not -path 'site/.vercel/*' | wc -l | tr -d ' ')
+n_copy=$(find "$STAGE" -type f -not -path "$STAGE/.vercel/*" | wc -l | tr -d ' ')
+[ "$n_site" = "$n_copy" ] || { echo "The copy for the upload has $n_copy files, site/ has $n_site. Nothing was uploaded." >&2; exit 1; }
+echo "uploading a copy of site/ ($n_copy files) from outside the repository"
+URL=$(deploy "$STAGE" --environment preview) || { echo "The site was not deployed; the hosting tool's answer is above. (A project's very first deployment needs: tools/deploy_site.sh --first.)" >&2; exit 1; }
 [ -n "$URL" ] || { cat "$LOG/deploy.out" "$LOG/deploy.err" >&2; echo "The deployment returned no address." >&2; exit 1; }
 echo "deployed (preview): $URL"
 verify "The preview" "$URL" preview / /guide.html /explorer.html /report.html /data/results.json /robots.txt

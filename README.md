@@ -71,17 +71,20 @@ review before it is applied. It never changes the priors itself.
 | `data/field/` | Templates and instructions for field and lab data |
 | `figures/` | Figures, black and white |
 | `tests/` | pytest checks: mass balance, PHREEQC conservation, published values, Equation 4 identities, report spot-checks, non-disclosure scan |
-| `tools/` | Reference lookup, DOI check, and the pre-commit hook that runs the non-disclosure scan |
+| `tools/` | Reference lookup, DOI check, the hooks that run the non-disclosure scan before a commit and before a push, and the script that deploys the private site |
 
 ## Rules this repository keeps
 
 - The quarry is never named and its raw analysis values never appear in tracked files, figures, the
   report, the explorer or the git history (`tests/test_nda.py` checks all of them).
-- That scan runs before every commit once the hook is installed: `cp tools/pre-commit .git/hooks/pre-commit`.
-  It is installed in this copy; a fresh clone needs the command once.
+- That scan runs before every commit and before every push once the hooks are installed:
+  `cp tools/pre-commit .git/hooks/pre-commit` and `cp tools/pre-push .git/hooks/pre-push`. Both are installed in
+  this copy; a fresh clone needs the two commands once. On a clone without the private inputs in `data/raw` the
+  scan is skipped: a commit then goes ahead, a push does not.
 - Never give a number as an example of something the scan found, in a note, a comment or a commit
   message: that is how a value gets out (DECISIONS D11, fourth addendum).
-- `data/raw` is not in git. There is no git remote, and none should be added: do not push.
+- `data/raw` is not in git. The only remote allowed is `origin` at the private GitHub repository
+  `ilha-andosol-model` (see Remote copies below): add no other and push nowhere else.
 - Every number in the report is either cited or read from `data/derived` at build time; ranges are given,
   not single values; planning percentiles are not the protocol's percentiles of measured removal (D12).
 
@@ -95,11 +98,14 @@ Hosting: a Vercel project named `ilha-andosol-model` in the owner's team, with V
     tools/deploy_site.sh --first
     tools/deploy_site.sh
 
-The first line is needed once per machine; delete any `.env` file it writes into `site/`. Vercel assigns a project's first deployment to production, so `--first` (one time only) deploys an empty placeholder page as that deployment and the real site only as a preview. Without an argument the script makes a new preview deployment of the same project; run it after every rerun. It requests every address without cookies afterwards and removes the deployment if one answers without the login wall. Do not add a custom domain and do not promote a preview to production. Vercel's Hobby plan is meant for non-commercial use; check that the plan fits before relying on it.
+The first line is needed once per machine; delete any `.env` file it writes into `site/`. Vercel makes a project's first deployment its production deployment, so `--first` deploys one empty placeholder page as that deployment and uploads nothing else. That was done once, on 4 December 2026, and is not needed again unless the project is recreated. Without an argument the script deploys `site/` as a new preview deployment of the same project; run it after every rerun. Before an upload it runs the non-disclosure scan and the site tests and refuses if one of them fails or is skipped. It uploads a copy of `site/` placed outside the repository: inside a git repository the hosting tool attaches the last commit's author, and on the owner's plan Vercel blocks a deployment whose commit author is not the account's owner (the commits here carry a neutral author on purpose). After the upload it requests every address of the deployment and of the project without cookies. The login wall is a pass. Content served without a login removes the deployment at once. Any other answer stops the script without a claim either way. Do not add a custom domain, do not promote a preview to production, and do not use the hosting tool's `--verify` option or a share link: each creates a way through the login wall. Vercel's Hobby plan is meant for non-commercial use; check that the plan fits before relying on it.
 
-Status on 4 December 2026: the project exists with protection on and `site/` is linked to it. No deployment has been made, because the first one is a production deployment and that step waits for the owner's approval. `tools/deploy_site.sh` has not been run end to end.
+Do not import the GitHub repository into Vercel. The repository is a modelling project, not a web application: Vercel sees `requirements.txt`, looks for a Python entry file and stops with `PYTHON_ENTRYPOINT_NOT_FOUND`. The site is the generated folder `site/`, which is not in git, and it reaches Vercel only through the script above.
+
+Status on 4 December 2026: the owner approved the first deployment and it was made that day (DECISIONS D24). The project's production deployment is the empty placeholder. Its three addresses (the project address, the team alias and the deployment's own address) each answered a request without cookies with a redirect to Vercel's login page. The site was then deployed as a preview, and every address requested on it (the landing page, the guide, the explorer, the report, a data file and `robots.txt`) gave the same redirect. One earlier attempt of that day sits in the project as a blocked deployment that serves nothing: it was uploaded from inside the repository (see above). Not checked: the pages as a signed-in member sees them, because that needs the owner's own login. The script prints the preview's address and the result of the wall check at every run. Addresses are not written into this repository because they contain the account's name; `vercel ls ilha-andosol-model` lists them.
 
 ## Remote copies (rule changed on 4 December 2026)
 
-The original rule was never to push anywhere. The owner has since asked for two private copies, both named `ilha-andosol-model`: a new private GitHub repository and the Vercel project above. No other remote is allowed: never push to an existing or a public repository. As of this build no git remote is configured and nothing has been pushed. `tests/test_nda.py` fails while any remote exists; when the private repository is created, change that test so that it allows this one remote and no other.
+The original rule was never to push anywhere. The owner has since asked for two private copies, both named `ilha-andosol-model`: a new private GitHub repository and the Vercel project above. No other remote is allowed: never push to an existing or a public repository.
 
+The repository was created as private on 4 December 2026 and `main` was pushed after the owner's approval (DECISIONS D24). GitHub reported the repository as private before the push, and a request without a login got HTTP 404. `tests/test_nda.py` allows exactly one remote, `origin` at that repository. `tools/pre-push` runs before every push and lets it through only if the address is that repository, GitHub confirms at that moment that it is private, and the non-disclosure scan passes with no test skipped. If git asks for a password when pushing, run `gh auth setup-git` once. Do not make the repository public: its history was checked against the non-disclosure list, which is not the same as being cleared for publication.

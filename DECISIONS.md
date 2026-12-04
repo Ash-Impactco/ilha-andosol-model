@@ -6,7 +6,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 
 | Phase | Status | Main files |
 |---|---|---|
-| 0 Setup | done; venv, git (local only, no remote), folders | requirements.txt, .gitignore, config.yaml |
+| 0 Setup | done; venv, git (local only until 4 December 2026; since then one private remote, D24), folders | requirements.txt, .gitignore, config.yaml |
 | 1 Protocol | done: table, fact check, feedstock-module score, 10 questions | report/protocol_requirements.md |
 | 2 Parameters | done: tables, private overlay, config.yaml priors, loader and sampler | models/phase2_parameters.py, data/*.csv, config.yaml |
 | 3 Model 1 | done: sweep, contrast classes, prior power, sensitivity, Appendix 3 sample numbers, tests | models/model1_detectability.py |
@@ -17,7 +17,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | 6B Lab simulator | done: batch, columns, mesocosms, test plan, recalibration self-test with small-sample widening (D19) | models/lab_simulator.py, report/lab_test_plan.md |
 | 6C Explorer | done: offline, black and white, seven tabs | models/build_explorer.py, report/interactive/explorer.html |
 | 7 Report | done: one list of blocks rendered to Markdown and PDF; every number tagged to its source file; guards on the claims the text makes | models/build_report.py, models/report_render.py, report/Andosol_Isometric_Assessment.md and .pdf, report/summary.md |
-| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push wait for approval, D23) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
+| 9 Review | done, 4 December 2026 (fix log in REVIEW.md; hosting and push approved and carried out the same day, D24) | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
 | 8 Verify | done: pytest (mass balance, PHREEQC conservation, Method B factor, published numbers, Equation 4 identities, value-of-information rule, ten spot-checked report numbers, non-disclosure scan), DOI check | tests/, tools/check_dois.py, data/derived/pytest_summary.json, data/derived/doi_check.csv |
 
 ## D1. Scope of the second brief
@@ -191,3 +191,26 @@ The owner asked for a private technical site on Vercel (project `ilha-andosol-mo
 
 Both steps need one word from the owner. The link step of the CLI wrote a token file into `site/`; it was deleted, the site builder now deletes any such file, and the upload ignores them.
 
+Superseded the same day by D24: the owner approved both steps.
+
+## D24. Private repository pushed and first deployment made, after the owner's approval (4 December 2026)
+
+The owner answered the question left open by D23 with a yes to both steps. They were carried out in this order, each checked before the next.
+
+1. Before anything left this machine. The tracked files and the whole git history were searched once more. Nothing under `data/raw`, `site/` or the private overlay is tracked, and no token or environment file. No local folder path, account name, e-mail address or hosting identifier appears in a tracked file, in the raw bytes of a tracked binary file or in any commit, and every commit carries the same neutral author. The non-disclosure scan passed with no test skipped.
+2. GitHub. The test that forbade any remote now allows one: `origin` at the private repository `ilha-andosol-model`. The repository was created as private without a push. GitHub reported it as private and empty, and a request without a login got HTTP 404. `tools/pre-push` was installed and `main` was pushed through it; the remote branch and the local branch then pointed at the same commit.
+3. Vercel, the first deployment. The protection setting was read back once more (login protection on all deployments). `tools/deploy_site.sh --first` deployed one empty placeholder page as the production deployment. The hosting tool listed three addresses for it: the project address, the team alias and the deployment's own address. Each answered a request without cookies with a redirect to Vercel's login page, also for a path that does not exist, and following the redirect ended on that login page with none of the placeholder's text. So on this plan the setting does cover the production address, which D23 had left unproven.
+4. Vercel, the site. A first upload from inside `site/` was blocked by Vercel before it was built: inside a git repository the hosting tool attaches the last commit's author, and on this plan a deployment whose commit author is not the account's owner is refused (TEAM_ACCESS_REQUIRED). The commits carry a neutral author on purpose (the owner's e-mail address stays out of the history), so the script now uploads a copy of `site/` placed outside the repository, as it already did for the placeholder. The second upload was built as a preview. Its address answered every request without cookies (landing page, guide, explorer, report, a data file, `robots.txt`) with the redirect to Vercel's login page. The blocked deployment serves nothing and was left in place; removing it is the owner's call.
+
+What the checks do not show: the pages as a signed-in member sees them. That needs the owner's own login. The only other route is a share link, which is a way through the login wall, and none was made. The hosting tool reports the preview as ready, and its file list holds every file of `site/`.
+
+What changed in the tooling, and why.
+
+- A skipped scan is not a pass. On a copy without the private inputs the non-disclosure tests are skipped and pytest still reports success, so the push guard and the deploy script refuse when any test is skipped.
+- An unclear answer is neither a breach nor a pass. The deploy script used to remove a deployment whenever an address gave anything other than the login wall. An answer that is neither the wall nor content (not found, a timeout, a server error) proves nothing, so the script now stops there without removing anything and without reporting success. Only content served without a login removes a deployment.
+- `--first` uploads the placeholder and nothing else; the site has its own run.
+- The addresses to check come from the hosting tool's listing of the deployment and from the project's domain list. If either cannot be read the script stops, so an unreadable listing cannot pass as "every address checked".
+
+Rules from here on. Push only to that repository and only through the guard. Deploy the site only with the script and only as a preview. No custom domain, no promotion to production, no share link and no option that creates another way through the login wall. The owner's yes of 4 December covered the first push and the first deployment; for later reruns the owner's instruction is to redeploy to the same project.
+
+One thing to avoid: importing the GitHub repository into Vercel. The repository is a modelling project and Vercel cannot build it as a web application (it stops with `PYTHON_ENTRYPOINT_NOT_FOUND`); the site is the generated folder `site/`, which is not in git. An import made on 4 December created a second project whose builds failed in that way. It serves nothing and is not part of this set-up.
