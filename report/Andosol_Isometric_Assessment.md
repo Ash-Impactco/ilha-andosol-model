@@ -1,6 +1,6 @@
 # Enhanced weathering of basalt on Azorean Andosols under grazed pasture: a planning assessment against Isometric Enhanced Weathering in Agriculture v1.3
 
-Lomba da Maia trial, São Miguel. Prepared for Ilha Carbon. Built on 4 December 2026 from the code in this repository (code state 7a061ca). Feedstock: São Miguel quarry basalt (anonymised).
+Lomba da Maia trial, São Miguel. Prepared for Ilha Carbon. Built on 4 December 2026 from the code in this repository (code state a19ab85). Feedstock: São Miguel quarry basalt (anonymised).
 
 > Planning model only. No rock has been spread and no field data exist. Nothing in this report is measured or creditable removal, and nothing in it should be quoted as a carbon claim. Its purpose is to decide what to measure, how many samples to take and what the first field results are likely to mean.
 
@@ -362,7 +362,7 @@ Table 16. Checks run on this build. Test names refer to the `tests` folder.
 
 | Check | Result |
 |---|---|
-| pytest | 38 passed, 0 failed, 0 skipped (last full run before this build: 4 December 2026, 01:00) |
+| pytest | 38 passed, 0 failed, 0 skipped (last full run before this build: 4 December 2026, 01:01) |
 | Forward and inverse soil mass balance (`test_model1.py`) | Exact round trip; density-invariant; reproduces the published Mg-based dissolved fraction of Dietzen et al. 2026 and the consistency of Suhrhoff et al. 2025 Table 2 |
 | PHREEQC base-cation conservation (`test_model2.py`) | Largest relative mass-balance error over all Model 2 runs 0.023 [m292]; amendment runs 0.0029 [m293] |
 | Efficiency factor of Method B (`test_model2.py`) | End points and the laboratory to in-situ pH pair published in Dietzen et al. 2026 for the factor of Dietzen and Rosing 2023 reproduced |
