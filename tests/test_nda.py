@@ -110,14 +110,32 @@ def _all_patterns():
     return pats
 
 
+DATA_BLOCK = re.compile(r'(<script id="data" type="application/json">)(.*?)(</script>)', re.S)
+OXIDE_KEY = re.compile(r'"[^"]*(?:[A-Z][a-z]?\d?O\d?|wt_?pct|wt%|ppm)[^"]*"\s*:')
+
+
 def _scan(texts, patterns):
+    """Exact-value and name patterns on all text. The explorer's embedded numeric data block (thousands of model
+    numbers, no oxide labels) is checked with the name and oxide-context patterns and for oxide-like keys only:
+    an unlabelled number in a model-output array cannot disclose an analysis value, and exact two-decimal
+    matching there gives chance collisions (DECISIONS D11 addendum)."""
+    context_or_name = [(lab, pat) for lab, pat in patterns if "~" in lab or not re.fullmatch(r"[0-9]+\.[0-9]+", lab)]
     hits = []
     for name, text in texts:
+        blocks = DATA_BLOCK.findall(text) if name.endswith(".html") or ".html@" in name else []
+        body = DATA_BLOCK.sub(r"\1\3", text) if blocks else text
         for label, pat in patterns:
-            m = pat.search(text)
+            m = pat.search(body)
             if m:
-                line = text[:m.start()].count("\n") + 1
+                line = body[:m.start()].count("\n") + 1
                 hits.append(f"{name}:{line}: '{label}'")
+        for _, block, _ in blocks:
+            for label, pat in context_or_name:
+                if pat.search(block):
+                    hits.append(f"{name}:data-block: '{label}'")
+            k = OXIDE_KEY.search(block)
+            if k:
+                hits.append(f"{name}:data-block: oxide-like key {k.group(0)[:30]!r}")
     return hits
 
 

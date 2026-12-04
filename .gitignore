@@ -7,3 +7,4 @@ data/derived/private/
 outputs/
 *.egg-info/
 .pytest_cache/
+.claude/launch.json
