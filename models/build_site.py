@@ -14,7 +14,7 @@ Rules the builder enforces and fails on:
   * the finished folder passes the name and raw-value scan of tests/test_nda.py.
 
 site/ is tracked in git since DECISIONS D25 (it is still rebuilt from the repository, never edited by hand).
-Since D28 the repository is public, so these pages are too; only the hosted copy is meant to sit behind a login.
+Since D28 the repository is public, so these pages are too; since D29 the hosted copy is open to anyone as well.
 site/.vercel, the link to a hosting project, is not tracked and survives a rebuild. Deployment is a separate,
 explicit step that the owner takes; nothing here touches the network.
 
@@ -406,8 +406,8 @@ def page(fname, title, body, toc=None) -> None:
         toc_html = f'<div class="toc"><strong>On this page</strong><ul>{lis}</ul></div>' if lis else ""
     foot = ("Planning and decision model, not a carbon claim. No rock has been spread and no field data exist yet; nothing on this site "
             f"is measured or creditable removal. Feedstock: {esc(FEEDSTOCK_LABEL)}. Built on {date.today().strftime('%-d %B %Y')} by "
-            "run_all.py from the same files as the report. These pages ask search engines not to index them. The hosted copy is meant to sit behind a login; "
-            "the repository that holds them is public.")
+            "run_all.py from the same files as the report. These pages are public by the owner's decision. "
+            "They ask search engines not to index them.")
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>

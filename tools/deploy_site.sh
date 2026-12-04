@@ -1,7 +1,9 @@
 #!/bin/sh
 # Deploy site/ to the private Vercel project "ilha-andosol-model" and check the login wall.
 # Since DECISIONS D25 the owner makes the deployments: run this only when the owner asks for it. A deployment made
-# from the repository itself (an import from GitHub) does not use this script; see tools/vercel_build.sh and D26.
+# from the repository itself (an import from GitHub, a push) does not use this script; see tools/vercel_build.sh.
+# Since D29 the hosted site is open to anyone and is published by a push. This script fits only a hosting project
+# whose login wall is on: it removes a deployment that is served without a login.
 #
 #   tools/deploy_site.sh --first    one time only, before anything else. Vercel makes a project's FIRST deployment
 #                                   its production deployment, so this mode deploys one empty placeholder page
@@ -37,7 +39,7 @@ case "$MODE" in
 esac
 
 [ -f site/index.html ] || { echo "site/ is not built: run .venv/bin/python run_all.py site" >&2; exit 1; }
-[ -f site/.vercel/project.json ] || { echo "site/ is not linked to the Vercel project $PROJECT (see README, Private site)" >&2; exit 1; }
+[ -f site/.vercel/project.json ] || { echo "site/ is not linked to the Vercel project $PROJECT (see README, The site and its hosting)" >&2; exit 1; }
 set -- $($PY -c 'import json; d = json.load(open("site/.vercel/project.json")); print(d["projectId"], d["orgId"], d.get("projectName", "-"))')
 [ "$#" -eq 3 ] || { echo "site/.vercel/project.json cannot be read; refusing to deploy" >&2; exit 1; }
 PID=$1; TEAM=$2

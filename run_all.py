@@ -34,7 +34,7 @@ STEPS = [
     ("explorer", "build_explorer", "Offline interactive explorer"),
     ("report", "build_report", "Report (Markdown and PDF)"),
     ("guide", "build_guide", "Offline guide for non-specialists (same data as the explorer; findings from the report)"),
-    ("site", "build_site", "Private site folder (site/), built from files that git does not ignore"),
+    ("site", "build_site", "Site folder (site/), built from files that git does not ignore"),
 ]
 AFTER_TESTS = ["build_report", "build_guide", "build_site"]     # rebuilt once after pytest: the report states the result of that run
 
