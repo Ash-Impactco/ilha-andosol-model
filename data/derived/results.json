@@ -1,14 +1,13 @@
 {
   "explorer": {
-    "grid_out_of_range_share": 0.068,
+    "grid_out_of_range_share": 0.043,
     "grid_points": 1215,
     "scenarios": 54,
-    "size_kb": 894
+    "size_kb": 1210
   },
   "first_measurements": {
     "dropped_from_first_five": [
-      "Soil heterogeneity pilot (30 cores, tracers)",
-      "Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths)"
+      "Soil heterogeneity pilot (30 cores, tracers)"
     ],
     "first_five": [
       [
@@ -24,8 +23,8 @@
         2,
         "Topsoil CEC, base saturation and pH (24 composite samples)",
         "net_nfz_y30",
-        0.00739,
-        0.00262,
+        0.01514,
+        0.00305,
         false,
         1260.0
       ],
@@ -33,8 +32,8 @@
         3,
         "Rock dissolution: batch reactor series",
         "net_nfz_y30",
-        0.01207,
-        0.00137,
+        0.03131,
+        0.00315,
         false,
         2750.0
       ],
@@ -42,19 +41,19 @@
         4,
         "Rock in soil columns (rate and pH feedback)",
         "net_nfz_y30",
-        0.01764,
-        0.00372,
+        0.04363,
+        0.00499,
         false,
         5500.0
       ],
       [
         5,
-        "Bulk density and field water content (20 rings)",
+        "Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths)",
         "physical_y30",
-        0.00029,
-        9e-05,
+        0.0019,
+        0.00013,
         false,
-        300.0
+        720.0
       ]
     ],
     "first_five_on_first_report_targets": [
@@ -62,8 +61,8 @@
         1,
         "Soil heterogeneity pilot (30 cores, tracers)",
         "cert_y30_A_net",
-        1.19435,
-        0.00072,
+        1.20372,
+        0.00733,
         false,
         1800.0
       ],
@@ -71,48 +70,62 @@
         2,
         "Monitoring logistics log (first year: trips, distances, sample shipping)",
         "net_y30_A_net",
-        0.22482,
-        0.00501,
+        0.20848,
+        0.00194,
         false,
         200.0
       ],
       [
         3,
+        "Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths)",
+        "physical_y30",
+        0.0019,
+        0.00013,
+        false,
+        720.0
+      ],
+      [
+        4,
         "Topsoil CEC, base saturation and pH (24 composite samples)",
         "physical_y30",
-        0.00218,
-        6e-05,
+        0.00252,
+        0.00014,
         false,
         1260.0
       ],
       [
-        4,
-        "Bulk density and field water content (20 rings)",
-        "physical_y30",
-        0.00029,
-        9e-05,
-        false,
-        300.0
-      ],
-      [
         5,
-        "Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths)",
+        "Rock dissolution: batch reactor series",
         "physical_y30",
-        0.00066,
+        0.00417,
         9e-05,
         false,
-        720.0
+        2750.0
       ]
     ],
     "first_five_same_order_as_first_report_targets": false,
     "first_five_same_set_as_first_report_targets": false,
-    "n_clear": 7,
+    "n_clear": 6,
     "n_qualifying": 7,
     "new_in_first_five": [
-      "Rock dissolution: batch reactor series",
       "Rock in soil columns (rate and pH feedback)"
     ],
     "rule": "a gain counts if it clears the noise floor and is at least 1% of the resolvable gain (mean minus P30) of the target; target priority (penalty balance floored at zero under the 20 cm reading, net removal under the 20 cm reading, alkalinity leaving 60 cm, fraction dissolved at year 10), then gain per euro; clear rows before marginal rows (gain under twice the floor); each measurement once; no padding"
+  },
+  "guide": {
+    "checklist_rows": 33,
+    "checklist_status": {
+      "at risk": 9,
+      "met in the plan": 11,
+      "needs data": 13
+    },
+    "findings": 5,
+    "glossary_terms": 19,
+    "lab_tests": 23,
+    "scenario_groups": 3,
+    "scenarios": 21,
+    "size_kb": 721,
+    "voi_targets": 6
   },
   "lab": {
     "batch_field_log10k_sd_prior_after": [
@@ -243,25 +256,315 @@
     "acid_capacity_top_eq_ha_central": 144000.0,
     "buffer_capacity_emergent_cmolc_per_ph": 7.0,
     "control_ph_change_per_yr_50kgN": -0.0171,
-    "emulator_export_hco3_share_y30_error_factor": 2.13,
-    "emulator_export_hco3_share_y30_median_true_pred": "0.0016/0.0014",
-    "emulator_export_share_y30_corr": 0.24,
-    "emulator_export_share_y30_error_factor": 2.0,
-    "emulator_export_share_y30_mean_true_pred": "0.0136/0.0122",
-    "emulator_export_share_y30_median_true_pred": "0.0069/0.0056",
-    "emulator_nfz_hco3_share_y30_error_factor": 1.63,
-    "emulator_nfz_hco3_share_y30_median_true_pred": "0.0063/0.0067",
-    "emulator_nfz_share_y10_error_factor": 1.56,
-    "emulator_nfz_share_y10_median_true_pred": "0.0036/0.0036",
-    "emulator_nfz_share_y30_corr": 0.67,
-    "emulator_nfz_share_y30_error_factor": 1.7,
-    "emulator_nfz_share_y30_mean_true_pred": "0.0596/0.0467",
-    "emulator_nfz_share_y30_median_true_pred": "0.0231/0.0262",
-    "emulator_nfz_share_y30_p90_true_pred": "0.1251/0.1083",
-    "emulator_rmse_export_share_y10": 0.003,
-    "emulator_rmse_export_share_y30": 0.03,
-    "emulator_rmse_nfz_share_y30": 0.092,
-    "emulator_rmse_sorb_share_y30": 0.03,
+    "design_rate_failed": 0,
+    "design_rate_nfz_share_y30_p10_p50_p90": {
+      "1": [
+        0.0032,
+        0.0226,
+        0.0688
+      ],
+      "100": [
+        0.015,
+        0.1681,
+        0.6086
+      ],
+      "40": [
+        0.0067,
+        0.0289,
+        0.2718
+      ]
+    },
+    "design_rate_runs": {
+      "1": 40,
+      "100": 200,
+      "40": 120
+    },
+    "design_rate_runs_total": 360,
+    "emulator_at_design_rate_y10": {
+      "1": {
+        "nfz_share": {
+          "error_factor": 1.43,
+          "median_true_pred": "0.0030/0.0029",
+          "p90_true_pred": "0.0148/0.0162"
+        }
+      },
+      "100": {
+        "nfz_share": {
+          "error_factor": 1.66,
+          "median_true_pred": "0.0116/0.0096",
+          "p90_true_pred": "0.1912/0.0882"
+        }
+      },
+      "40": {
+        "nfz_share": {
+          "error_factor": 1.49,
+          "median_true_pred": "0.0044/0.0049",
+          "p90_true_pred": "0.0243/0.0333"
+        }
+      }
+    },
+    "emulator_at_design_rate_y30": {
+      "1": {
+        "export_share": {
+          "error_factor": 1.99,
+          "mean_true_pred": "0.0123/0.0162",
+          "median_true_pred": "0.0024/0.0033",
+          "p90_true_pred": "0.0295/0.0385"
+        },
+        "nfz_hco3_share": {
+          "error_factor": 1.33,
+          "mean_true_pred": "0.0070/0.0068",
+          "median_true_pred": "0.0051/0.0046",
+          "p90_true_pred": "0.0153/0.0131"
+        },
+        "nfz_share": {
+          "error_factor": 1.37,
+          "mean_true_pred": "0.0357/0.0383",
+          "median_true_pred": "0.0226/0.0180",
+          "p90_true_pred": "0.0688/0.1008"
+        }
+      },
+      "100": {
+        "export_share": {
+          "error_factor": 2.65,
+          "mean_true_pred": "0.0693/0.0283",
+          "median_true_pred": "0.0103/0.0093",
+          "p90_true_pred": "0.2898/0.0649"
+        },
+        "nfz_hco3_share": {
+          "error_factor": 2.0,
+          "mean_true_pred": "0.2042/0.1823",
+          "median_true_pred": "0.1189/0.0558",
+          "p90_true_pred": "0.5671/0.6192"
+        },
+        "nfz_share": {
+          "error_factor": 1.71,
+          "mean_true_pred": "0.2442/0.2143",
+          "median_true_pred": "0.1681/0.1071",
+          "p90_true_pred": "0.6086/0.6463"
+        }
+      },
+      "40": {
+        "export_share": {
+          "error_factor": 1.79,
+          "mean_true_pred": "0.0166/0.0173",
+          "median_true_pred": "0.0041/0.0047",
+          "p90_true_pred": "0.0256/0.0271"
+        },
+        "nfz_hco3_share": {
+          "error_factor": 1.63,
+          "mean_true_pred": "0.0662/0.0649",
+          "median_true_pred": "0.0117/0.0178",
+          "p90_true_pred": "0.2050/0.1613"
+        },
+        "nfz_share": {
+          "error_factor": 1.52,
+          "mean_true_pred": "0.0925/0.0946",
+          "median_true_pred": "0.0289/0.0363",
+          "p90_true_pred": "0.2718/0.2335"
+        }
+      }
+    },
+    "emulator_central_direct_vs_emulator": {
+      "1": {
+        "export_share": {
+          "10": [
+            0.0,
+            0.0
+          ],
+          "20": [
+            0.0006,
+            0.0015
+          ],
+          "30": [
+            0.0155,
+            0.0128
+          ]
+        },
+        "nfz_hco3_share": {
+          "10": [
+            0.0013,
+            0.0012
+          ],
+          "20": [
+            0.0044,
+            0.0036
+          ],
+          "30": [
+            0.0059,
+            0.0053
+          ]
+        },
+        "nfz_share": {
+          "10": [
+            0.0043,
+            0.0046
+          ],
+          "20": [
+            0.0189,
+            0.0174
+          ],
+          "30": [
+            0.0331,
+            0.0313
+          ]
+        },
+        "release_frac": {
+          "10": [
+            0.3219,
+            0.3296
+          ],
+          "20": [
+            0.5743,
+            0.5777
+          ],
+          "30": [
+            0.7426,
+            0.7419
+          ]
+        }
+      },
+      "100": {
+        "export_share": {
+          "10": [
+            0.0001,
+            0.0
+          ],
+          "20": [
+            0.0007,
+            0.0008
+          ],
+          "30": [
+            0.0048,
+            0.0071
+          ]
+        },
+        "nfz_hco3_share": {
+          "10": [
+            0.0067,
+            0.0069
+          ],
+          "20": [
+            0.0378,
+            0.0486
+          ],
+          "30": [
+            0.1705,
+            0.1322
+          ]
+        },
+        "nfz_share": {
+          "10": [
+            0.013,
+            0.0135
+          ],
+          "20": [
+            0.0591,
+            0.0743
+          ],
+          "30": [
+            0.2254,
+            0.1718
+          ]
+        },
+        "release_frac": {
+          "10": [
+            0.1262,
+            0.1199
+          ],
+          "20": [
+            0.1915,
+            0.1678
+          ],
+          "30": [
+            0.2512,
+            0.2151
+          ]
+        }
+      },
+      "40": {
+        "export_share": {
+          "10": [
+            0.0,
+            0.0
+          ],
+          "20": [
+            0.0005,
+            0.0004
+          ],
+          "30": [
+            0.0055,
+            0.0038
+          ]
+        },
+        "nfz_hco3_share": {
+          "10": [
+            0.0015,
+            0.0019
+          ],
+          "20": [
+            0.0082,
+            0.0094
+          ],
+          "30": [
+            0.0157,
+            0.0229
+          ]
+        },
+        "nfz_share": {
+          "10": [
+            0.0043,
+            0.005
+          ],
+          "20": [
+            0.022,
+            0.0225
+          ],
+          "30": [
+            0.043,
+            0.0518
+          ]
+        },
+        "release_frac": {
+          "10": [
+            0.2106,
+            0.2031
+          ],
+          "20": [
+            0.3041,
+            0.3051
+          ],
+          "30": [
+            0.3791,
+            0.3877
+          ]
+        }
+      }
+    },
+    "emulator_export_hco3_share_y30_error_factor": 2.54,
+    "emulator_export_hco3_share_y30_median_true_pred": "0.0019/0.0018",
+    "emulator_export_share_y30_corr": 0.7,
+    "emulator_export_share_y30_error_factor": 2.16,
+    "emulator_export_share_y30_mean_true_pred": "0.0310/0.0183",
+    "emulator_export_share_y30_median_true_pred": "0.0069/0.0072",
+    "emulator_nfz_hco3_share_y30_error_factor": 1.71,
+    "emulator_nfz_hco3_share_y30_median_true_pred": "0.0097/0.0118",
+    "emulator_nfz_share_y10_error_factor": 1.53,
+    "emulator_nfz_share_y10_median_true_pred": "0.0046/0.0048",
+    "emulator_nfz_share_y30_corr": 0.88,
+    "emulator_nfz_share_y30_error_factor": 1.6,
+    "emulator_nfz_share_y30_mean_true_pred": "0.1201/0.1077",
+    "emulator_nfz_share_y30_median_true_pred": "0.0328/0.0360",
+    "emulator_nfz_share_y30_p90_true_pred": "0.4215/0.2774",
+    "emulator_rmse_export_share_y10": 0.015,
+    "emulator_rmse_export_share_y30": 0.063,
+    "emulator_rmse_nfz_share_y30": 0.095,
+    "emulator_rmse_release_frac_y30_at_design_rate": {
+      "1": 0.035,
+      "100": 0.028,
+      "40": 0.034
+    },
+    "emulator_rmse_sorb_share_y30": 0.05,
     "emulator_smoothing": 0.0001,
     "export_hco3_part_of_alk_y30": {
       "100": 0.49,
@@ -295,6 +598,7 @@
     "lhs_failed": 0,
     "lhs_largest_fall_past20_share_of_release": 1e-05,
     "lhs_largest_fall_past60_share_of_release": 0.0008,
+    "lhs_max_alk_past60_minus_base_past20_y30": 0.034,
     "lhs_method_b_insitu_y30_p10_p50_p90": [
       0.03,
       0.45,
@@ -333,6 +637,8 @@
     "lhs_runs": 300,
     "lhs_runs_with_falling_past20": 2,
     "lhs_runs_with_falling_past60": 29,
+    "lhs_share_runs_alk_past60_above_base_past20_y30": 0.057,
+    "lhs_share_runs_hco3_past60_above_hco3_past20_y30": 0.0,
     "lhs_sorb_share_y30_p10_p50_p90": [
       0.968,
       0.992,
@@ -343,7 +649,13 @@
     "lk_top": 2.565,
     "low_rain_export_share_40t_y30": 0.002,
     "marine_anion_flux_eq_ha_yr_control": 6020.0,
-    "max_abs_mass_balance_rel": 0.02286230038681095,
+    "mass_balance_rel_training_runs_worst_year": 1,
+    "max_abs_mass_balance_rel": 0.0228623003868109,
+    "max_abs_mass_balance_rel_design_rate_runs": 0.0638619779785566,
+    "max_abs_mass_balance_rel_training_runs": 0.0767318432584924,
+    "max_abs_mass_balance_rel_training_runs_y10_on": 0.0078515265394221,
+    "max_abs_mass_balance_rel_y10_on": 0.0024555233242043,
+    "median_abs_mass_balance_rel_training_runs": 0.00046366819386545004,
     "method_b_insitu_40t": {
       "1": 0.411,
       "10": 0.777,
@@ -398,7 +710,8 @@
       "20": 0.998,
       "30": 0.993,
       "5": 1.0
-    }
+    },
+    "training_runs": 660
   },
   "model3": {
     "drainage_alk_meq_l": {
@@ -433,12 +746,12 @@
   },
   "model4": {
     "cert_40t_basaltic_p30_p50_y30": [
-      -8.865,
-      -8.1959
+      -8.8234,
+      -8.1441
     ],
     "cert_40t_trachytic_p30_p50_y30": [
-      -2.9459,
-      -2.4408
+      -2.9175,
+      -2.4146
     ],
     "cert_floor_40t_basaltic_p30_p50_p90_y30": [
       -1.3752,
@@ -447,15 +760,15 @@
     ],
     "cert_nfz_40t_p30_p50_p90_y30": [
       -1.3752,
-      -1.1092,
+      -1.109,
       -0.5621
     ],
     "cert_nfz_share_of_draws_penalised_to_zero_y30": {
-      "100t": 0.9889,
+      "100t": 0.9616,
       "1t": 1.0,
-      "40t": 1.0
+      "40t": 0.9998
     },
-    "cert_nfz_trachytic_share_penalised_to_zero_y30_40t": 0.9893,
+    "cert_nfz_trachytic_share_penalised_to_zero_y30_40t": 0.9799,
     "credit_frac_40t_p30_p50_p90": {
       "A_absolute": {
         "1": [
@@ -498,12 +811,12 @@
         "10": [
           0.0,
           0.0,
-          0.0005
+          0.0006
         ],
         "20": [
-          0.0003,
-          0.0008,
-          0.0031
+          0.0002,
+          0.0007,
+          0.0044
         ],
         "3": [
           0.0,
@@ -511,14 +824,14 @@
           0.0
         ],
         "30": [
-          0.0022,
+          0.0018,
           0.0037,
-          0.0097
+          0.0174
         ],
         "5": [
           0.0,
           0.0,
-          0.0001
+          0.0
         ]
       },
       "B_insitu_gross": {
@@ -562,12 +875,12 @@
         "10": [
           0.0,
           0.0,
-          0.0004
+          0.0005
         ],
         "20": [
-          0.0003,
-          0.0007,
-          0.0026
+          0.0002,
+          0.0006,
+          0.004
         ],
         "3": [
           0.0,
@@ -575,9 +888,9 @@
           0.0
         ],
         "30": [
-          0.0018,
+          0.0015,
           0.0031,
-          0.0087
+          0.0163
         ],
         "5": [
           0.0,
@@ -609,7 +922,7 @@
         "30": [
           0.0,
           0.0,
-          0.0022
+          0.0089
         ],
         "5": [
           0.0,
@@ -626,12 +939,12 @@
         "10": [
           0.0,
           0.0,
-          0.0005
+          0.0006
         ],
         "20": [
-          0.0003,
-          0.0008,
-          0.003
+          0.0002,
+          0.0007,
+          0.0043
         ],
         "3": [
           0.0,
@@ -639,9 +952,9 @@
           0.0
         ],
         "30": [
-          0.0022,
+          0.0018,
           0.0036,
-          0.0097
+          0.0173
         ],
         "5": [
           0.0,
@@ -695,7 +1008,7 @@
         "20": [
           0.0001,
           0.0003,
-          0.0009
+          0.0016
         ],
         "3": [
           0.0,
@@ -704,8 +1017,8 @@
         ],
         "30": [
           0.0008,
-          0.0013,
-          0.0035
+          0.0014,
+          0.007
         ],
         "5": [
           0.0,
@@ -717,7 +1030,7 @@
     "credit_frac_additive_40t_A_net_p30_p50_p90_y30": [
       0.0,
       0.0,
-      0.003
+      0.0578
     ],
     "credit_frac_nfz_40t_p30_p50_p90": {
       "A_absolute": {
@@ -755,33 +1068,33 @@
       "A_net": {
         "1": [
           0.0001,
-          0.0002,
+          0.0001,
           0.0002
         ],
         "10": [
-          0.0024,
-          0.004,
-          0.0138
+          0.0022,
+          0.0039,
+          0.0191
         ],
         "20": [
-          0.0109,
-          0.017,
-          0.0541
+          0.0104,
+          0.0177,
+          0.0731
         ],
         "3": [
           0.0002,
           0.0003,
-          0.0008
+          0.001
         ],
         "30": [
-          0.0227,
-          0.0346,
-          0.1044
+          0.0228,
+          0.0372,
+          0.1281
         ],
         "5": [
-          0.0005,
-          0.0008,
-          0.0026
+          0.0004,
+          0.0007,
+          0.0034
         ]
       },
       "B_insitu_gross": {
@@ -808,7 +1121,7 @@
         "30": [
           0.0,
           0.0,
-          0.0
+          0.0423
         ],
         "5": [
           0.0,
@@ -823,29 +1136,29 @@
           0.0001
         ],
         "10": [
-          0.0017,
-          0.003,
-          0.0124
+          0.0014,
+          0.0029,
+          0.018
         ],
         "20": [
-          0.0085,
-          0.0146,
-          0.0517
+          0.0079,
+          0.015,
+          0.0715
         ],
         "3": [
           0.0001,
-          0.0002,
-          0.0006
+          0.0001,
+          0.0007
         ],
         "30": [
-          0.0188,
-          0.0308,
-          0.1014
+          0.0185,
+          0.033,
+          0.1262
         ],
         "5": [
-          0.0003,
+          0.0002,
           0.0005,
-          0.002
+          0.0029
         ]
       },
       "B_lab_gross": {
@@ -857,12 +1170,12 @@
         "10": [
           0.0,
           0.0,
-          0.0039
+          0.0091
         ],
         "20": [
           0.0,
           0.0,
-          0.0431
+          0.0643
         ],
         "3": [
           0.0,
@@ -871,8 +1184,8 @@
         ],
         "30": [
           0.0,
-          0.0175,
-          0.0936
+          0.0164,
+          0.1201
         ],
         "5": [
           0.0,
@@ -887,29 +1200,29 @@
           0.0002
         ],
         "10": [
-          0.0023,
-          0.0039,
-          0.0137
+          0.0021,
+          0.0038,
+          0.0191
         ],
         "20": [
-          0.0107,
-          0.0169,
-          0.054
+          0.0102,
+          0.0176,
+          0.0731
         ],
         "3": [
+          0.0001,
           0.0002,
-          0.0003,
-          0.0008
+          0.0009
         ],
         "30": [
-          0.0224,
-          0.0344,
-          0.1043
+          0.0225,
+          0.037,
+          0.1281
         ],
         "5": [
-          0.0005,
-          0.0008,
-          0.0026
+          0.0004,
+          0.0007,
+          0.0033
         ]
       },
       "C": {
@@ -951,30 +1264,394 @@
           0.0
         ],
         "10": [
-          0.001,
-          0.0018,
-          0.0067
+          0.0009,
+          0.0017,
+          0.01
         ],
         "20": [
-          0.0046,
-          0.0077,
-          0.0292
+          0.0043,
+          0.0079,
+          0.0421
         ],
         "3": [
+          0.0,
           0.0001,
-          0.0001,
-          0.0004
+          0.0005
         ],
         "30": [
-          0.0095,
-          0.0158,
-          0.0593
+          0.0094,
+          0.017,
+          0.0759
         ],
         "5": [
           0.0002,
           0.0003,
-          0.0012
+          0.0017
         ]
+      }
+    },
+    "direct_check": {
+      "100t": {
+        "n": 40,
+        "y10": {
+          "A_net": {
+            "net_p30_p50_p90_emulator": [
+              -1.043,
+              -0.938,
+              -0.711
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.042,
+              -0.943,
+              -0.653
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 0,
+            "stored_p30_p50_p90_emulator": [
+              0.013,
+              0.024,
+              0.178
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.012,
+              0.024,
+              0.177
+            ]
+          },
+          "column_hco3": {
+            "net_p30_p50_p90_emulator": [
+              -1.047,
+              -0.959,
+              -0.718
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.046,
+              -0.961,
+              -0.698
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 0,
+            "stored_p30_p50_p90_emulator": [
+              0.006,
+              0.015,
+              0.123
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.006,
+              0.012,
+              0.136
+            ]
+          },
+          "nfz_share_p30_p50_p90_emulator": [
+            0.0041,
+            0.0066,
+            0.0297
+          ],
+          "nfz_share_p30_p50_p90_phreeqc": [
+            0.0035,
+            0.0054,
+            0.0525
+          ],
+          "p60_A_net": {
+            "net_p30_p50_p90_emulator": [
+              -1.057,
+              -0.995,
+              -0.8
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.057,
+              -0.995,
+              -0.8
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 0,
+            "stored_mean_phreeqc_emulator": [
+              0.0,
+              0.001
+            ],
+            "stored_p30_p50_p90_emulator": [
+              0.0,
+              0.0,
+              0.003
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.0,
+              0.0,
+              0.001
+            ]
+          },
+          "release_frac_abs_err_max": 0.034
+        },
+        "y30": {
+          "A_net": {
+            "net_p30_p50_p90_emulator": [
+              -1.502,
+              -1.153,
+              1.361
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.491,
+              -1.139,
+              2.8
+            ],
+            "net_positive_emulator": 12,
+            "net_positive_phreeqc": 13,
+            "stored_p30_p50_p90_emulator": [
+              0.28,
+              0.506,
+              3.032
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.241,
+              0.499,
+              4.599
+            ]
+          },
+          "column_hco3": {
+            "net_p30_p50_p90_emulator": [
+              -1.577,
+              -1.297,
+              1.123
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.57,
+              -1.257,
+              2.161
+            ],
+            "net_positive_emulator": 7,
+            "net_positive_phreeqc": 13,
+            "stored_p30_p50_p90_emulator": [
+              0.18,
+              0.334,
+              2.302
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.137,
+              0.351,
+              3.716
+            ]
+          },
+          "nfz_share_p30_p50_p90_emulator": [
+            0.0457,
+            0.0752,
+            0.368
+          ],
+          "nfz_share_p30_p50_p90_phreeqc": [
+            0.0396,
+            0.0864,
+            0.4913
+          ],
+          "p60_A_net": {
+            "net_p30_p50_p90_emulator": [
+              -1.744,
+              -1.621,
+              -0.786
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.765,
+              -1.614,
+              -0.391
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 3,
+            "stored_mean_phreeqc_emulator": [
+              0.316,
+              0.11
+            ],
+            "stored_p30_p50_p90_emulator": [
+              0.016,
+              0.036,
+              0.267
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.007,
+              0.021,
+              1.1
+            ]
+          },
+          "release_frac_abs_err_max": 0.037
+        }
+      },
+      "40t": {
+        "n": 20,
+        "y10": {
+          "A_net": {
+            "net_p30_p50_p90_emulator": [
+              -0.583,
+              -0.555,
+              -0.307
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -0.583,
+              -0.561,
+              -0.251
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 0,
+            "stored_p30_p50_p90_emulator": [
+              0.003,
+              0.007,
+              0.062
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.003,
+              0.006,
+              0.043
+            ]
+          },
+          "column_hco3": {
+            "net_p30_p50_p90_emulator": [
+              -0.615,
+              -0.573,
+              -0.308
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -0.589,
+              -0.573,
+              -0.308
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 0,
+            "stored_p30_p50_p90_emulator": [
+              0.001,
+              0.003,
+              0.032
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.001,
+              0.003,
+              0.023
+            ]
+          },
+          "nfz_share_p30_p50_p90_emulator": [
+            0.0019,
+            0.0036,
+            0.021
+          ],
+          "nfz_share_p30_p50_p90_phreeqc": [
+            0.0017,
+            0.0029,
+            0.0108
+          ],
+          "p60_A_net": {
+            "net_p30_p50_p90_emulator": [
+              -0.62,
+              -0.579,
+              -0.31
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -0.62,
+              -0.579,
+              -0.31
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 0,
+            "stored_mean_phreeqc_emulator": [
+              0.0,
+              0.0
+            ],
+            "stored_p30_p50_p90_emulator": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "release_frac_abs_err_max": 0.03
+        },
+        "y30": {
+          "A_net": {
+            "net_p30_p50_p90_emulator": [
+              -0.996,
+              -0.805,
+              -0.246
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.024,
+              -0.839,
+              -0.163
+            ],
+            "net_positive_emulator": 1,
+            "net_positive_phreeqc": 2,
+            "stored_p30_p50_p90_emulator": [
+              0.084,
+              0.164,
+              0.936
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.08,
+              0.121,
+              1.056
+            ]
+          },
+          "column_hco3": {
+            "net_p30_p50_p90_emulator": [
+              -1.058,
+              -0.859,
+              -0.353
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.072,
+              -0.893,
+              -0.261
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 2,
+            "stored_p30_p50_p90_emulator": [
+              0.035,
+              0.069,
+              0.588
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.029,
+              0.044,
+              0.722
+            ]
+          },
+          "nfz_share_p30_p50_p90_emulator": [
+            0.0236,
+            0.0332,
+            0.1176
+          ],
+          "nfz_share_p30_p50_p90_phreeqc": [
+            0.0199,
+            0.0323,
+            0.1932
+          ],
+          "p60_A_net": {
+            "net_p30_p50_p90_emulator": [
+              -1.292,
+              -1.047,
+              -0.426
+            ],
+            "net_p30_p50_p90_phreeqc": [
+              -1.29,
+              -1.057,
+              -0.424
+            ],
+            "net_positive_emulator": 0,
+            "net_positive_phreeqc": 0,
+            "stored_mean_phreeqc_emulator": [
+              0.016,
+              0.028
+            ],
+            "stored_p30_p50_p90_emulator": [
+              0.008,
+              0.012,
+              0.06
+            ],
+            "stored_p30_p50_p90_phreeqc": [
+              0.006,
+              0.01,
+              0.038
+            ]
+          },
+          "release_frac_abs_err_max": 0.054
+        }
       }
     },
     "emissions_40t_p50_y30": 1.1092,
@@ -995,22 +1672,11 @@
         1.6419
       ]
     },
-    "emulator_check_y30_abs_err_release_frac_max": 0.053,
+    "emulator_check_runs": 60,
+    "emulator_check_y30_abs_err_release_frac_max": 0.054,
     "emulator_check_y30_export_share_phreeqc_vs_emulator_mean": [
-      0.0021,
-      0.0026
-    ],
-    "emulator_check_y30_nfz_hco3_share_phreeqc_vs_emulator_median": [
-      0.0087,
-      0.0107
-    ],
-    "emulator_check_y30_nfz_share_phreeqc_vs_emulator_mean": [
-      0.064,
-      0.0387
-    ],
-    "emulator_check_y30_nfz_share_phreeqc_vs_emulator_median": [
-      0.0179,
-      0.0196
+      0.0238,
+      0.0098
     ],
     "exp_share_p30_p50_p90": {
       "100t": {
@@ -1022,12 +1688,12 @@
         "10": [
           0.0,
           0.0001,
-          0.0007
+          0.001
         ],
         "20": [
-          0.0004,
-          0.0009,
-          0.0031
+          0.0005,
+          0.0013,
+          0.0086
         ],
         "3": [
           0.0,
@@ -1035,14 +1701,14 @@
           0.0
         ],
         "30": [
-          0.0024,
-          0.0038,
-          0.0098
+          0.0034,
+          0.0066,
+          0.0436
         ],
         "5": [
           0.0,
           0.0,
-          0.0001
+          0.0
         ]
       },
       "1t": {
@@ -1054,12 +1720,12 @@
         "10": [
           0.0,
           0.0,
-          0.0005
+          0.0004
         ],
         "20": [
-          0.0005,
-          0.0012,
-          0.0053
+          0.0003,
+          0.0009,
+          0.0045
         ],
         "3": [
           0.0,
@@ -1067,9 +1733,9 @@
           0.0
         ],
         "30": [
-          0.0026,
-          0.0046,
-          0.0141
+          0.0023,
+          0.0043,
+          0.0155
         ],
         "5": [
           0.0,
@@ -1086,12 +1752,12 @@
         "10": [
           0.0,
           0.0,
-          0.0005
+          0.0006
         ],
         "20": [
-          0.0003,
-          0.0008,
-          0.0031
+          0.0002,
+          0.0007,
+          0.0045
         ],
         "3": [
           0.0,
@@ -1099,14 +1765,14 @@
           0.0
         ],
         "30": [
-          0.0023,
+          0.0019,
           0.0038,
-          0.0099
+          0.0179
         ],
         "5": [
           0.0,
           0.0,
-          0.0001
+          0.0
         ]
       }
     },
@@ -1118,34 +1784,34 @@
     ],
     "method_b_insitu_40t_p30_p50_p90": {
       "1": [
-        0.455,
-        0.5127,
-        0.7123
+        0.4507,
+        0.5136,
+        0.7137
       ],
       "10": [
-        0.7267,
-        0.8544,
-        0.9759
+        0.7111,
+        0.8522,
+        0.9862
       ],
       "20": [
-        0.8476,
-        0.9335,
-        0.9906
+        0.8383,
+        0.9339,
+        0.993
       ],
       "3": [
-        0.5104,
-        0.6145,
-        0.8328
+        0.4777,
+        0.5923,
+        0.8752
       ],
       "30": [
-        0.8814,
-        0.9474,
-        0.9919
+        0.8827,
+        0.9521,
+        0.9932
       ],
       "5": [
-        0.5872,
-        0.7122,
-        0.9099
+        0.5463,
+        0.6965,
+        0.9496
       ]
     },
     "n_mc": 10000,
@@ -1156,14 +1822,14 @@
         -0.1985
       ],
       "10": [
-        -0.6414,
-        -0.5514,
-        -0.3492
+        -0.6374,
+        -0.5471,
+        -0.3429
       ],
       "20": [
-        -1.0045,
-        -0.8291,
-        -0.4584
+        -0.9814,
+        -0.7964,
+        -0.412
       ],
       "3": [
         -0.4025,
@@ -1171,9 +1837,9 @@
         -0.2457
       ],
       "30": [
-        -1.3635,
-        -1.099,
-        -0.5523
+        -1.3053,
+        -1.0193,
+        -0.4428
       ],
       "5": [
         -0.466,
@@ -1196,17 +1862,17 @@
       "100t_A_net": {
         "P30": null,
         "P50": null,
-        "P90": 21
+        "P90": 14
       },
       "100t_B_insitu_net": {
         "P30": null,
         "P50": null,
-        "P90": 22
+        "P90": 14
       },
       "100t_column_hco3": {
         "P30": null,
         "P50": null,
-        "P90": 24
+        "P90": 16
       },
       "1t_A_net": {
         "P30": null,
@@ -1246,19 +1912,19 @@
       "1t_A_net": -0.0435,
       "1t_B_insitu_net": -0.0435,
       "1t_column_hco3": -0.0435,
-      "40t_A_net": -0.3442,
+      "40t_A_net": -0.3443,
       "40t_B_insitu_net": -0.3443,
       "40t_column_hco3": -0.3443
     },
     "net_nfz_largest_p90_over_years": {
-      "100t_A_net": 1.2848,
-      "100t_B_insitu_net": 1.2808,
-      "100t_column_hco3": 0.8013,
+      "100t_A_net": 3.8876,
+      "100t_B_insitu_net": 3.8842,
+      "100t_column_hco3": 3.4606,
       "1t_A_net": -0.0164,
       "1t_B_insitu_net": -0.0164,
       "1t_column_hco3": -0.0164,
-      "40t_A_net": -0.1974,
-      "40t_B_insitu_net": -0.1985,
+      "40t_A_net": -0.0782,
+      "40t_B_insitu_net": -0.0915,
       "40t_column_hco3": -0.1985
     },
     "net_nfz_p30_p50_p90": {
@@ -1269,29 +1935,29 @@
           -0.4578
         ],
         "10": [
-          -1.0367,
-          -0.9071,
-          -0.5839
+          -1.0122,
+          -0.8703,
+          -0.4535
         ],
         "20": [
-          -1.1769,
-          -0.9456,
-          -0.105
+          -1.1007,
+          -0.8205,
+          1.3781
         ],
         "3": [
-          -0.8732,
-          -0.7627,
-          -0.5081
+          -0.8729,
+          -0.7622,
+          -0.5076
         ],
         "30": [
-          -1.21,
-          -0.8091,
-          1.2848
+          -1.079,
+          -0.5825,
+          3.8876
         ],
         "5": [
-          -0.9276,
-          -0.8131,
-          -0.5531
+          -0.9219,
+          -0.8068,
+          -0.5429
         ]
       },
       "100t_B_insitu_net": {
@@ -1301,29 +1967,29 @@
           -0.4579
         ],
         "10": [
-          -1.0382,
-          -0.9089,
-          -0.5865
+          -1.0139,
+          -0.8721,
+          -0.4546
         ],
         "20": [
-          -1.1818,
-          -0.9508,
-          -0.1095
+          -1.1047,
+          -0.825,
+          1.3773
         ],
         "3": [
-          -0.8735,
-          -0.763,
-          -0.5085
+          -0.8731,
+          -0.7624,
+          -0.5079
         ],
         "30": [
-          -1.2205,
-          -0.8177,
-          1.2808
+          -1.0873,
+          -0.5903,
+          3.8842
         ],
         "5": [
-          -0.928,
-          -0.814,
-          -0.5537
+          -0.9225,
+          -0.8073,
+          -0.5434
         ]
       },
       "100t_column_hco3": {
@@ -1333,29 +1999,29 @@
           -0.4579
         ],
         "10": [
-          -1.0547,
-          -0.9291,
-          -0.6177
+          -1.0319,
+          -0.8967,
+          -0.5168
         ],
         "20": [
-          -1.2528,
-          -1.0404,
-          -0.3616
+          -1.1815,
+          -0.9296,
+          0.9344
         ],
         "3": [
-          -0.8742,
-          -0.7635,
-          -0.509
+          -0.8737,
+          -0.7631,
+          -0.5086
         ],
         "30": [
-          -1.3743,
-          -1.0068,
-          0.8013
+          -1.2488,
+          -0.8168,
+          3.4606
         ],
         "5": [
-          -0.9303,
-          -0.8162,
-          -0.5564
+          -0.9269,
+          -0.8116,
+          -0.5506
         ]
       },
       "1t_A_net": {
@@ -1365,14 +2031,14 @@
           -0.0164
         ],
         "10": [
-          -0.3731,
+          -0.3732,
           -0.2848,
           -0.1019
         ],
         "20": [
-          -0.7384,
-          -0.5608,
-          -0.1959
+          -0.7382,
+          -0.5606,
+          -0.1958
         ],
         "3": [
           -0.1168,
@@ -1380,9 +2046,9 @@
           -0.0356
         ],
         "30": [
-          -1.1024,
+          -1.1026,
           -0.8359,
-          -0.2891
+          -0.2888
         ],
         "5": [
           -0.1902,
@@ -1402,9 +2068,9 @@
           -0.1024
         ],
         "20": [
-          -0.7402,
-          -0.5624,
-          -0.1979
+          -0.7401,
+          -0.5622,
+          -0.1978
         ],
         "3": [
           -0.1168,
@@ -1412,8 +2078,8 @@
           -0.0356
         ],
         "30": [
-          -1.1066,
-          -0.8404,
+          -1.1063,
+          -0.84,
           -0.2932
         ],
         "5": [
@@ -1431,12 +2097,12 @@
         "10": [
           -0.3736,
           -0.285,
-          -0.1024
+          -0.1023
         ],
         "20": [
-          -0.7401,
-          -0.5622,
-          -0.1976
+          -0.74,
+          -0.5621,
+          -0.1975
         ],
         "3": [
           -0.1168,
@@ -1444,9 +2110,9 @@
           -0.0356
         ],
         "30": [
-          -1.1062,
-          -0.8401,
-          -0.293
+          -1.106,
+          -0.84,
+          -0.2929
         ],
         "5": [
           -0.1903,
@@ -1456,34 +2122,34 @@
       },
       "40t_A_net": {
         "1": [
-          -0.3442,
+          -0.3443,
           -0.2999,
           -0.1984
         ],
         "10": [
-          -0.6231,
-          -0.5337,
-          -0.3285
+          -0.6182,
+          -0.5268,
+          -0.317
         ],
         "20": [
-          -0.9021,
-          -0.719,
-          -0.32
+          -0.8888,
+          -0.6981,
+          -0.2669
         ],
         "3": [
-          -0.4021,
-          -0.3558,
-          -0.2452
+          -0.402,
+          -0.3557,
+          -0.2451
         ],
         "30": [
-          -1.1269,
-          -0.8435,
-          -0.1974
+          -1.1059,
+          -0.8112,
+          -0.0782
         ],
         "5": [
-          -0.4639,
-          -0.4098,
-          -0.279
+          -0.4629,
+          -0.4091,
+          -0.2777
         ]
       },
       "40t_B_insitu_net": {
@@ -1493,29 +2159,29 @@
           -0.1985
         ],
         "10": [
-          -0.6251,
-          -0.5358,
-          -0.3303
+          -0.6201,
+          -0.5291,
+          -0.3187
         ],
         "20": [
-          -0.9099,
-          -0.7271,
-          -0.3272
+          -0.8968,
+          -0.706,
+          -0.274
         ],
         "3": [
-          -0.4023,
-          -0.356,
-          -0.2454
+          -0.4022,
+          -0.3559,
+          -0.2452
         ],
         "30": [
-          -1.1436,
-          -0.8589,
-          -0.2137
+          -1.1245,
+          -0.8297,
+          -0.0915
         ],
         "5": [
-          -0.4643,
-          -0.4103,
-          -0.2794
+          -0.4631,
+          -0.4096,
+          -0.2779
         ]
       },
       "40t_column_hco3": {
@@ -1525,42 +2191,42 @@
           -0.1985
         ],
         "10": [
-          -0.6318,
-          -0.543,
-          -0.3386
+          -0.6277,
+          -0.5379,
+          -0.331
         ],
         "20": [
-          -0.951,
-          -0.7698,
-          -0.3896
+          -0.9365,
+          -0.7506,
+          -0.3592
         ],
         "3": [
-          -0.4024,
-          -0.3562,
+          -0.4023,
+          -0.3561,
           -0.2455
         ],
         "30": [
-          -1.2356,
-          -0.9587,
-          -0.3824
+          -1.2159,
+          -0.9341,
+          -0.3302
         ],
         "5": [
-          -0.4651,
-          -0.411,
-          -0.2798
+          -0.4642,
+          -0.4105,
+          -0.2796
         ]
       }
     },
     "net_nfz_share_of_draws_positive_y30": {
-      "100t_A_net": 0.241,
-      "100t_B_insitu_net": 0.24,
-      "100t_column_hco3": 0.175,
+      "100t_A_net": 0.355,
+      "100t_B_insitu_net": 0.355,
+      "100t_column_hco3": 0.29,
       "1t_A_net": 0.0,
       "1t_B_insitu_net": 0.0,
       "1t_column_hco3": 0.0,
-      "40t_A_net": 0.056,
-      "40t_B_insitu_net": 0.053,
-      "40t_column_hco3": 0.02
+      "40t_A_net": 0.084,
+      "40t_B_insitu_net": 0.082,
+      "40t_column_hco3": 0.038
     },
     "net_p30_p50_p90": {
       "100t_A_net": {
@@ -1570,14 +2236,14 @@
           -0.4579
         ],
         "10": [
-          -1.0827,
-          -0.9594,
-          -0.6611
+          -1.0818,
+          -0.9589,
+          -0.6597
         ],
         "20": [
-          -1.4172,
-          -1.2298,
-          -0.7992
+          -1.3987,
+          -1.21,
+          -0.7644
         ],
         "3": [
           -0.8747,
@@ -1585,13 +2251,13 @@
           -0.5098
         ],
         "30": [
-          -1.7417,
-          -1.4743,
-          -0.8856
+          -1.6599,
+          -1.3619,
+          -0.667
         ],
         "5": [
           -0.9337,
-          -0.8192,
+          -0.8193,
           -0.5598
         ]
       },
@@ -1602,14 +2268,14 @@
           -0.4579
         ],
         "10": [
-          -1.0828,
-          -0.9595,
-          -0.6611
+          -1.0818,
+          -0.9589,
+          -0.6598
         ],
         "20": [
-          -1.4174,
-          -1.2301,
-          -0.7995
+          -1.3988,
+          -1.2103,
+          -0.7648
         ],
         "3": [
           -0.8747,
@@ -1617,13 +2283,13 @@
           -0.5098
         ],
         "30": [
-          -1.7423,
-          -1.4754,
-          -0.8863
+          -1.6604,
+          -1.3622,
+          -0.6672
         ],
         "5": [
           -0.9337,
-          -0.8192,
+          -0.8193,
           -0.5598
         ]
       },
@@ -1634,14 +2300,14 @@
           -0.4579
         ],
         "10": [
-          -1.0834,
-          -0.9603,
-          -0.6621
+          -1.0832,
+          -0.9598,
+          -0.6622
         ],
         "20": [
-          -1.4226,
-          -1.2347,
-          -0.8041
+          -1.4095,
+          -1.2218,
+          -0.7795
         ],
         "3": [
           -0.8747,
@@ -1649,9 +2315,9 @@
           -0.5098
         ],
         "30": [
-          -1.7646,
-          -1.4982,
-          -0.9073
+          -1.6973,
+          -1.4121,
+          -0.7523
         ],
         "5": [
           -0.9338,
@@ -1667,13 +2333,13 @@
         ],
         "10": [
           -0.3737,
-          -0.2852,
+          -0.2851,
           -0.1025
         ],
         "20": [
           -0.7402,
-          -0.5624,
-          -0.1975
+          -0.5626,
+          -0.1976
         ],
         "3": [
           -0.1168,
@@ -1682,7 +2348,7 @@
         ],
         "30": [
           -1.1059,
-          -0.8395,
+          -0.8394,
           -0.2928
         ],
         "5": [
@@ -1705,7 +2371,7 @@
         "20": [
           -0.7404,
           -0.5627,
-          -0.1981
+          -0.1982
         ],
         "3": [
           -0.1168,
@@ -1713,7 +2379,7 @@
           -0.0356
         ],
         "30": [
-          -1.1073,
+          -1.1072,
           -0.8407,
           -0.2938
         ],
@@ -1737,7 +2403,7 @@
         "20": [
           -0.7404,
           -0.5627,
-          -0.1981
+          -0.1982
         ],
         "3": [
           -0.1168,
@@ -1745,8 +2411,8 @@
           -0.0356
         ],
         "30": [
-          -1.1071,
-          -0.8408,
+          -1.1068,
+          -0.8407,
           -0.2935
         ],
         "5": [
@@ -1763,13 +2429,13 @@
         ],
         "10": [
           -0.641,
-          -0.5509,
-          -0.3485
+          -0.5507,
+          -0.3483
         ],
         "20": [
-          -1.0015,
-          -0.8254,
-          -0.4545
+          -0.9984,
+          -0.8205,
+          -0.4506
         ],
         "3": [
           -0.4025,
@@ -1777,9 +2443,9 @@
           -0.2457
         ],
         "30": [
-          -1.3515,
-          -1.0844,
-          -0.537
+          -1.3277,
+          -1.0598,
+          -0.5141
         ],
         "5": [
           -0.466,
@@ -1794,14 +2460,14 @@
           -0.1985
         ],
         "10": [
-          -0.6411,
-          -0.551,
-          -0.3485
+          -0.641,
+          -0.5508,
+          -0.3483
         ],
         "20": [
-          -1.0023,
-          -0.826,
-          -0.4552
+          -0.9991,
+          -0.8211,
+          -0.4512
         ],
         "3": [
           -0.4025,
@@ -1809,9 +2475,9 @@
           -0.2457
         ],
         "30": [
-          -1.3537,
-          -1.0878,
-          -0.539
+          -1.3298,
+          -1.0617,
+          -0.5163
         ],
         "5": [
           -0.466,
@@ -1826,14 +2492,14 @@
           -0.1985
         ],
         "10": [
-          -0.6413,
+          -0.6412,
           -0.5513,
-          -0.3491
+          -0.349
         ],
         "20": [
-          -1.0053,
-          -0.8292,
-          -0.4585
+          -1.0033,
+          -0.827,
+          -0.4566
         ],
         "3": [
           -0.4025,
@@ -1841,9 +2507,9 @@
           -0.2457
         ],
         "30": [
-          -1.3664,
-          -1.1003,
-          -0.5529
+          -1.3537,
+          -1.089,
+          -0.5395
         ],
         "5": [
           -0.466,
@@ -1854,19 +2520,19 @@
     },
     "nfz_hco3_part_of_flux_p30_p50_p90_y30": {
       "100t": [
-        0.5,
-        0.62,
-        0.94
+        0.57,
+        0.68,
+        0.96
       ],
       "1t": [
-        0.18,
-        0.24,
-        0.47
+        0.2,
+        0.27,
+        0.52
       ],
       "40t": [
-        0.38,
-        0.47,
-        0.72
+        0.4,
+        0.48,
+        0.68
       ]
     },
     "nfz_share_p30_p50_p90": {
@@ -1877,29 +2543,29 @@
           0.0002
         ],
         "10": [
-          0.0037,
-          0.0064,
-          0.0251
+          0.0044,
+          0.0087,
+          0.0648
         ],
         "20": [
-          0.0191,
-          0.032,
-          0.1202
+          0.0245,
+          0.0481,
+          0.2882
         ],
         "3": [
-          0.0003,
+          0.0002,
           0.0004,
-          0.0011
+          0.0016
         ],
         "30": [
-          0.0424,
-          0.07,
-          0.249
+          0.0553,
+          0.1027,
+          0.4622
         ],
         "5": [
           0.0007,
-          0.0012,
-          0.0039
+          0.0013,
+          0.0083
         ]
       },
       "1t": {
@@ -1909,29 +2575,29 @@
           0.0002
         ],
         "10": [
-          0.0018,
-          0.0029,
-          0.0078
+          0.0019,
+          0.003,
+          0.0081
         ],
         "20": [
-          0.0068,
-          0.0098,
-          0.0225
+          0.0074,
+          0.0108,
+          0.0249
         ],
         "3": [
           0.0002,
           0.0003,
-          0.0008
+          0.0007
         ],
         "30": [
-          0.0129,
-          0.0183,
-          0.0435
+          0.0139,
+          0.0198,
+          0.0454
         ],
         "5": [
           0.0005,
           0.0007,
-          0.0021
+          0.002
         ]
       },
       "40t": {
@@ -1941,193 +2607,193 @@
           0.0002
         ],
         "10": [
-          0.0025,
-          0.0041,
-          0.0142
+          0.0023,
+          0.004,
+          0.0196
         ],
         "20": [
-          0.0112,
-          0.0175,
-          0.0555
+          0.0107,
+          0.0182,
+          0.075
         ],
         "3": [
           0.0002,
           0.0003,
-          0.0009
+          0.001
         ],
         "30": [
-          0.0233,
-          0.0356,
-          0.1072
+          0.0234,
+          0.0383,
+          0.1321
         ],
         "5": [
           0.0005,
           0.0008,
-          0.0027
+          0.0035
         ]
       }
     },
     "ns_share_40t_p50": {
       "1": 1.0,
-      "10": 0.9988,
-      "20": 0.9979,
-      "3": 0.9997,
-      "30": 0.9924,
-      "5": 0.9995
+      "10": 1.0,
+      "20": 1.0,
+      "3": 1.0,
+      "30": 1.0,
+      "5": 0.9999
     },
     "physical_40t_p30_p50_p90_y30": [
-      0.0108,
-      0.0188,
-      0.0562
+      0.0088,
+      0.0189,
+      0.1141
     ],
     "potential_t_co2_ha_40t_p50": 15.01,
-    "se_stored_40t_basaltic_p50_y30": 13.7275,
-    "se_stored_40t_trachytic_p50_y30": 2.4982,
-    "se_stored_nfz_40t_basaltic_p50_y30": 15.8927,
-    "se_stored_nfz_40t_trachytic_p50_y30": 7.4929,
+    "se_stored_40t_basaltic_p50_y30": 13.6912,
+    "se_stored_40t_trachytic_p50_y30": 2.4881,
+    "se_stored_nfz_40t_basaltic_p50_y30": 15.8636,
+    "se_stored_nfz_40t_trachytic_p50_y30": 7.4526,
     "share_draws_ph_slurry_at_or_below_5p2": {
       "baseline": 0.0,
       "control_y1": 0.141,
-      "control_y10": 0.634,
-      "control_y30": 0.904,
-      "treated_40t_y1": 0.03,
-      "treated_40t_y10": 0.01,
-      "treated_40t_y30": 0.003
+      "control_y10": 0.64,
+      "control_y30": 0.913,
+      "treated_40t_y1": 0.05,
+      "treated_40t_y10": 0.019,
+      "treated_40t_y30": 0.004
     },
     "sobol_top3_cert_y30": [
       [
         "Soil heterogeneity (CV)",
-        0.935
+        0.941
       ],
       [
         "Monitoring emissions",
-        0.029
+        0.03
       ],
       [
-        "Rock dissolution rate",
-        0.021
+        "Rock cation content",
+        0.02
       ]
     ],
     "sobol_top5_net_nfz_100t_y30": [
       [
         "Rock dissolution rate",
-        0.535
-      ],
-      [
-        "Topsoil CEC at pH 7",
-        0.219
-      ],
-      [
-        "Topsoil base saturation",
-        0.167
+        0.652
       ],
       [
         "pH order of dissolution",
-        0.137
+        0.297
       ],
       [
-        "Soil water content",
-        0.062
+        "Topsoil CEC at pH 7",
+        0.173
+      ],
+      [
+        "Topsoil base saturation",
+        0.134
+      ],
+      [
+        "Topsoil pH (lab)",
+        0.021
       ]
     ],
     "sobol_top5_net_nfz_y30": [
       [
-        "Monitoring emissions",
-        0.505
+        "Rock dissolution rate",
+        0.363
       ],
       [
-        "Rock dissolution rate",
-        0.236
+        "Monitoring emissions",
+        0.352
       ],
       [
         "Topsoil CEC at pH 7",
-        0.146
-      ],
-      [
-        "Topsoil base saturation",
-        0.074
+        0.153
       ],
       [
         "pH order of dissolution",
-        0.043
+        0.144
+      ],
+      [
+        "Topsoil base saturation",
+        0.092
       ]
     ],
     "sobol_top5_net_y30": [
       [
         "Monitoring emissions",
-        0.959
+        0.876
       ],
       [
-        "Quarry fines allocation",
-        0.021
+        "Rock dissolution rate",
+        0.068
       ],
       [
-        "Haul distance",
-        0.009
+        "Subsoil variable charge",
+        0.043
       ],
       [
-        "Road emission factor",
-        0.005
+        "pH order of dissolution",
+        0.028
       ],
       [
-        "Spreading diesel",
-        0.003
+        "Topsoil CEC at pH 7",
+        0.02
       ]
     ],
     "sobol_top5_physical_y10": [
       [
-        "Subsoil exchangeable bases",
-        0.485
+        "Subsoil variable charge",
+        0.438
       ],
       [
-        "Nitrate leaching share",
-        0.345
+        "pH order of dissolution",
+        0.388
       ],
       [
         "Topsoil CEC at pH 7",
-        0.253
+        0.369
       ],
       [
         "Rock dissolution rate",
-        0.176
+        0.367
       ],
       [
-        "Subsoil variable charge",
-        0.105
+        "Topsoil bulk density",
+        0.172
       ]
     ],
     "sobol_top5_stored_nfz_y30": [
       [
         "Rock dissolution rate",
-        0.51
+        0.579
       ],
       [
         "Topsoil CEC at pH 7",
-        0.316
-      ],
-      [
-        "Topsoil base saturation",
-        0.16
+        0.244
       ],
       [
         "pH order of dissolution",
-        0.093
+        0.229
       ],
       [
-        "Soil water content",
-        0.062
+        "Topsoil base saturation",
+        0.147
+      ],
+      [
+        "Topsoil bulk density",
+        0.033
       ]
     ],
-    "stored_additive_40t_A_net_mean_y30": 0.0095,
+    "stored_additive_40t_A_net_mean_y30": 0.113,
     "stored_additive_40t_A_net_p30_p50_p90_y30": [
       0.0,
       0.0,
-      0.0155
+      0.3862
     ],
     "stored_nfz_additive_40t_p30_p50_p90_y30": [
       0.0,
-      0.0455,
-      0.5137
+      0.0562,
+      0.6869
     ],
     "stored_nfz_p30_p50_p90": {
       "100t_A_net": {
@@ -2137,29 +2803,29 @@
           0.0003
         ],
         "10": [
-          0.0136,
-          0.0261,
-          0.1415
+          0.0167,
+          0.0352,
+          0.3548
         ],
         "20": [
-          0.097,
-          0.1971,
-          1.0474
+          0.1297,
+          0.2918,
+          2.5339
         ],
         "3": [
-          0.0005,
+          0.0004,
           0.0008,
-          0.0031
+          0.0044
         ],
         "30": [
-          0.2806,
-          0.5788,
-          2.7759
+          0.3717,
+          0.812,
+          5.4205
         ],
         "5": [
-          0.0017,
-          0.0031,
-          0.015
+          0.0019,
+          0.0037,
+          0.0298
         ]
       },
       "100t_B_insitu_net": {
@@ -2169,29 +2835,29 @@
           0.0002
         ],
         "10": [
-          0.0116,
-          0.0239,
-          0.1396
+          0.0147,
+          0.0334,
+          0.3538
         ],
         "20": [
-          0.0914,
-          0.1924,
-          1.0419
+          0.125,
+          0.2878,
+          2.5331
         ],
         "3": [
           0.0003,
           0.0005,
-          0.0026
+          0.0041
         ],
         "30": [
-          0.2708,
-          0.5722,
-          2.7698
+          0.3642,
+          0.8073,
+          5.418
         ],
         "5": [
-          0.0012,
-          0.0024,
-          0.0139
+          0.0014,
+          0.0031,
+          0.0292
         ]
       },
       "100t_column_hco3": {
@@ -2201,29 +2867,29 @@
           0.0
         ],
         "10": [
-          0.0061,
-          0.0128,
-          0.0825
+          0.0079,
+          0.0184,
+          0.2436
         ],
         "20": [
-          0.047,
-          0.109,
-          0.7551
+          0.0676,
+          0.1765,
+          2.1411
         ],
         "3": [
-          0.0002,
+          0.0001,
           0.0003,
-          0.0015
+          0.0024
         ],
         "30": [
-          0.1438,
-          0.3468,
-          2.2889
+          0.2081,
+          0.5354,
+          4.9295
         ],
         "5": [
-          0.0007,
-          0.0014,
-          0.0075
+          0.0008,
+          0.0017,
+          0.0175
         ]
       },
       "1t_A_net": {
@@ -2233,14 +2899,14 @@
           0.0
         ],
         "10": [
-          0.0002,
+          0.0001,
           0.0003,
           0.0009
         ],
         "20": [
-          0.001,
-          0.0016,
-          0.0042
+          0.0011,
+          0.0017,
+          0.0047
         ],
         "3": [
           0.0,
@@ -2248,9 +2914,9 @@
           0.0
         ],
         "30": [
-          0.0026,
-          0.0039,
-          0.0098
+          0.0028,
+          0.0042,
+          0.0101
         ],
         "5": [
           0.0,
@@ -2271,8 +2937,8 @@
         ],
         "20": [
           0.0002,
-          0.0003,
-          0.0007
+          0.0004,
+          0.001
         ],
         "3": [
           0.0,
@@ -2280,9 +2946,9 @@
           0.0
         ],
         "30": [
-          0.0004,
           0.0005,
-          0.0013
+          0.0007,
+          0.0018
         ],
         "5": [
           0.0,
@@ -2304,7 +2970,7 @@
         "20": [
           0.0003,
           0.0005,
-          0.001
+          0.0013
         ],
         "3": [
           0.0,
@@ -2312,14 +2978,14 @@
           0.0
         ],
         "30": [
-          0.0007,
-          0.0009,
-          0.002
+          0.0008,
+          0.0011,
+          0.0024
         ],
         "5": [
           0.0,
           0.0,
-          0.0001
+          0.0
         ]
       },
       "40t_A_net": {
@@ -2329,29 +2995,29 @@
           0.0001
         ],
         "10": [
-          0.0054,
-          0.0099,
-          0.0448
+          0.0051,
+          0.0098,
+          0.0646
         ],
         "20": [
-          0.0384,
-          0.0678,
-          0.2775
+          0.0371,
+          0.0692,
+          0.3852
         ],
         "3": [
           0.0002,
           0.0003,
-          0.0011
+          0.0013
         ],
         "30": [
           0.1041,
-          0.179,
-          0.6712
+          0.1885,
+          0.8469
         ],
         "5": [
-          0.0007,
-          0.0012,
-          0.0052
+          0.0006,
+          0.0011,
+          0.0072
         ]
       },
       "40t_B_insitu_net": {
@@ -2361,29 +3027,29 @@
           0.0001
         ],
         "10": [
-          0.0037,
-          0.0076,
-          0.0415
+          0.0033,
+          0.0074,
+          0.062
         ],
         "20": [
-          0.03,
-          0.0588,
-          0.2693
+          0.028,
+          0.0605,
+          0.3804
         ],
         "3": [
           0.0001,
-          0.0002,
-          0.0008
+          0.0001,
+          0.0011
         ],
         "30": [
-          0.0855,
-          0.1621,
-          0.6544
+          0.0852,
+          0.1719,
+          0.833
         ],
         "5": [
-          0.0004,
-          0.0008,
-          0.0043
+          0.0003,
+          0.0007,
+          0.0064
         ]
       },
       "40t_column_hco3": {
@@ -2393,29 +3059,29 @@
           0.0
         ],
         "10": [
-          0.0023,
-          0.0044,
-          0.0226
+          0.0021,
+          0.0043,
+          0.0344
         ],
         "20": [
-          0.0158,
-          0.0306,
-          0.1524
+          0.0154,
+          0.0315,
+          0.2229
         ],
         "3": [
+          0.0,
           0.0001,
-          0.0001,
-          0.0005
+          0.0006
         ],
         "30": [
-          0.0424,
-          0.083,
-          0.3872
+          0.0423,
+          0.087,
+          0.5067
         ],
         "5": [
-          0.0003,
+          0.0002,
           0.0005,
-          0.0025
+          0.0036
         ]
       }
     },
@@ -2427,14 +3093,14 @@
           0.0
         ],
         "10": [
+          0.0,
           0.0002,
-          0.0005,
-          0.003
+          0.0053
         ],
         "20": [
-          0.0023,
-          0.0052,
-          0.0219
+          0.0029,
+          0.0074,
+          0.0736
         ],
         "3": [
           0.0,
@@ -2442,14 +3108,14 @@
           0.0
         ],
         "30": [
-          0.017,
-          0.0296,
-          0.0957
+          0.0239,
+          0.0506,
+          0.5148
         ],
         "5": [
           0.0,
-          0.0001,
-          0.0002
+          0.0,
+          0.0001
         ]
       },
       "100t_B_insitu_net": {
@@ -2459,14 +3125,14 @@
           0.0
         ],
         "10": [
-          0.0001,
-          0.0004,
-          0.0028
+          0.0,
+          0.0002,
+          0.0052
         ],
         "20": [
-          0.0021,
-          0.0049,
-          0.0215
+          0.0027,
+          0.0072,
+          0.0736
         ],
         "3": [
           0.0,
@@ -2474,14 +3140,14 @@
           0.0
         ],
         "30": [
-          0.0163,
-          0.0288,
-          0.0949
+          0.0231,
+          0.0495,
+          0.5146
         ],
         "5": [
           0.0,
-          0.0001,
-          0.0002
+          0.0,
+          0.0001
         ]
       },
       "100t_column_hco3": {
@@ -2493,12 +3159,12 @@
         "10": [
           0.0,
           0.0001,
-          0.0006
+          0.0014
         ],
         "20": [
-          0.001,
-          0.002,
-          0.0082
+          0.0014,
+          0.0032,
+          0.038
         ],
         "3": [
           0.0,
@@ -2506,14 +3172,14 @@
           0.0
         ],
         "30": [
-          0.0073,
-          0.013,
-          0.047
+          0.0109,
+          0.0231,
+          0.3306
         ],
         "5": [
           0.0,
           0.0,
-          0.0001
+          0.0
         ]
       },
       "1t_A_net": {
@@ -2528,9 +3194,9 @@
           0.0
         ],
         "20": [
+          0.0,
           0.0001,
-          0.0002,
-          0.0011
+          0.0009
         ],
         "3": [
           0.0,
@@ -2538,9 +3204,9 @@
           0.0
         ],
         "30": [
-          0.0005,
-          0.001,
-          0.0034
+          0.0004,
+          0.0009,
+          0.0035
         ],
         "5": [
           0.0,
@@ -2572,7 +3238,7 @@
         "30": [
           0.0001,
           0.0001,
-          0.0004
+          0.0005
         ],
         "5": [
           0.0,
@@ -2604,7 +3270,7 @@
         "30": [
           0.0001,
           0.0002,
-          0.0007
+          0.0008
         ],
         "5": [
           0.0,
@@ -2620,13 +3286,13 @@
         ],
         "10": [
           0.0,
-          0.0001,
-          0.0013
+          0.0,
+          0.002
         ],
         "20": [
-          0.0012,
-          0.003,
-          0.0131
+          0.0007,
+          0.0027,
+          0.022
         ],
         "3": [
           0.0,
@@ -2634,14 +3300,14 @@
           0.0
         ],
         "30": [
-          0.0105,
-          0.0182,
-          0.0545
+          0.0085,
+          0.0184,
+          0.1107
         ],
         "5": [
           0.0,
           0.0,
-          0.0001
+          0.0
         ]
       },
       "40t_B_insitu_net": {
@@ -2652,13 +3318,13 @@
         ],
         "10": [
           0.0,
-          0.0001,
-          0.0011
+          0.0,
+          0.0018
         ],
         "20": [
-          0.0009,
-          0.0025,
-          0.012
+          0.0005,
+          0.0021,
+          0.0212
         ],
         "3": [
           0.0,
@@ -2666,9 +3332,9 @@
           0.0
         ],
         "30": [
-          0.0086,
-          0.0156,
-          0.0515
+          0.007,
+          0.0154,
+          0.1072
         ],
         "5": [
           0.0,
@@ -2685,12 +3351,12 @@
         "10": [
           0.0,
           0.0,
-          0.0003
+          0.0005
         ],
         "20": [
-          0.0005,
+          0.0004,
           0.0011,
-          0.0042
+          0.0083
         ],
         "3": [
           0.0,
@@ -2698,9 +3364,9 @@
           0.0
         ],
         "30": [
-          0.004,
-          0.0068,
-          0.0217
+          0.0036,
+          0.0071,
+          0.0476
         ],
         "5": [
           0.0,
@@ -2710,12 +3376,12 @@
       }
     },
     "tau_40t_p50": {
-      "1": 0.0307,
-      "10": 0.2085,
-      "20": 0.3322,
-      "3": 0.0821,
-      "30": 0.4279,
-      "5": 0.1244
+      "1": 0.0308,
+      "10": 0.2091,
+      "20": 0.3276,
+      "3": 0.0842,
+      "30": 0.4203,
+      "5": 0.1272
     },
     "tornado_nfz_top5": [
       [
@@ -2724,11 +3390,11 @@
       ],
       [
         "Rock dissolution rate",
-        0.385
+        0.443
       ],
       [
         "Topsoil CEC at pH 7",
-        0.212
+        0.272
       ],
       [
         "Quarry fines allocation",
@@ -2736,7 +3402,7 @@
       ],
       [
         "Topsoil base saturation",
-        0.149
+        0.153
       ]
     ],
     "tornado_top5": [
@@ -2773,317 +3439,335 @@
       "cert_y30_A_net": [
         [
           "Soil heterogeneity pilot (30 cores, tracers)",
-          1.19435,
-          0.00072,
+          1.20372,
+          0.00733,
           1800.0
         ],
         [
           "Rock dissolution: batch reactor series",
-          0.0024,
-          0.00072,
+          0.01183,
+          0.00733,
           2750.0
+        ],
+        [
+          "Rock in soil columns (rate and pH feedback)",
+          0.01549,
+          0.01062,
+          5500.0
         ]
       ],
       "net_nfz_y30": [
         [
           "Monitoring logistics log (first year: trips, distances, sample shipping)",
-          0.13006,
-          0.00137,
+          0.11325,
+          0.00315,
           200.0
         ],
         [
           "Bulk density and field water content (20 rings)",
-          0.00393,
-          0.00372,
+          0.0066,
+          0.00499,
           300.0
         ],
         [
           "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.00739,
-          0.00262,
+          0.01514,
+          0.00305,
           1260.0
         ],
         [
           "Rock dissolution: batch reactor series",
-          0.01207,
-          0.00137,
+          0.03131,
+          0.00315,
           2750.0
         ],
         [
           "Rock in soil columns (rate and pH feedback)",
-          0.01764,
-          0.00372,
+          0.04363,
+          0.00499,
           5500.0
-        ],
-        [
-          "Lysimeters: drainage and nitrate (32, one year)",
-          0.00303,
-          0.00263,
-          49280.0
         ]
       ],
       "net_nfz_y30_100t": [
         [
           "Rock dissolution: batch reactor series",
-          0.18125,
-          0.00233,
+          0.37186,
+          0.00559,
           2750.0
         ],
         [
-          "Monitoring logistics log (first year: trips, distances, sample shipping)",
-          0.00977,
-          0.00233,
-          200.0
-        ],
-        [
           "Rock in soil columns (rate and pH feedback)",
-          0.20157,
-          0.00445,
+          0.5646,
+          0.00746,
           5500.0
         ],
         [
-          "Bulk density and field water content (20 rings)",
-          0.00819,
-          0.00445,
-          300.0
-        ],
-        [
           "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.02602,
-          0.00529,
+          0.05716,
+          0.00586,
           1260.0
         ],
         [
-          "Lysimeters: drainage and nitrate (32, one year)",
-          0.00459,
-          0.00311,
-          49280.0
+          "Bulk density and field water content (20 rings)",
+          0.00785,
+          0.00746,
+          300.0
         ]
       ],
       "net_nfz_y30_A_net": [
         [
           "Monitoring logistics log (first year: trips, distances, sample shipping)",
-          0.13052,
-          0.001,
+          0.11378,
+          0.00138,
           200.0
         ],
         [
+          "Bulk density and field water content (20 rings)",
+          0.00537,
+          0.0041,
+          300.0
+        ],
+        [
           "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.00694,
-          0.00233,
+          0.01337,
+          0.00147,
           1260.0
         ],
         [
           "Rock dissolution: batch reactor series",
-          0.01158,
-          0.001,
+          0.02831,
+          0.00138,
           2750.0
         ],
         [
           "Rock in soil columns (rate and pH feedback)",
-          0.0168,
-          0.0042,
+          0.03848,
+          0.0041,
           5500.0
         ]
       ],
       "net_nfz_y30_column_hco3": [
         [
           "Monitoring logistics log (first year: trips, distances, sample shipping)",
-          0.17144,
-          0.00354,
+          0.15565,
+          0.00217,
           200.0
         ],
         [
           "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.00551,
-          0.0032,
+          0.00604,
+          0.0042,
           1260.0
         ],
         [
           "Rock dissolution: batch reactor series",
-          0.00729,
-          0.00354,
+          0.01311,
+          0.00217,
           2750.0
         ],
         [
           "Rock in soil columns (rate and pH feedback)",
-          0.00876,
-          0.00265,
+          0.01944,
+          0.00472,
           5500.0
         ]
       ],
       "net_y10_A_net": [
         [
           "Monitoring logistics log (first year: trips, distances, sample shipping)",
-          0.04823,
-          0.00054,
+          0.04844,
+          0.00061,
           200.0
         ],
         [
           "Feedstock replicate analyses and XRD (3 each)",
-          0.00072,
-          0.00054,
+          0.00089,
+          0.00061,
           1120.0
         ]
       ],
       "net_y30_A_net": [
         [
           "Monitoring logistics log (first year: trips, distances, sample shipping)",
-          0.22482,
-          0.00501,
+          0.20848,
+          0.00194,
           200.0
+        ],
+        [
+          "Feedstock replicate analyses and XRD (3 each)",
+          0.00343,
+          0.00194,
+          1120.0
+        ],
+        [
+          "Soil heterogeneity pilot (30 cores, tracers)",
+          0.00346,
+          0.00194,
+          1800.0
         ]
       ],
       "net_y30_B_insitu_net": [
         [
           "Monitoring logistics log (first year: trips, distances, sample shipping)",
-          0.22459,
-          0.00505,
+          0.20823,
+          0.00192,
           200.0
+        ],
+        [
+          "Soil heterogeneity pilot (30 cores, tracers)",
+          0.00266,
+          0.00192,
+          1800.0
         ]
       ],
       "physical_y30": [
         [
-          "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.00218,
-          6e-05,
-          1260.0
-        ],
-        [
-          "Bulk density and field water content (20 rings)",
-          0.00029,
-          9e-05,
-          300.0
-        ],
-        [
           "Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths)",
-          0.00066,
-          9e-05,
+          0.0019,
+          0.00013,
           720.0
         ],
         [
+          "Topsoil CEC, base saturation and pH (24 composite samples)",
+          0.00252,
+          0.00014,
+          1260.0
+        ],
+        [
           "Rock dissolution: batch reactor series",
-          0.00149,
-          4e-05,
+          0.00417,
+          9e-05,
           2750.0
         ],
         [
+          "Bulk density and field water content (20 rings)",
+          0.00036,
+          0.00013,
+          300.0
+        ],
+        [
           "Rock in soil columns (rate and pH feedback)",
-          0.00156,
-          9e-05,
+          0.00555,
+          0.00013,
           5500.0
         ],
         [
           "Lysimeters: drainage and nitrate (32, one year)",
-          0.00196,
-          5e-05,
+          0.00179,
+          0.00014,
           49280.0
         ]
       ],
       "stored_nfz_y30": [
         [
           "Rock dissolution: batch reactor series",
-          0.05712,
-          0.00062,
+          0.07066,
+          0.00059,
           2750.0
         ],
         [
-          "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.01408,
-          0.00083,
-          1260.0
-        ],
-        [
           "Rock in soil columns (rate and pH feedback)",
-          0.05705,
-          0.00088,
+          0.08253,
+          0.00083,
           5500.0
         ],
         [
+          "Topsoil CEC, base saturation and pH (24 composite samples)",
+          0.01751,
+          0.00098,
+          1260.0
+        ],
+        [
           "Bulk density and field water content (20 rings)",
-          0.00092,
-          0.00088,
+          0.0016,
+          0.00083,
           300.0
         ],
         [
           "Lysimeters: drainage and nitrate (32, one year)",
-          0.0034,
-          0.0011,
+          0.00312,
+          0.00154,
           49280.0
         ]
       ],
       "stored_y30_A_net": [
         [
-          "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.00213,
-          9e-05,
-          1260.0
-        ],
-        [
           "Subsoil 20-60 cm CEC and bases (8 profiles x 2 depths)",
-          0.00068,
-          0.0001,
+          0.00186,
+          0.00013,
           720.0
         ],
         [
-          "Bulk density and field water content (20 rings)",
-          0.00027,
-          0.0001,
-          300.0
+          "Topsoil CEC, base saturation and pH (24 composite samples)",
+          0.00249,
+          0.00014,
+          1260.0
         ],
         [
           "Rock dissolution: batch reactor series",
-          0.00145,
-          7e-05,
+          0.00405,
+          8e-05,
           2750.0
         ],
         [
+          "Bulk density and field water content (20 rings)",
+          0.00037,
+          0.00013,
+          300.0
+        ],
+        [
           "Rock in soil columns (rate and pH feedback)",
-          0.00151,
-          0.0001,
+          0.0054,
+          0.00013,
           5500.0
         ],
         [
-          "Lysimeters: drainage and nitrate (32, one year)",
-          0.00193,
+          "Soil heterogeneity pilot (30 cores, tracers)",
+          9e-05,
           8e-05,
+          1800.0
+        ],
+        [
+          "Lysimeters: drainage and nitrate (32, one year)",
+          0.00174,
+          0.00014,
           49280.0
         ]
       ],
       "tau_y10": [
         [
           "Rock dissolution: batch reactor series",
-          0.05473,
-          0.00054,
+          0.04951,
+          0.00034,
           2750.0
         ],
         [
           "Rock in soil columns (rate and pH feedback)",
-          0.04901,
-          0.00077,
+          0.04517,
+          0.00058,
           5500.0
         ],
         [
           "Topsoil CEC, base saturation and pH (24 composite samples)",
-          0.00127,
-          0.00069,
+          0.00126,
+          0.00051,
           1260.0
         ]
       ]
     },
     "voi_above_floor_count": {
       "cert_nfz_y30": 1,
-      "cert_y30_A_net": 2,
-      "net_nfz_y30": 6,
-      "net_nfz_y30_100t": 6,
-      "net_nfz_y30_A_net": 4,
+      "cert_y30_A_net": 3,
+      "net_nfz_y30": 5,
+      "net_nfz_y30_100t": 4,
+      "net_nfz_y30_A_net": 5,
       "net_nfz_y30_column_hco3": 4,
       "net_y10_A_net": 2,
-      "net_y30_A_net": 1,
-      "net_y30_B_insitu_net": 1,
+      "net_y30_A_net": 3,
+      "net_y30_B_insitu_net": 2,
       "physical_y30": 6,
       "stored_nfz_y30": 5,
-      "stored_y30_A_net": 6,
+      "stored_y30_A_net": 7,
       "tau_y10": 3
     }
   },
@@ -3164,11 +3848,11 @@
   },
   "report": {
     "figures": 13,
-    "md_chars": 85091,
-    "pdf_chars": 79690,
+    "md_chars": 119042,
+    "pdf_chars": 112195,
     "references": 22,
     "tables": 18,
-    "tagged_numbers": 295
+    "tagged_numbers": 433
   },
   "rockchar": {
     "biochar_co2_t_ha_10t_1000yr": {
@@ -3387,34 +4071,51 @@
   },
   "update": {
     "real_observations": 0,
-    "selftest_ess_stage2": 1618.0,
+    "selftest_ess_stage2": 2237.0,
     "selftest_inputs_updated": 10,
-    "selftest_median_width_ratio": 0.189,
+    "selftest_median_width_ratio": 0.19,
     "selftest_n": 10000,
+    "selftest_net_nfz_truth_in_post90_all_years": true,
+    "selftest_net_nfz_y30_post_p30_p50_p90": [
+      -1.328,
+      -1.048,
+      -0.518
+    ],
+    "selftest_net_nfz_y30_prior_p30_p50_p90": [
+      -1.109,
+      -0.808,
+      -0.09
+    ],
+    "selftest_net_nfz_y30_truth": -1.057,
     "selftest_net_truth_in_post90_all_years": true,
     "selftest_net_y30_post_p30_p50_p90": [
-      -1.39,
-      -1.114,
-      -0.572
+      -1.367,
+      -1.087,
+      -0.553
     ],
     "selftest_net_y30_prior_p30_p50_p90": [
-      -1.355,
-      -1.087,
-      -0.549
+      -1.319,
+      -1.052,
+      -0.513
     ],
-    "selftest_net_y30_truth": -1.1,
+    "selftest_net_y30_truth": -1.09,
+    "selftest_nfz_share_y30_prior_post_p50": [
+      0.0385,
+      0.0159
+    ],
+    "selftest_nfz_share_y30_truth": 0.0158,
     "selftest_synthetic": true,
     "selftest_truth_in_post90_share": 1.0,
     "selftest_width_ratio_by_input": {
-      "base_saturation": 0.177,
-      "bulk_density_g_cm3": 0.332,
-      "cec7_cmolc_kg": 0.201,
-      "diss_ph_order": 0.509,
-      "diss_rate_per_yr": 0.151,
-      "fs_potential_rel": 0.539,
-      "soil_cv": 0.412,
-      "soil_ph_lab": 0.178,
-      "sub_cec_ph_slope": 0.144,
+      "base_saturation": 0.183,
+      "bulk_density_g_cm3": 0.347,
+      "cec7_cmolc_kg": 0.196,
+      "diss_ph_order": 0.515,
+      "diss_rate_per_yr": 0.164,
+      "fs_potential_rel": 0.527,
+      "soil_cv": 0.413,
+      "soil_ph_lab": 0.179,
+      "sub_cec_ph_slope": 0.147,
       "sub_sum_bases_cmolc_kg": 0.171
     }
   }

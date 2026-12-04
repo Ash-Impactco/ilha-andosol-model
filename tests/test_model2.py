@@ -115,7 +115,12 @@ def test_hypercube_file_has_the_20cm_columns():
     for col in ("nfz_share", "nfz_hco3_share", "export_hco3_share", "export_share"):
         assert col in lhs.columns and col in m.EMU_OUTPUTS, col
     y30 = lhs[lhs.year == lhs.year.max()]
-    assert (y30.nfz_share >= y30.export_share - 0.01).mean() > 0.99
+    # Like for like the order holds: bicarbonate past 60 cm is not above bicarbonate past 20 cm. The alkalinity past
+    # 60 cm can be above the cation charge past 20 cm, in a minority of runs with heavy fertiliser and little rock,
+    # because it also holds the acid that the control column exports and the rock column does not (DECISIONS D22).
+    assert (y30.nfz_hco3_share >= y30.export_hco3_share - 0.01).mean() > 0.99
+    assert (y30.export_share > y30.nfz_share + 0.01).mean() < 0.10
+    assert (y30.export_share - y30.nfz_share).max() < 0.06
     assert set(m.LOG_OUT) <= set(m.EMU_OUTPUTS)
 
 
@@ -143,3 +148,18 @@ def test_emulator_reproduces_training_runs():
     pred = e.predict({k: runs[k].values for k in m.EMU_INPUTS})
     truth = lhs.pivot(index="run", columns="year", values="export_share").sort_index().values
     assert np.sqrt(np.mean((pred["export_share"] - np.clip(truth, 0, 1)) ** 2)) < 0.05
+
+
+def test_training_runs_conserve_base_cations():
+    """Every emulator training run. The error is relative to the cations added so far, so year 1 is the worst case."""
+    import pandas as pd
+    out = ROOT / "data" / "derived"
+    for name in ("model2_lhs_runs.csv", "model2_design_rate_runs.csv"):
+        f = out / name
+        if not f.exists():
+            pytest.skip(f"{name} has not been built")
+        d = pd.read_csv(f)
+        a = d.mass_balance_rel.abs()
+        assert a[d.year >= 10].max() < 0.01, name
+        assert a.median() < 0.002, name
+        assert a.max() < 0.10, name

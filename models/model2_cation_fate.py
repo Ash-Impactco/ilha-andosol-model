@@ -481,9 +481,17 @@ def scenario_grid(cfg):
     return grid, lime, low
 
 
-def lhs_design(cfg, n, seed=11):
+DESIGN_RATE_RUNS = {100.0: 200, 40.0: 120, 1.0: 40}     # extra training runs at the three design rates (D20)
+DESIGN_RATE_RUNS_QUICK = {100.0: 8, 40.0: 4, 1.0: 4}
+DESIGN_N_LEVELS = [50.0, 50.0, 0.0, 150.0]               # fertiliser levels of the design-rate runs, in rotation
+DESIGN_RUN0 = 1000                                        # run numbers of the design-rate runs start here
+
+
+def lhs_design(cfg, n, seed=11, fixed_rate=None, run0=0):
     """Latin hypercube over the soil, water, nitrogen and rock priors (pasture, 4,000 ppm): paired
-    PHREEQC runs that Model 4 interpolates as an emulator."""
+    PHREEQC runs that Model 4 interpolates as an emulator. With fixed_rate the application rate is held at
+    that value, fertiliser nitrogen takes the three levels of the brief in rotation (half of the runs at
+    50 kg N/ha) and the other eleven inputs are sampled as before; run numbers start at run0."""
     from scipy.stats import qmc
     pr = cfg["priors"]
     bounds = {
@@ -509,6 +517,9 @@ def lhs_design(cfg, n, seed=11):
         for j, name in enumerate(EMU_INPUTS):
             lo, hi = bounds[name]
             v[name] = float(np.exp(np.log(lo) + u[i, j] * (np.log(hi) - np.log(lo)))) if name in EMU_LOG else float(lo + u[i, j] * (hi - lo))
+        if fixed_rate is not None:          # the Monte Carlo is evaluated at these rates and fertiliser levels only
+            v["rate_t_ha"] = float(fixed_rate)
+            v["n_kg_ha"] = DESIGN_N_LEVELS[i % len(DESIGN_N_LEVELS)]
         p = {**base, "theta": v["theta"], "drain_mm": v["drain_mm"], "rain_mm": (v["drain_mm"] + AET_MM) / (1 - RUNOFF),
              "k_per_yr": v["k_per_yr"], "ph_order": v["ph_order"], "n_leach_frac": v["n_leach_frac"], "n_kg_ha": v["n_kg_ha"],
              "rate_t_ha": v["rate_t_ha"],
@@ -518,11 +529,11 @@ def lhs_design(cfg, n, seed=11):
             d = with_shares(paired_run(p))
         except Exception as e:  # noqa: BLE001  a failed corner of the hypercube is logged, not fatal
             failed += 1
-            print(f"  LHS run {i} failed: {str(e)[:120]}")
+            print(f"  LHS run {run0 + i} failed: {str(e)[:120]}")
             continue
         cap_top, cap_sub = acid_capacity_eq_ha(p["top"], p["sub"])
         for _, r in d.iterrows():
-            rows.append(dict(run=i, **v, cap_top=cap_top, cap_sub=cap_sub, year=int(r.year), release=r.release,
+            rows.append(dict(run=run0 + i, **v, cap_top=cap_top, cap_sub=cap_sub, year=int(r.year), release=r.release,
                              release_frac=r.release_frac, net_sorption=r.net_sorption, alk_export=r.alk_export,
                              sorb_share=r.sorb_share, export_share=r.export_share, dph_top=r.dph_top, dph_ctrl=r.dph_ctrl,
                              ph_top0=r.ph_top0, method_b_insitu=r.method_b_insitu, method_b_lab=r.method_b_lab,
@@ -530,6 +541,27 @@ def lhs_design(cfg, n, seed=11):
                              nfz_alk_share=r.nfz_alk_share, nfz_hco3_share=r.nfz_hco3_share,
                              export_hco3_share=r.export_hco3_share))
     return pd.DataFrame(rows), failed
+
+
+def design_rate_runs(cfg, n_by_rate=None, seed=12):
+    """Extra paired runs at the design rates of the brief (1, 40 and 100 t/ha) and its fertiliser levels (0, 50
+    and 150 kg N/ha), the other eleven inputs on a Latin hypercube. The Monte Carlo evaluates the emulator only at these rates, 100 t/ha is the edge of the
+    300-run hypercube (about one run in nine lies above 60 t/ha), and the share of charge past 20 cm rises
+    steeply there: trained on the hypercube alone the emulator gave about half the direct value at the central
+    case for 100 t/ha, year 30 (REVIEW.md, fix log for C1; D20)."""
+    n_by_rate = n_by_rate or (DESIGN_RATE_RUNS_QUICK if QUICK else DESIGN_RATE_RUNS)
+    parts, failed, run0 = [], 0, DESIGN_RUN0
+    for k, (rate, n) in enumerate(n_by_rate.items()):
+        d, f = lhs_design(cfg, n, seed=seed + k, fixed_rate=rate, run0=run0)
+        parts.append(d); failed += f; run0 += 1000
+    return pd.concat(parts, ignore_index=True), failed
+
+
+def training_runs():
+    """Everything the emulator is trained on: the 300-run hypercube and, when present, the design-rate runs."""
+    lhs = pd.read_csv(OUT / "model2_lhs_runs.csv")
+    extra = OUT / "model2_design_rate_runs.csv"
+    return pd.concat([lhs, pd.read_csv(extra)], ignore_index=True) if extra.exists() else lhs
 
 
 # ---------------------------------------------------------------------------------------
@@ -588,7 +620,8 @@ class Emulator:
         out["sorb_share"] = np.clip(out["sorb_share"], 0.0, 1.0)
         for o in LOG_OUT:
             out[o] = self.log_from_x(o, xx)
-        out["nfz_share"] = np.maximum(out["nfz_share"], out["export_share"])       # past 20 cm includes past 60 cm
+        # nfz_share is a cation charge and export_share an alkalinity: no order is forced between them, because the
+        # alkalinity past 60 cm also holds the acid that the control column exports and the rock column does not (D22)
         out["nfz_hco3_share"] = np.minimum(out["nfz_hco3_share"], out["nfz_share"])            # a part of the flux
         out["export_hco3_share"] = np.minimum(out["export_hco3_share"], out["export_share"])
         return out
@@ -600,7 +633,7 @@ class Emulator:
 
 
 def load_emulator(smoothing=None):
-    lhs = pd.read_csv(OUT / "model2_lhs_runs.csv")
+    lhs = training_runs()
     if smoothing is None:
         cv = OUT / "model2_emulator_cv.csv"
         smoothing = float(pd.read_csv(cv).query("chosen == 1").smoothing.iloc[0]) if cv.exists() else 1e-3
@@ -631,13 +664,14 @@ def emulator_cv(lhs, folds=5, seed=3):
             ytrue = _emu_y(te)
             for j, o in enumerate(EMU_OUTPUTS):
                 err[o].append((yhat[:, j * N_YEARS:(j + 1) * N_YEARS] - ytrue[:, j * N_YEARS:(j + 1) * N_YEARS]))
-            pred_rows.append((ytrue, yhat))
+            pred_rows.append((ytrue, yhat, te_runs.rate_t_ha.values))
         rec = dict(smoothing=sm)
         if pred_rows:       # skill of the log-space predictions: correlation, bias of mean, median and P90, error factor
+            rate_te = np.concatenate([c for _, _, c in pred_rows])
             for o, (floor, _) in LOG_OUT.items():
                 jo = EMU_OUTPUTS.index(o)
-                yt = np.vstack([a for a, _ in pred_rows])[:, jo * N_YEARS:(jo + 1) * N_YEARS]
-                yp = np.clip(np.vstack([b for _, b in pred_rows])[:, jo * N_YEARS:(jo + 1) * N_YEARS], 0.0, 1.0)
+                yt = np.vstack([a for a, *_ in pred_rows])[:, jo * N_YEARS:(jo + 1) * N_YEARS]
+                yp = np.clip(np.vstack([b for _, b, _ in pred_rows])[:, jo * N_YEARS:(jo + 1) * N_YEARS], 0.0, 1.0)
                 for y in [10, 30]:
                     a, b = yt[:, y - 1], yp[:, y - 1]
                     rec[f"corr_{o}_y{y}"] = float(np.corrcoef(b, a)[0, 1]) if a.std() > 0 and b.std() > 0 else float("nan")
@@ -645,6 +679,25 @@ def emulator_cv(lhs, folds=5, seed=3):
                     rec[f"median_{o}_y{y}_true_pred"] = f"{np.median(a):.4f}/{np.median(b):.4f}"
                     rec[f"p90_{o}_y{y}_true_pred"] = f"{np.quantile(a, 0.9):.4f}/{np.quantile(b, 0.9):.4f}"
                     rec[f"log10_rmse_{o}_y{y}"] = float(np.sqrt(np.mean((np.log10(np.clip(a, 0, None) + floor) - np.log10(b + floor)) ** 2)))
+                for r in DESIGN_RATE_RUNS:                      # held-out runs at exactly this design rate
+                    m = np.isclose(rate_te, r)
+                    if m.sum() < 5:
+                        continue
+                    for y in [10, 30]:
+                        a, b = yt[m, y - 1], yp[m, y - 1]
+                        tag = f"{o}_y{y}_rate{r:g}"
+                        rec[f"n_rate{r:g}"] = int(m.sum())
+                        rec[f"mean_{tag}_true_pred"] = f"{a.mean():.4f}/{b.mean():.4f}"
+                        rec[f"median_{tag}_true_pred"] = f"{np.median(a):.4f}/{np.median(b):.4f}"
+                        rec[f"p90_{tag}_true_pred"] = f"{np.quantile(a, 0.9):.4f}/{np.quantile(b, 0.9):.4f}"
+                        rec[f"log10_rmse_{tag}"] = float(np.sqrt(np.mean((np.log10(np.clip(a, 0, None) + floor) - np.log10(b + floor)) ** 2)))
+            jr = EMU_OUTPUTS.index("release_frac")
+            rt = np.vstack([a for a, *_ in pred_rows])[:, jr * N_YEARS:(jr + 1) * N_YEARS]
+            rp = np.vstack([b for _, b, _ in pred_rows])[:, jr * N_YEARS:(jr + 1) * N_YEARS]
+            for r in DESIGN_RATE_RUNS:
+                m = np.isclose(rate_te, r)
+                if m.sum() >= 5:
+                    rec[f"rmse_release_frac_y30_rate{r:g}"] = float(np.sqrt(np.mean((rp[m, 29] - rt[m, 29]) ** 2)))
         for o in EMU_OUTPUTS:
             if err[o]:
                 a = np.vstack(err[o])
@@ -736,7 +789,7 @@ def figures(grid, lime, lhs, cv_pred):
         savefig(fig, "fig_m2_fill_then_spill.png")
     if cv_pred:
         fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.2))
-        yt = np.vstack([a for a, _ in cv_pred]); yh = np.vstack([b for _, b in cv_pred])
+        yt = np.vstack([a for a, *_ in cv_pred]); yh = np.vstack([b for _, b, *_ in cv_pred])
         for ax, j, lab in zip(axes, [1, 2], ["sorbed share", "exported share"]):
             sl = slice(j * N_YEARS, (j + 1) * N_YEARS)
             ax.plot(yt[:, sl][:, [0, 9, 29]].ravel(), yh[:, sl][:, [0, 9, 29]].ravel(), "o", ms=2, color="black", alpha=0.4)
@@ -746,18 +799,27 @@ def figures(grid, lime, lhs, cv_pred):
         savefig(fig, "fig_m2_emulator_cv.png")
 
 
-def main(reuse=False):
+def main(reuse=False, design_only=False):
     """reuse=True rebuilds the emulator check, the figures and the headline numbers from the PHREEQC runs already
-    saved in data/derived (same numbers, minutes saved); a full run recomputes every column run."""
+    saved in data/derived (same numbers, minutes saved); design_only=True reruns only the design-rate runs and
+    reuses the scenario grid and the hypercube; a full run recomputes every column run."""
     t0 = time.time()
     cfg = load_config()
     _CONTROL_CACHE.clear()
     n_lhs = 24 if QUICK else 300
-    if reuse:
+    n_design = DESIGN_RATE_RUNS_QUICK if QUICK else DESIGN_RATE_RUNS
+    if reuse or design_only:
         grid, lime, low, lhs = (pd.read_csv(OUT / f) for f in ("model2_scenarios.csv", "model2_lime.csv",
                                                                 "model2_low_rainfall.csv", "model2_lhs_runs.csv"))
         failed = n_lhs - lhs.run.nunique()
         print(f"  reusing saved column runs ({lhs.run.nunique()} hypercube runs)")
+        if design_only:
+            extra, failed_extra = design_rate_runs(cfg, n_design)
+            extra.to_csv(OUT / "model2_design_rate_runs.csv", index=False)
+            print(f"  design-rate runs ({extra.run.nunique()} runs, {failed_extra} failed) done in {time.time() - t0:.0f} s")
+        else:
+            extra = pd.read_csv(OUT / "model2_design_rate_runs.csv")
+            failed_extra = sum(n_design.values()) - extra.run.nunique()
     else:
         grid, lime, low = scenario_grid(cfg)
         grid.to_csv(OUT / "model2_scenarios.csv", index=False)
@@ -767,7 +829,11 @@ def main(reuse=False):
         lhs, failed = lhs_design(cfg, n_lhs)
         lhs.to_csv(OUT / "model2_lhs_runs.csv", index=False)
         print(f"  hypercube ({n_lhs} runs, {failed} failed) done in {time.time() - t0:.0f} s")
-    cv, cv_pred = emulator_cv(lhs, folds=3 if QUICK else 5)
+        extra, failed_extra = design_rate_runs(cfg, n_design)
+        extra.to_csv(OUT / "model2_design_rate_runs.csv", index=False)
+        print(f"  design-rate runs ({extra.run.nunique()} runs, {failed_extra} failed) done in {time.time() - t0:.0f} s")
+    train = pd.concat([lhs, extra], ignore_index=True)          # the emulator is trained on both; hypercube statistics use lhs
+    cv, cv_pred = emulator_cv(train, folds=3 if QUICK else 5)
     cv.to_csv(OUT / "model2_emulator_cv.csv", index=False)
     figures(grid, lime, lhs, cv_pred)
 
@@ -782,10 +848,44 @@ def main(reuse=False):
     lhs30 = lhs[lhs.year == 30]
     chosen = cv[cv.chosen == 1].iloc[0]
     anion_c = g[(g.rate_t_ha == 40)].sort_values("year")
+    # The emulator against the direct central runs at the design rates (the check that exposed the damping at 100 t/ha)
+    emu = Emulator(train, smoothing=float(chosen.smoothing))
+    cen = dict(cec7=base["top"]["cec7"], bs=base["top"]["bs"], ph_lab=base["top"]["ph_lab"], rho_b=base["top"]["rho_b"],
+               theta=base["theta"], drain_mm=base["drain_mm"], k_per_yr=base["k_per_yr"], ph_order=base["ph_order"],
+               n_leach_frac=base["n_leach_frac"], n_kg_ha=50.0, sub_sb=base["sub"]["sb"], sub_slope=base["sub"]["slope"])
+    central = {}
+    for r in (1, 40, 100):
+        em = emu.predict({**{k: np.array([float(v)]) for k, v in cen.items()}, "rate_t_ha": np.array([float(r)])})
+        central[r] = {o: {y: [round(at(r, y, o), 4), round(float(em[o][0, y - 1]), 4)] for y in (10, 20, 30)}
+                      for o in ("nfz_share", "nfz_hco3_share", "export_share", "release_frac")}
+    rate_cv = lambda o, y, r, what: chosen.get(f"{what}_{o}_y{y}_rate{r:g}" + ("_true_pred" if what != "log10_rmse" else ""))  # noqa: E731
     res = {
         "runtime_s": round(time.time() - t0, 1),
         "max_abs_mass_balance_rel": float(np.nanmax(np.abs(grid.mass_balance_rel))),
         "lhs_runs": int(lhs.run.nunique()), "lhs_failed": int(failed),
+        "design_rate_runs": {f"{r:g}": int(extra[np.isclose(extra.rate_t_ha, r)].run.nunique()) for r in n_design},
+        "design_rate_runs_total": int(extra.run.nunique()), "design_rate_failed": int(failed_extra),
+        "training_runs": int(train.run.nunique()),
+        "max_abs_mass_balance_rel_design_rate_runs": float(np.nanmax(np.abs(extra.mass_balance_rel))),
+        # the error is relative to the cations added so far, so it is largest in year 1, when that sum is smallest
+        "max_abs_mass_balance_rel_y10_on": float(np.nanmax(np.abs(grid[grid.year >= 10].mass_balance_rel))),
+        "max_abs_mass_balance_rel_training_runs": float(np.nanmax(np.abs(train.mass_balance_rel))),
+        "max_abs_mass_balance_rel_training_runs_y10_on": float(np.nanmax(np.abs(train[train.year >= 10].mass_balance_rel))),
+        "median_abs_mass_balance_rel_training_runs": float(np.nanmedian(np.abs(train.mass_balance_rel))),
+        "mass_balance_rel_training_runs_worst_year": int(train.loc[train.mass_balance_rel.abs().idxmax(), "year"]),
+        "emulator_central_direct_vs_emulator": central,
+        "emulator_at_design_rate_y30": {f"{r:g}": {o: dict(
+            median_true_pred=rate_cv(o, 30, r, "median"), p90_true_pred=rate_cv(o, 30, r, "p90"), mean_true_pred=rate_cv(o, 30, r, "mean"),
+            error_factor=(round(float(10 ** rate_cv(o, 30, r, "log10_rmse")), 2) if rate_cv(o, 30, r, "log10_rmse") is not None else None))
+            for o in ("nfz_share", "nfz_hco3_share", "export_share")} for r in n_design},
+        "emulator_at_design_rate_y10": {f"{r:g}": {o: dict(
+            median_true_pred=rate_cv(o, 10, r, "median"), p90_true_pred=rate_cv(o, 10, r, "p90"),
+            error_factor=(round(float(10 ** rate_cv(o, 10, r, "log10_rmse")), 2) if rate_cv(o, 10, r, "log10_rmse") is not None else None))
+            for o in ("nfz_share",)} for r in n_design},
+        "emulator_rmse_release_frac_y30_at_design_rate": {f"{r:g}": (round(float(chosen.get(f"rmse_release_frac_y30_rate{r:g}")), 3)
+                                                          if chosen.get(f"rmse_release_frac_y30_rate{r:g}") is not None else None) for r in n_design},
+        "design_rate_nfz_share_y30_p10_p50_p90": {f"{r:g}": [round(float(x), 4) for x in np.nanpercentile(
+            extra[np.isclose(extra.rate_t_ha, r) & (extra.year == 30)].nfz_share, [10, 50, 90])] for r in n_design},
         "acid_capacity_top_eq_ha_central": round(cap_top, -2), "acid_capacity_sub_eq_ha_central": round(cap_sub, -2),
         "sorb_share_40t": {y: round(at(40, y, "sorb_share"), 3) for y in [1, 5, 10, 20, 30]},
         "export_share_40t": {y: round(at(40, y, "export_share"), 3) for y in [1, 5, 10, 20, 30]},
@@ -833,6 +933,10 @@ def main(reuse=False):
         "emulator_export_share_y30_error_factor": round(float(10 ** chosen.get("log10_rmse_export_share_y30", np.nan)), 2),
         "lhs_method_b_insitu_y30_p10_p50_p90": [round(float(x), 2) for x in np.nanpercentile(lhs30.method_b_insitu, [10, 50, 90])],
         "lhs_nfz_flux_over_balance_y30_p10_p50_p90": [round(float(x), 2) for x in np.nanpercentile(lhs30.nfz_flux_share / lhs30.nfz_share.clip(lower=1e-9), [10, 50, 90])],
+        # avoided acid export (D22): alkalinity past 60 cm above the cation charge past 20 cm, by more than 0.01 of the release
+        "lhs_share_runs_alk_past60_above_base_past20_y30": round(float((lhs30.export_share > lhs30.nfz_share + 0.01).mean()), 3),
+        "lhs_max_alk_past60_minus_base_past20_y30": round(float((lhs30.export_share - lhs30.nfz_share).max()), 3),
+        "lhs_share_runs_hco3_past60_above_hco3_past20_y30": round(float((lhs30.export_hco3_share > lhs30.nfz_hco3_share + 0.01).mean()), 3),
         **_monotone_check(lhs),
         "emulator_smoothing": float(chosen.smoothing),
         "emulator_rmse_export_share_y10": round(float(chosen.get("rmse_export_share_y10", np.nan)), 3),
@@ -844,7 +948,7 @@ def main(reuse=False):
         "lime_ph_gain_y1": round(float(lime.ph_top_lime.iloc[0] - lime.ph_top_ctrl.iloc[0]), 2),
         "low_rain_export_share_40t_y30": round(float(low[low.year == 30].export_share.iloc[0]), 3),
     }
-    if reuse:           # keep the runtime of the run that produced the column runs
+    if reuse or design_only:           # keep the runtime of the run that produced the column runs
         from common import load_results
         res["runtime_s"] = load_results().get("model2", {}).get("runtime_s", res["runtime_s"])
     update_results("model2", res, replace=True)
@@ -853,4 +957,4 @@ def main(reuse=False):
 
 if __name__ == "__main__":
     import sys
-    main(reuse="--reuse" in sys.argv)
+    main(reuse="--reuse" in sys.argv, design_only="--design-only" in sys.argv)

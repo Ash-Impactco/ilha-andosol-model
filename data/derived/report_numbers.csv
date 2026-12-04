@@ -1,296 +1,434 @@
 tag,file,selector,value,shown
-m1,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.1544088503105339, 0.2084508776919886, 0.3581021004668078]",15% / 21% / 36%
-m2,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3374549861550309, 0.4279481901289975, 0.6274688319074965]",34% / 43% / 63%
-m3,data/derived/results.json,"{""keys"": [""model2"", ""sorb_share_40t"", ""30""]}",0.993,99.3%
-m4,data/derived/results.json,"{""keys"": [""model2"", ""export_share_40t"", ""30""]}",0.006,0.6%
-m5,data/derived/results.json,"{""keys"": [""model2"", ""lhs_export_share_y30_p10_p50_p90""]}","[0.0, 0.007, 0.03]",0.0% / 0.7% / 3.0%
-m6,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0030064986917108]",0.0% / 0.0% / 0.3%
-m7,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 1}, ""cols"": [""P30""]}",-0.3443048279817308,-0.34
-m8,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30""]}",-1.3634641049223295,-1.36
-m9,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 1}, ""cols"": [""P90""]}",-0.1985407591183084,-0.20
-m10,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P90""]}",-0.5522982908741559,-0.55
-m11,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_y30"", ""0"", ""1""]}",0.951,0.95
-m12,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.010825119786136, 0.0187688250655916, 0.0562115322032108]",0.011 / 0.019 / 0.056
-m13,data/derived/results.json,"{""keys"": [""model1"", ""ti_contrast_p50_basaltic""]}",1.2,1.2
-m14,data/derived/model1_min_detectable_tau.csv,"{""filters"": {""parent"": ""basaltic"", ""rate_t_ha"": 100, ""cv"": 0.15, ""depth_m"": 0.1, ""post_add"": 1.0, ""n"": 30}, ""cols"": [""mdtau""]}",0.5,0.50
-m15,data/derived/results.json,"{""keys"": [""model1"", ""ti_contrast_p50_trachytic""]}",4.0,4.0
-m16,data/derived/model1_min_detectable_tau.csv,"{""filters"": {""parent"": ""trachytic"", ""rate_t_ha"": 40, ""cv"": 0.15, ""depth_m"": 0.1, ""post_add"": 1.0, ""n"": 30}, ""cols"": [""mdtau""]}",0.45,0.45
-m17,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""10""]}",0.012,1.2%
-m18,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""3""]}",0.06,0.06
-m19,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""10""]}",0.07,0.07
-m20,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""3""]}",1.0,1.00
-m21,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""3""]}",0.94,0.94
-m22,data/derived/results.json,"{""keys"": [""model3"", ""eta_river_used""]}",0.9899,0.99
-m23,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_p5_p30_p50_p95"", ""2""]}",0.839,0.839
-m24,data/derived/results.json,"{""keys"": [""model3"", ""eta_total_p5_p30_p50_p95"", ""0""]}",0.827,0.827
-m25,data/derived/results.json,"{""keys"": [""model3"", ""eta_total_p5_p30_p50_p95"", ""3""]}",0.834,0.834
-m26,data/derived/model4_first_measurements.csv,"{""table"": ""first five rows""}",null,table
-m27,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""0""]}",0.115,0.115
-m28,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""1""]}",0.049,0.049
-m29,data/derived/results.json,"{""keys"": [""lab"", ""batch_field_log10k_sd_prior_after"", ""0""]}",0.289,0.289
-m30,data/derived/results.json,"{""keys"": [""lab"", ""batch_field_log10k_sd_prior_after"", ""1""]}",0.258,0.258
-m31,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_field_log10k_sd_after_100t_n4""]}",0.136,0.136
-m32,data/derived/results.json,"{""keys"": [""model1"", ""appendix3_samples_per_treatment""]}",35,35
-m33,data/derived/model1_min_detectable_tau.csv,"{""filters"": {""parent"": ""trachytic"", ""rate_t_ha"": 80, ""cv"": 0.15, ""depth_m"": 0.1, ""post_add"": 1.0, ""n"": 30}, ""cols"": [""mdtau""]}",0.4,0.40
-m34,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m35,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0030064986917108]",0.0% / 0.0% / 0.3%
-m36,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 1}, ""cols"": [""P30""]}",-0.3443048279817308,-0.34
-m37,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 10}, ""cols"": [""P30""]}",-0.6414034947840337,-0.64
-m38,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30""]}",-1.3634641049223295,-1.36
-m39,data/derived/results.json,"{""keys"": [""model4"", ""n_mc""]}",10000,"10,000"
-m40,data/derived/results.json,"{""keys"": [""phase2"", ""rain_mm""]}","[1365, 1975, 2564]","1,365 / 1,975 / 2,564"
-m41,data/derived/results.json,"{""keys"": [""phase2"", ""drainage_mm""]}","[392, 1157, 1935]","392 / 1,157 / 1,935"
-m42,data/derived/results.json,"{""keys"": [""phase2"", ""cec7_range""]}","[8.7, 17.9, 43.1]",8.7 / 17.9 / 43.1
-m43,data/derived/results.json,"{""keys"": [""phase2"", ""ecec_range""]}","[6.7, 10.0, 16.7]",6.7 / 10.0 / 16.7
-m44,data/derived/results.json,"{""keys"": [""phase2"", ""q_eta15_all"", ""0""]}",0.269,0.27
-m45,data/derived/results.json,"{""keys"": [""phase2"", ""q_eta2_all"", ""0""]}",0.362,0.36
-m46,data/derived/results.json,"{""keys"": [""phase2"", ""na_k_share_of_charge""]}",0.18,0.18
-m47,data/derived/results.json,"{""keys"": [""model4"", ""potential_t_co2_ha_40t_p50""]}",15.01,15.0
-m48,data/derived/results.json,"{""keys"": [""model1"", ""app_cv""]}",0.15,0.15
-m49,data/derived/results.json,"{""keys"": [""model1"", ""fs_rel_err""]}",0.1,0.10
-m50,data/derived/model1_tracer_contrast.csv,"{""table"": ""all rows""}",null,table
-m51,data/derived/model1_min_detectable_tau.csv,"{""table"": ""cv 0.15, depth 0.1 m, post_add 1.0""}",null,table
-m52,data/derived/results.json,"{""keys"": [""model1"", ""appendix3_samples_per_treatment""]}",35,35
-m53,data/derived/results.json,"{""keys"": [""model1"", ""power_tau025_basaltic_40t_n30""]}",0.03,0.03
-m54,data/derived/results.json,"{""keys"": [""model1"", ""power_tau025_trachytic_40t_n30""]}",0.37,0.37
-m55,data/derived/results.json,"{""keys"": [""model1"", ""power_tau05_basaltic_100t_n30""]}",0.81,0.81
-m56,data/derived/results.json,"{""keys"": [""model1"", ""power_tau05_trachytic_100t_n30""]}",0.99,0.99
-m57,data/derived/results.json,"{""keys"": [""model1"", ""prior_power_share_ge80_basaltic""]}",0.0,0.00
-m58,data/derived/results.json,"{""keys"": [""model1"", ""prior_power_share_ge80_trachytic""]}",0.0,0.00
-m59,data/derived/results.json,"{""keys"": [""model1"", ""mdtau_100t_basaltic_range_sens""]}","[0.4, 0.65]",0.40 to 0.65
-m60,data/derived/results.json,"{""keys"": [""model1"", ""mdtau_100t_trachytic_range_sens""]}","[0.2, 0.35]",0.20 to 0.35
-m61,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""3""]}",0.001,0.1%
-m62,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""5""]}",0.003,0.3%
-m63,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""10""]}",0.012,1.2%
-m64,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock100"", ""10""]}",0.034,3.4%
-m65,data/derived/results.json,"{""keys"": [""trial_statistics"", ""n_sim""]}",400,400
-m66,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""1""]}",0.06,0.06
-m67,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""3""]}",0.06,0.06
-m68,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""5""]}",0.06,0.06
-m69,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""10""]}",0.07,0.07
-m70,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""1""]}",0.06,0.06
-m71,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""3""]}",0.06,0.06
-m72,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""5""]}",0.04,0.04
-m73,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""10""]}",0.04,0.04
-m74,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""1""]}",0.05,0.05
-m75,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""3""]}",0.05,0.05
-m76,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""5""]}",0.06,0.06
-m77,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""10""]}",0.07,0.07
-m78,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""1""]}",0.6,0.60
-m79,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""3""]}",1.0,1.00
-m80,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""5""]}",1.0,1.00
-m81,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""10""]}",1.0,1.00
-m82,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""1""]}",0.35,0.35
-m83,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""3""]}",0.94,0.94
-m84,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""5""]}",0.99,0.99
-m85,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""10""]}",1.0,1.00
-m86,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""1""]}",0.76,0.76
-m87,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""3""]}",0.97,0.97
-m88,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""5""]}",1.0,1.00
-m89,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""10""]}",1.0,1.00
-m90,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""planned_5x4_80m""}, ""cols"": [""area_needed_ha""]}",15.5,15.5
-m91,data/derived/results.json,"{""keys"": [""trial_statistics"", ""plots_fit_10ha_by_side"", ""80""]}",12,12
-m92,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""fits_10ha_4x3_80m""}, ""cols"": [""area_needed_ha""]}",9.3,9.3
-m93,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""small_plots_5x6_48m""}, ""cols"": [""area_needed_ha""]}",9.4,9.4
-m94,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""biochar_2x2_4blocks_48m""}, ""cols"": [""area_needed_ha""]}",5.0,5.0
-m95,data/derived/results.json,"{""keys"": [""trial_statistics"", ""wilcoxon_4_plots_max_power""]}",0.0,0.00
-m96,data/derived/results.json,"{""keys"": [""trial_statistics"", ""mixed_vs_plot_mean_same_decision""]}",0.9,90%
-m97,data/derived/stats_variance_components.csv,"{""filters"": {""layout"": ""planned_5x4_80m"", ""year"": 5, ""var_ratio"": 0.25}, ""cols"": [""true_between_plot_share""]}",0.2,0.20
-m98,data/derived/stats_variance_components.csv,"{""filters"": {""layout"": ""planned_5x4_80m"", ""year"": 5, ""var_ratio"": 0.25}, ""cols"": [""est_share_p10"", ""est_share_p90""]}","[0.0, 0.383]",0.00 to 0.38
-m99,data/derived/results.json,"{""keys"": [""model2"", ""release_frac_40t"", ""1""]}",0.032,3.2%
-m100,data/derived/results.json,"{""keys"": [""model2"", ""release_frac_40t"", ""10""]}",0.211,21.1%
-m101,data/derived/results.json,"{""keys"": [""model2"", ""release_frac_40t"", ""30""]}",0.379,37.9%
-m102,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_start""]}",5.08,5.08
-m103,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_40t"", ""10""]}",5.44,5.44
-m104,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_40t"", ""30""]}",5.72,5.72
-m105,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_ctrl_y30""]}",4.56,4.56
-m106,data/derived/results.json,"{""keys"": [""model2"", ""sorb_share_40t"", ""10""]}",0.999,99.9%
-m107,data/derived/results.json,"{""keys"": [""model2"", ""sorb_share_40t"", ""30""]}",0.993,99.3%
-m108,data/derived/results.json,"{""keys"": [""model2"", ""export_share_40t"", ""30""]}",0.006,0.6%
-m109,data/derived/results.json,"{""keys"": [""model2"", ""export_share_100t"", ""30""]}",0.005,0.5%
-m110,data/derived/results.json,"{""keys"": [""model2"", ""export_share_1t_y30""]}",0.015,1.5%
-m111,data/derived/results.json,"{""keys"": [""model2"", ""acid_capacity_top_eq_ha_central""]}",144000.0,"144,000"
-m112,data/derived/results.json,"{""keys"": [""model2"", ""acid_capacity_sub_eq_ha_central""]}",146200.0,"146,200"
-m113,data/derived/results.json,"{""keys"": [""model2"", ""release_40t_y1_eq_ha""]}",10800.0,"10,800"
-m114,data/derived/results.json,"{""keys"": [""model2"", ""lhs_sorb_share_y30_p10_p50_p90""]}","[0.968, 0.992, 0.999]",96.8% / 99.2% / 99.9%
-m115,data/derived/results.json,"{""keys"": [""model2"", ""lhs_export_share_y30_p10_p50_p90""]}","[0.0, 0.007, 0.03]",0.0% / 0.7% / 3.0%
-m116,data/derived/results.json,"{""keys"": [""model2"", ""low_rain_export_share_40t_y30""]}",0.002,0.2%
-m117,data/derived/results.json,"{""keys"": [""model2"", ""si_calcite_max""]}",-2.91,-2.91
-m118,data/derived/results.json,"{""keys"": [""model2"", ""marine_anion_flux_eq_ha_yr_control""]}",6020.0,"6,020"
-m119,data/derived/results.json,"{""keys"": [""model2"", ""method_b_insitu_40t"", ""1""]}",0.411,0.41
-m120,data/derived/results.json,"{""keys"": [""model2"", ""method_b_insitu_40t"", ""30""]}",0.935,0.94
-m121,data/derived/results.json,"{""keys"": [""model2"", ""method_b_lab_40t"", ""1""]}",0.814,0.81
-m122,data/derived/results.json,"{""keys"": [""model2"", ""method_b_lab_40t"", ""30""]}",0.999,1.00
-m123,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m124,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0030064986917108]",0.0% / 0.0% / 0.3%
-m125,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3634641049223295, -1.09901746444202, -0.5522982908741559]",-1.36 / -1.10 / -0.55
-m126,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m127,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m128,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.109197448069292, -0.5620865059381425]",-1.38 / -1.11 / -0.56
-m129,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m130,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0026554902827694]",0.0% / 0.0% / 0.3%
-m131,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3635712580829504, -1.100104355309212, -0.5532434632506704]",-1.36 / -1.10 / -0.55
-m132,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m133,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m134,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.109197448069292, -0.5615148016327886]",-1.38 / -1.11 / -0.56
-m135,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m136,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0030052521971328]",0.0% / 0.0% / 0.3%
-m137,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3635186080094004, -1.0991426217808762, -0.552367563138646]",-1.36 / -1.10 / -0.55
-m138,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m139,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m140,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3679085085330358, -1.1039708852921528, -0.556687347370794]",-1.37 / -1.10 / -0.56
-m141,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m142,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m143,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.109197448069292, -0.5620865059381425]",-1.38 / -1.11 / -0.56
-m144,data/derived/results.json,"{""keys"": [""model3"", ""eta_river_used""]}",0.9899,0.990
-m145,data/derived/results.json,"{""keys"": [""model3"", ""drainage_alk_meq_l"", ""40 t/ha, year 30 (Model 2)""]}",0.013,0.013
-m146,data/derived/results.json,"{""keys"": [""model3"", ""max_si_calcite_mix_model2_cases""]}",-1.34,-1.34
-m147,data/derived/results.json,"{""keys"": [""model3"", ""eta_river_by_case"", ""upper bound: all of year-1 release at 100 t/ha, 392 mm drainage""]}",0.3144,0.31
-m148,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_p5_p30_p50_p95"", ""0""]}",0.835,0.835
-m149,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_p5_p30_p50_p95"", ""3""]}",0.842,0.842
-m150,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_warmest_month_p50""]}",0.819,0.819
-m151,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_pco2_plus70_p50""]}",0.852,0.852
-m152,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m153,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
-m154,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0030064986917108]",0.0% / 0.0% / 0.3%
-m155,data/derived/results.json,"{""keys"": [""model4"", ""ns_share_40t_p50"", ""30""]}",0.992,99.2%
-m156,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0188930916788226, 0.0307324148571306, 0.0683795961877404]",0.019 / 0.031 / 0.068
-m157,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 3}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0545479992671259, 0.0821163365525638, 0.16594006225464]",0.055 / 0.082 / 0.166
-m158,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0870263904200928, 0.1243944851700292, 0.2368465728170762]",0.087 / 0.124 / 0.237
-m159,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.1544088503105339, 0.2084508776919886, 0.3581021004668078]",0.154 / 0.208 / 0.358
-m160,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3374549861550309, 0.4279481901289975, 0.6274688319074965]",0.337 / 0.428 / 0.627
-m161,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.000 / 0.000 / 0.000
-m162,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 3}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.000 / 0.000 / 0.000
-m163,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.000 / 0.000 / 0.000
-m164,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.000 / 0.000 / 0.000
-m165,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0154825731931307]",0.000 / 0.000 / 0.015
-m166,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[1.8765051730067091e-06, 3.1098140740750944e-06, 7.075158168779783e-06]",0.000 / 0.000 / 0.000
-m167,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 3}, ""cols"": [""P30"", ""P50"", ""P90""]}","[7.055666849054112e-06, 1.0312027822922743e-05, 2.075438840520104e-05]",0.000 / 0.000 / 0.000
-m168,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[4.988995809839298e-07, 1.7597836673229113e-05, 7.374875403791602e-05]",0.000 / 0.000 / 0.000
-m169,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0001081605939257, 0.0013501255938772]",0.000 / 0.000 / 0.001
-m170,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.010825119786136, 0.0187688250655916, 0.0562115322032108]",0.011 / 0.019 / 0.056
-m171,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.2574131741491459, 0.2999279671736713, 0.4047396795289225]",0.26 / 0.30 / 0.40
-m172,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 3}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.309071043155099, 0.3564981647675845, 0.4701895397988893]",0.31 / 0.36 / 0.47
-m173,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3578305857992755, 0.4120219527759165, 0.5440553829664838]",0.36 / 0.41 / 0.54
-m174,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.4615067187361585, 0.5513524804281802, 0.7492086414655933]",0.46 / 0.55 / 0.75
-m175,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.84 / 1.11 / 1.64
-m176,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.3443048279817308, -0.2999279671736713, -0.1985407591183084]",-0.34 / -0.30 / -0.20
-m177,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 3}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4025420834482394, -0.3564981647675845, -0.2457033554931197]",-0.40 / -0.36 / -0.25
-m178,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4660325528246608, -0.4120219527759165, -0.2806130570748406]",-0.47 / -0.41 / -0.28
-m179,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.6414034947840337, -0.5513524804281802, -0.3492263113708061]",-0.64 / -0.55 / -0.35
-m180,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3634641049223295, -1.09901746444202, -0.5522982908741559]",-1.36 / -1.10 / -0.55
-m181,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert_floor"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.3443048279817308, -0.2999279671736713, -0.1985407591183084]",-0.34 / -0.30 / -0.20
-m182,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert_floor"", ""year"": 3}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4025420834482394, -0.3564981647675845, -0.2457033554931197]",-0.40 / -0.36 / -0.25
-m183,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert_floor"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4660325528246608, -0.4120219527759165, -0.2806130570748406]",-0.47 / -0.41 / -0.28
-m184,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert_floor"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.6414034947840337, -0.5513524804281802, -0.3492263113708061]",-0.64 / -0.55 / -0.35
-m185,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert_floor"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.109197448069292, -0.5620865059381425]",-1.38 / -1.11 / -0.56
-m186,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-10.374250659976092, -9.935458100054834, -4.2525531689916]",-10.37 / -9.94 / -4.25
-m187,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert"", ""year"": 3}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-9.97102423631539, -9.342014517366948, -4.0539157317566366]",-9.97 / -9.34 / -4.05
-m188,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-9.60898697877299, -8.840385546713772, -3.8099601132359977]",-9.61 / -8.84 / -3.81
-m189,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-8.984328610319952, -8.318729026248977, -3.4967648674633054]",-8.98 / -8.32 / -3.50
-m190,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""cert"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-8.884661289954876, -8.212589836416313, -3.4562444195029083]",-8.88 / -8.21 / -3.46
-m191,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_haulage"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0739612884033823, 0.097834975016087, 0.1697829565283022]",0.074 / 0.098 / 0.170
-m192,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_spreading"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0550112369903284, 0.0697501328187482, 0.0995248269238124]",0.055 / 0.070 / 0.100
-m193,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_feedstock"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0603163289340715, 0.0995708643170383, 0.179452407765752]",0.060 / 0.100 / 0.179
-m194,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_monitoring"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.5652367651866925, 0.834524553608245, 1.3678359977584456]",0.565 / 0.835 / 1.368
-m195,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.840 / 1.109 / 1.642
-m196,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0154825731931307]",0.000 / 0.000 / 0.015
-m197,data/derived/results.json,"{""keys"": [""model4"", ""potential_t_co2_ha_40t_p50""]}",15.01,15.0
-m198,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.010825119786136, 0.0187688250655916, 0.0562115322032108]",0.011 / 0.019 / 0.056
-m199,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical_net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3507551817951249, -1.0835473926498214, -0.5357517663899786]",-1.35 / -1.08 / -0.54
-m200,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.84 / 1.11 / 1.64
-m201,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 1}, ""cols"": [""P30""]}",-0.3443048279817308,-0.34
-m202,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30""]}",-1.3634641049223295,-1.36
-m203,data/derived/model4_sobol_y30.csv,"{""table"": ""top 5 by total index""}",null,table
-m204,data/derived/model4_sobol_cert_y30.csv,"{""table"": ""top 3 by total index""}",null,table
-m205,data/derived/model4_sobol_physical_y10.csv,"{""table"": ""top 5 by total index""}",null,table
-m206,data/derived/results.json,"{""keys"": [""model4"", ""se_stored_40t_basaltic_p50_y30""]}",13.727,13.7
-m207,data/derived/results.json,"{""keys"": [""model4"", ""se_stored_40t_trachytic_p50_y30""]}",2.498,2.5
-m208,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_A_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.5853427073190233, 0.7288443139788081, 1.0]",0.59 / 0.73 / 1.00
-m209,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_A_net"", ""metric"": ""physical"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0005162367818477, 0.0009841705483801, 0.0034757683293037]",0.001 / 0.001 / 0.003
-m210,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_A_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.5712410241171333, 0.840925456517711, 1.3741075908970288]",0.57 / 0.84 / 1.37
-m211,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.106806891512086, -0.8402808781714701, -0.2931035998958703]",-1.11 / -0.84 / -0.29
-m212,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3374549861550309, 0.4279481901289975, 0.6274688319074965]",0.34 / 0.43 / 0.63
-m213,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""physical"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.010825119786136, 0.0187688250655916, 0.0562115322032108]",0.011 / 0.019 / 0.056
-m214,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.84 / 1.11 / 1.64
-m215,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3634641049223295, -1.09901746444202, -0.5522982908741559]",-1.36 / -1.10 / -0.55
-m216,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_A_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.2068200578018107, 0.2826329298881048, 0.4677460433416071]",0.21 / 0.28 / 0.47
-m217,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_A_net"", ""metric"": ""physical"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.017414085329243, 0.0304454943330253, 0.0983203263082544]",0.017 / 0.030 / 0.098
-m218,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_A_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[1.2517233694486831, 1.51881621147193, 2.0876721573356143]",1.25 / 1.52 / 2.09
-m219,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.7585519817007806, -1.488985943851545, -0.8904197908559477]",-1.76 / -1.49 / -0.89
-m220,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""cert_y30""]}",1,1
-m221,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""net_y30""]}",1,1
-m222,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""physical_y30""]}",6,6
-m223,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""tau_y10""]}",3,3
-m224,data/derived/model4_first_measurements.csv,"{""table"": ""all rows""}",null,table
-m225,data/derived/model4_voi.csv,"{""table"": ""four targets, all measurements""}",null,table
-m226,data/derived/results.json,"{""keys"": [""update"", ""real_observations""]}",0,0
-m227,data/derived/results.json,"{""keys"": [""update"", ""selftest_inputs_updated""]}",10,10
-m228,data/derived/results.json,"{""keys"": [""update"", ""selftest_median_width_ratio""]}",0.189,0.19
-m229,data/derived/results.json,"{""keys"": [""update"", ""selftest_truth_in_post90_share""]}",1.0,100%
-m230,data/derived/results.json,"{""keys"": [""update"", ""selftest_ess_stage2""]}",1618.0,"1,618"
-m231,data/derived/results.json,"{""keys"": [""update"", ""selftest_n""]}",10000,"10,000"
-m232,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_y30_prior_p30_p50_p90""]}","[-1.355, -1.087, -0.549]",-1.35 / -1.09 / -0.55
-m233,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_y30_post_p30_p50_p90""]}","[-1.39, -1.114, -0.572]",-1.39 / -1.11 / -0.57
-m234,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_y30_truth""]}",-1.1,-1.10
-m235,data/derived/lab_batch_design.csv,"{""filters"": {""design"": ""3 pH x 3 replicates""}, ""cols"": [""se_order_lab""]}",0.0196717819666127,0.020
-m236,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""0""]}",0.115,0.115
-m237,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""1""]}",0.049,0.049
-m238,data/derived/results.json,"{""keys"": [""lab"", ""column_retained_share_40_100_p50"", ""0""]}",1.0,100.0%
-m239,data/derived/results.json,"{""keys"": [""lab"", ""column_leached_share_40_100_p50"", ""0""]}",0.0,0.0%
-m240,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_release_frac_40_100_p50"", ""0""]}",0.0316,3.2%
-m241,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_release_frac_40_100_p50"", ""1""]}",0.0292,2.9%
-m242,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_d_bs_0_10cm_40_100_p50""]}","[0.075, 0.172]",0.075 and 0.172
-m243,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_d_ph_0_10cm_40_100_p50""]}","[0.127, 0.301]",0.13 and 0.30
-m244,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_n_for_power80_bs_40t""]}",3,3
-m245,data/derived/lab_mesocosm_power.csv,"{""table"": ""replicates 3, 4, 6, 8""}",null,table
-m246,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_n_sets""]}",25,25
-m247,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_max_abs_bias_order""]}",0.0035,0.004
-m248,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_max_abs_bias_log10k""]}",0.0035,0.004
-m249,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_order_plain_min_max""]}","[0.8, 0.88]",80% to 88%
-m250,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_log10k_plain_min_max""]}","[0.88, 0.96]",88% to 96%
-m251,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_dof""]}",6,6
-m252,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_widening""]}",1.248,1.25
-m253,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_order_widened_min_max""]}","[0.84, 1.0]",84% to 100%
-m254,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_log10k_widened_min_max"", ""0""]}",0.96,96%
-m255,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_sd_fitted_order_min_max""]}","[0.0186, 0.0207]",0.019 to 0.021
-m256,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_mean_se_order_min_max""]}","[0.0183, 0.021]",0.018 to 0.021
-m257,data/derived/rockchar_ledger_mc.csv,"{""table"": ""rates 40 and 100 t/ha""}",null,table
-m258,data/derived/rockchar_ledger_mc.csv,"{""filters"": {""scenario"": ""rock"", ""product_t_ha"": 100}, ""cols"": [""p_breakthrough_by_30""]}",0.7622,76%
-m259,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_export_share"", ""rock_100""]}",0.0048,0.5%
-m260,data/derived/results.json,"{""keys"": [""ledger_check"", ""runs_60_100t""]}",34,34
-m261,data/derived/results.json,"{""keys"": [""ledger_check"", ""release_frac_y30_60_100t_phreeqc_vs_ledger_p50"", ""1""]}",0.652,65%
-m262,data/derived/results.json,"{""keys"": [""ledger_check"", ""release_frac_y30_60_100t_phreeqc_vs_ledger_p50"", ""0""]}",0.321,32%
-m263,data/derived/results.json,"{""keys"": [""ledger_check"", ""p_breakthrough_y30_60_100t_f85_phreeqc_vs_ledger_release"", ""0""]}",0.118,12%
-m264,data/derived/results.json,"{""keys"": [""ledger_check"", ""p_breakthrough_y30_60_100t_f85_phreeqc_vs_ledger_release"", ""1""]}",0.529,53%
-m265,data/derived/results.json,"{""keys"": [""ledger_check"", ""export_share_y30_60_100t_ledger_f85_phreeqc_release_p50_p90""]}","[0.0, 0.0057]",0.0% / 0.6%
-m266,data/derived/results.json,"{""keys"": [""ledger_check"", ""export_share_y30_60_100t_phreeqc_p50_p90""]}","[0.0025, 0.026]",0.2% / 2.6%
-m267,data/derived/results.json,"{""keys"": [""ledger_check"", ""export_share_y30_60_100t_ledger_f85_ledger_release_p50_p90""]}","[0.0365, 0.4469]",3.6% / 44.7%
-m268,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""filters"": {""rates"": ""1-10 t/ha""}, ""cols"": [""release_frac_y30_phreeqc_p50""]}",0.752484150424533,75%
-m269,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""filters"": {""rates"": ""1-10 t/ha""}, ""cols"": [""release_frac_y30_ledger_p50""]}",0.6276204988043735,63%
-m270,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""filters"": {""rates"": ""1-10 t/ha""}, ""cols"": [""export_share_y30_phreeqc_p50""]}",0.0125627082566051,1.3%
-m271,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""table"": ""all rows""}",null,table
-m272,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rock_40""]}",0.379,0.38
-m273,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rock_lime_40""]}",0.31,0.31
-m274,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rock_biochar_40""]}",0.364,0.36
-m275,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rockchar_40""]}",0.41,0.41
-m276,data/derived/rockchar_phreeqc.csv,"{""table"": ""year 30, all scenarios""}",null,table
-m277,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_100yr"", ""10""]}",13.8,13.8
-m278,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_100yr"", ""90""]}",31.8,31.8
-m279,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_1000yr"", ""10""]}",2.6,2.6
-m280,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_1000yr"", ""90""]}",10.4,10.4
-m281,data/derived/results.json,"{""keys"": [""rockchar"", ""somba_bias_rock_biochar"", ""40""]}",0.032,3.2%
-m282,data/derived/results.json,"{""keys"": [""rockchar"", ""somba_bias_rock_biochar"", ""1""]}",1.26,126%
-m283,data/derived/results.json,"{""keys"": [""trial_statistics"", ""biochar_interaction_power_y10"", ""d_ph""]}",0.35,0.35
-m284,data/derived/results.json,"{""keys"": [""trial_statistics"", ""biochar_interaction_power_y10"", ""d_bs""]}",0.01,0.01
-m285,data/derived/results.json,"{""keys"": [""explorer"", ""scenarios""]}",54,54
-m286,data/derived/results.json,"{""keys"": [""explorer"", ""grid_points""]}",1215,"1,215"
-m287,data/derived/results.json,"{""keys"": [""explorer"", ""grid_out_of_range_share""]}",0.068,6.8%
-m288,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_y30"", ""0"", ""1""]}",0.951,0.95
-m289,data/derived/rockchar_ledger_sobol.csv,"{""table"": ""largest total index""}",null,table
-m290,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top3_cert_y30"", ""0"", ""1""]}",0.936,0.94
-m291,data/derived/results.json,"{""keys"": [""model2"", ""emulator_export_share_y30_corr""]}",0.24,0.24
-m292,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel""]}",0.02286230038681095,0.023
-m293,data/derived/results.json,"{""keys"": [""rockchar"", ""max_mass_balance_rel""]}",0.0029,0.0029
-m294,data/derived/results.json,"{""keys"": [""model4"", ""emulator_check_y30_abs_err_release_frac_max""]}",0.053,0.053
-m295,data/derived/results.json,"{""keys"": [""model4"", ""emulator_check_y30_export_share_phreeqc_vs_emulator_mean""]}","[0.0021, 0.0026]",0.0021 / 0.0026
+m1,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_first_positive_year"", ""100t_B_insitu_net"", ""P90""]}",14,14
+m2,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_share_of_draws_positive_y30"", ""100t_B_insitu_net""]}",0.355,36%
+m3,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.1600715665723601, 0.2091061592370293, 0.3474188430112578]",16% / 21% / 35%
+m4,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3415740426164417, 0.4203251499311043, 0.6242553851100531]",34% / 42% / 62%
+m5,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""nfz_share"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0234456612940296, 0.0382552647810327, 0.1321090546130414]",2.3% / 3.8% / 13.2%
+m6,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""exp_share"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0018759357007921, 0.0038248567802108, 0.0179175198822269]",0.19% / 0.38% / 1.79%
+m7,data/derived/results.json,"{""keys"": [""model4"", ""nfz_hco3_part_of_flux_p30_p50_p90_y30"", ""40t""]}","[0.4, 0.48, 0.68]",0.40 / 0.48 / 0.68
+m8,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1245096018192404, -0.8296739284389081, -0.0914986521658689]",-1.12 / -0.83 / -0.09
+m9,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.215886962037121, -0.9340921199758024, -0.3301848763255007]",-1.22 / -0.93 / -0.33
+m10,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3277137025915835, -1.0598485473196608, -0.5140517164176349]",-1.33 / -1.06 / -0.51
+m11,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_share_of_draws_positive_y30"", ""40t_column_hco3""]}",0.038,4%
+m12,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_share_of_draws_positive_y30"", ""40t_A_net""]}",0.084,8%
+m13,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""share_positive""]}",0.0025,0.2%
+m14,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.84 / 1.11 / 1.64
+m15,data/derived/results.json,"{""keys"": [""model1"", ""ti_contrast_p50_basaltic""]}",1.2,1.2
+m16,data/derived/model1_min_detectable_tau.csv,"{""filters"": {""parent"": ""basaltic"", ""rate_t_ha"": 100, ""cv"": 0.15, ""depth_m"": 0.1, ""post_add"": 1.0, ""n"": 30}, ""cols"": [""mdtau""]}",0.5,0.50
+m17,data/derived/results.json,"{""keys"": [""model1"", ""ti_contrast_p50_trachytic""]}",4.0,4.0
+m18,data/derived/model1_min_detectable_tau.csv,"{""filters"": {""parent"": ""trachytic"", ""rate_t_ha"": 40, ""cv"": 0.15, ""depth_m"": 0.1, ""post_add"": 1.0, ""n"": 30}, ""cols"": [""mdtau""]}",0.45,0.45
+m19,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""10""]}",0.012,1.2%
+m20,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""3""]}",0.06,0.06
+m21,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""10""]}",0.07,0.07
+m22,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""3""]}",1.0,1.00
+m23,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""3""]}",0.94,0.94
+m24,data/derived/results.json,"{""keys"": [""model4"", ""cert_nfz_share_of_draws_penalised_to_zero_y30"", ""40t""]}",0.9998,99.98%
+m25,data/derived/results.json,"{""keys"": [""model4"", ""cert_nfz_share_of_draws_penalised_to_zero_y30"", ""100t""]}",0.9616,96%
+m26,data/derived/results.json,"{""keys"": [""model3"", ""eta_river_used""]}",0.9899,0.99
+m27,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_p5_p30_p50_p95"", ""2""]}",0.839,0.839
+m28,data/derived/results.json,"{""keys"": [""model3"", ""eta_total_p5_p30_p50_p95"", ""0""]}",0.827,0.827
+m29,data/derived/results.json,"{""keys"": [""model3"", ""eta_total_p5_p30_p50_p95"", ""3""]}",0.834,0.834
+m30,data/derived/model4_first_measurements.csv,"{""table"": ""first five rows""}",null,table
+m31,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""0""]}",0.115,0.115
+m32,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""1""]}",0.049,0.049
+m33,data/derived/results.json,"{""keys"": [""lab"", ""batch_field_log10k_sd_prior_after"", ""0""]}",0.289,0.289
+m34,data/derived/results.json,"{""keys"": [""lab"", ""batch_field_log10k_sd_prior_after"", ""1""]}",0.258,0.258
+m35,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_field_log10k_sd_after_100t_n4""]}",0.136,0.136
+m36,data/derived/results.json,"{""keys"": [""model1"", ""appendix3_samples_per_treatment""]}",35,35
+m37,data/derived/model1_min_detectable_tau.csv,"{""filters"": {""parent"": ""trachytic"", ""rate_t_ha"": 80, ""cv"": 0.15, ""depth_m"": 0.1, ""post_add"": 1.0, ""n"": 30}, ""cols"": [""mdtau""]}",0.4,0.40
+m38,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0014316555575462, 0.0029031394909443, 0.0180067015318641]",0.1% / 0.3% / 1.8%
+m39,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0184667325935656, 0.0329575307796251, 0.1261669336396859]",1.8% / 3.3% / 12.6%
+m40,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0093853077170357, 0.0170391382035445, 0.0758824437815872]",0.9% / 1.7% / 7.6%
+m41,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0018270262501679, 0.0037259659224712, 0.0174463079617627]",0.18% / 0.37% / 1.74%
+m42,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 1}, ""cols"": [""P30""]}",-0.3442848916783416,-0.34
+m43,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 10}, ""cols"": [""P30""]}",-0.6201473046904272,-0.62
+m44,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30""]}",-1.1245096018192404,-1.12
+m45,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30""]}",-1.3277137025915835,-1.33
+m46,data/derived/results.json,"{""keys"": [""model2"", ""training_runs""]}",660,660
+m47,data/derived/results.json,"{""keys"": [""model4"", ""n_mc""]}",10000,"10,000"
+m48,data/derived/results.json,"{""keys"": [""phase2"", ""rain_mm""]}","[1365, 1975, 2564]","1,365 / 1,975 / 2,564"
+m49,data/derived/results.json,"{""keys"": [""phase2"", ""drainage_mm""]}","[392, 1157, 1935]","392 / 1,157 / 1,935"
+m50,data/derived/results.json,"{""keys"": [""phase2"", ""cec7_range""]}","[8.7, 17.9, 43.1]",8.7 / 17.9 / 43.1
+m51,data/derived/results.json,"{""keys"": [""phase2"", ""ecec_range""]}","[6.7, 10.0, 16.7]",6.7 / 10.0 / 16.7
+m52,data/derived/results.json,"{""keys"": [""phase2"", ""q_eta15_all"", ""0""]}",0.269,0.27
+m53,data/derived/results.json,"{""keys"": [""phase2"", ""q_eta2_all"", ""0""]}",0.362,0.36
+m54,data/derived/results.json,"{""keys"": [""phase2"", ""na_k_share_of_charge""]}",0.18,0.18
+m55,data/derived/results.json,"{""keys"": [""model4"", ""potential_t_co2_ha_40t_p50""]}",15.01,15.0
+m56,data/derived/results.json,"{""keys"": [""model1"", ""app_cv""]}",0.15,0.15
+m57,data/derived/results.json,"{""keys"": [""model1"", ""fs_rel_err""]}",0.1,0.10
+m58,data/derived/model1_tracer_contrast.csv,"{""table"": ""all rows""}",null,table
+m59,data/derived/model1_min_detectable_tau.csv,"{""table"": ""cv 0.15, depth 0.1 m, post_add 1.0""}",null,table
+m60,data/derived/results.json,"{""keys"": [""model1"", ""appendix3_samples_per_treatment""]}",35,35
+m61,data/derived/results.json,"{""keys"": [""model1"", ""power_tau025_basaltic_40t_n30""]}",0.03,0.03
+m62,data/derived/results.json,"{""keys"": [""model1"", ""power_tau025_trachytic_40t_n30""]}",0.37,0.37
+m63,data/derived/results.json,"{""keys"": [""model1"", ""power_tau05_basaltic_100t_n30""]}",0.81,0.81
+m64,data/derived/results.json,"{""keys"": [""model1"", ""power_tau05_trachytic_100t_n30""]}",0.99,0.99
+m65,data/derived/results.json,"{""keys"": [""model1"", ""prior_power_share_ge80_basaltic""]}",0.0,0.00
+m66,data/derived/results.json,"{""keys"": [""model1"", ""prior_power_share_ge80_trachytic""]}",0.0,0.00
+m67,data/derived/results.json,"{""keys"": [""model1"", ""mdtau_100t_basaltic_range_sens""]}","[0.4, 0.65]",0.40 to 0.65
+m68,data/derived/results.json,"{""keys"": [""model1"", ""mdtau_100t_trachytic_range_sens""]}","[0.2, 0.35]",0.20 to 0.35
+m69,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""3""]}",0.001,0.1%
+m70,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""5""]}",0.003,0.3%
+m71,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock40"", ""10""]}",0.012,1.2%
+m72,data/derived/results.json,"{""keys"": [""trial_statistics"", ""visible_dissolution_0_10cm_rock100"", ""10""]}",0.034,3.4%
+m73,data/derived/results.json,"{""keys"": [""model4"", ""se_stored_nfz_40t_basaltic_p50_y30""]}",15.8636,15.9
+m74,data/derived/results.json,"{""keys"": [""model4"", ""se_stored_nfz_40t_trachytic_p50_y30""]}",7.4526,7.5
+m75,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0851636795630289, 0.1719407300769115, 0.8330273930419363]",0.09 / 0.17 / 0.83
+m76,data/derived/results.json,"{""keys"": [""trial_statistics"", ""n_sim""]}",400,400
+m77,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""1""]}",0.06,0.06
+m78,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""3""]}",0.06,0.06
+m79,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""5""]}",0.06,0.06
+m80,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock40"", ""10""]}",0.07,0.07
+m81,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""1""]}",0.06,0.06
+m82,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""3""]}",0.06,0.06
+m83,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""5""]}",0.04,0.04
+m84,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_planned_rock100"", ""10""]}",0.04,0.04
+m85,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""1""]}",0.05,0.05
+m86,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""3""]}",0.05,0.05
+m87,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""5""]}",0.06,0.06
+m88,data/derived/results.json,"{""keys"": [""trial_statistics"", ""protocol_ttest_power_small_plots_rock40"", ""10""]}",0.07,0.07
+m89,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""1""]}",0.6,0.60
+m90,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""3""]}",1.0,1.00
+m91,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""5""]}",1.0,1.00
+m92,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_bs_power_planned_rock40"", ""10""]}",1.0,1.00
+m93,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""1""]}",0.35,0.35
+m94,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""3""]}",0.94,0.94
+m95,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""5""]}",0.99,0.99
+m96,data/derived/results.json,"{""keys"": [""trial_statistics"", ""holm_ph_power_planned_rock40"", ""10""]}",1.0,1.00
+m97,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""1""]}",0.76,0.76
+m98,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""3""]}",0.97,0.97
+m99,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""5""]}",1.0,1.00
+m100,data/derived/results.json,"{""keys"": [""trial_statistics"", ""manova_power_planned"", ""10""]}",1.0,1.00
+m101,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""planned_5x4_80m""}, ""cols"": [""area_needed_ha""]}",15.5,15.5
+m102,data/derived/results.json,"{""keys"": [""trial_statistics"", ""plots_fit_10ha_by_side"", ""80""]}",12,12
+m103,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""fits_10ha_4x3_80m""}, ""cols"": [""area_needed_ha""]}",9.3,9.3
+m104,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""small_plots_5x6_48m""}, ""cols"": [""area_needed_ha""]}",9.4,9.4
+m105,data/derived/stats_feasibility.csv,"{""filters"": {""layout"": ""biochar_2x2_4blocks_48m""}, ""cols"": [""area_needed_ha""]}",5.0,5.0
+m106,data/derived/results.json,"{""keys"": [""trial_statistics"", ""wilcoxon_4_plots_max_power""]}",0.0,0.00
+m107,data/derived/results.json,"{""keys"": [""trial_statistics"", ""mixed_vs_plot_mean_same_decision""]}",0.9,90%
+m108,data/derived/stats_variance_components.csv,"{""filters"": {""layout"": ""planned_5x4_80m"", ""year"": 5, ""var_ratio"": 0.25}, ""cols"": [""true_between_plot_share""]}",0.2,0.20
+m109,data/derived/stats_variance_components.csv,"{""filters"": {""layout"": ""planned_5x4_80m"", ""year"": 5, ""var_ratio"": 0.25}, ""cols"": [""est_share_p10"", ""est_share_p90""]}","[0.0, 0.383]",0.00 to 0.38
+m110,data/derived/results.json,"{""keys"": [""model2"", ""release_frac_40t"", ""1""]}",0.032,3.2%
+m111,data/derived/results.json,"{""keys"": [""model2"", ""release_frac_40t"", ""10""]}",0.211,21.1%
+m112,data/derived/results.json,"{""keys"": [""model2"", ""release_frac_40t"", ""30""]}",0.379,37.9%
+m113,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_start""]}",5.08,5.08
+m114,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_40t"", ""10""]}",5.44,5.44
+m115,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_40t"", ""30""]}",5.72,5.72
+m116,data/derived/results.json,"{""keys"": [""model2"", ""ph_top_insitu_ctrl_y30""]}",4.56,4.56
+m117,data/derived/results.json,"{""keys"": [""model2"", ""sorb_share_40t"", ""10""]}",0.999,99.9%
+m118,data/derived/results.json,"{""keys"": [""model2"", ""sorb_share_40t"", ""30""]}",0.993,99.3%
+m119,data/derived/results.json,"{""keys"": [""model2"", ""export_share_40t"", ""30""]}",0.006,0.6%
+m120,data/derived/results.json,"{""keys"": [""model2"", ""export_share_100t"", ""30""]}",0.005,0.5%
+m121,data/derived/results.json,"{""keys"": [""model2"", ""export_share_1t_y30""]}",0.015,1.5%
+m122,data/derived/results.json,"{""keys"": [""model2"", ""nfz_share_40t"", ""10""]}",0.004,0.4%
+m123,data/derived/results.json,"{""keys"": [""model2"", ""nfz_share_40t"", ""30""]}",0.043,4.3%
+m124,data/derived/results.json,"{""keys"": [""model2"", ""nfz_share_100t"", ""30""]}",0.225,22.5%
+m125,data/derived/results.json,"{""keys"": [""model2"", ""lhs_nfz_share_y30_p10_p50_p90""]}","[0.007, 0.023, 0.125]",0.7% / 2.3% / 12.5%
+m126,data/derived/results.json,"{""keys"": [""model2"", ""nfz_hco3_part_of_flux_y30"", ""40""]}",0.4,0.40
+m127,data/derived/results.json,"{""keys"": [""model2"", ""nfz_hco3_part_of_flux_y30"", ""100""]}",0.89,0.89
+m128,data/derived/results.json,"{""keys"": [""model2"", ""lhs_nfz_hco3_part_y30_p10_p50_p90""]}","[0.09, 0.38, 0.85]",0.09 / 0.38 / 0.85
+m129,data/derived/results.json,"{""keys"": [""model2"", ""nfz_flux_vs_balance_max_abs_diff""]}",0.038,0.038
+m130,data/derived/results.json,"{""keys"": [""model2"", ""acid_capacity_top_eq_ha_central""]}",144000.0,"144,000"
+m131,data/derived/results.json,"{""keys"": [""model2"", ""acid_capacity_sub_eq_ha_central""]}",146200.0,"146,200"
+m132,data/derived/results.json,"{""keys"": [""model2"", ""release_40t_y1_eq_ha""]}",10800.0,"10,800"
+m133,data/derived/results.json,"{""keys"": [""model2"", ""lhs_sorb_share_y30_p10_p50_p90""]}","[0.968, 0.992, 0.999]",96.8% / 99.2% / 99.9%
+m134,data/derived/results.json,"{""keys"": [""model2"", ""lhs_export_share_y30_p10_p50_p90""]}","[0.0, 0.007, 0.03]",0.0% / 0.7% / 3.0%
+m135,data/derived/results.json,"{""keys"": [""model2"", ""low_rain_export_share_40t_y30""]}",0.002,0.2%
+m136,data/derived/results.json,"{""keys"": [""model2"", ""si_calcite_max""]}",-2.91,-2.91
+m137,data/derived/results.json,"{""keys"": [""model2"", ""marine_anion_flux_eq_ha_yr_control""]}",6020.0,"6,020"
+m138,data/derived/results.json,"{""keys"": [""model2"", ""method_b_insitu_40t"", ""1""]}",0.411,0.41
+m139,data/derived/results.json,"{""keys"": [""model2"", ""method_b_insitu_40t"", ""30""]}",0.935,0.94
+m140,data/derived/results.json,"{""keys"": [""model2"", ""method_b_lab_40t"", ""1""]}",0.814,0.81
+m141,data/derived/results.json,"{""keys"": [""model2"", ""method_b_lab_40t"", ""30""]}",0.999,1.00
+m142,data/derived/results.json,"{""keys"": [""model4"", ""share_draws_ph_slurry_at_or_below_5p2"", ""control_y10""]}",0.64,64%
+m143,data/derived/results.json,"{""keys"": [""model4"", ""share_draws_ph_slurry_at_or_below_5p2"", ""control_y30""]}",0.913,91%
+m144,data/derived/results.json,"{""keys"": [""model4"", ""share_draws_ph_slurry_at_or_below_5p2"", ""treated_40t_y10""]}",0.019,2%
+m145,data/derived/results.json,"{""keys"": [""model4"", ""share_draws_ph_slurry_at_or_below_5p2"", ""treated_40t_y30""]}",0.004,0.4%
+m146,data/derived/results.json,"{""keys"": [""model4"", ""method_b_insitu_40t_p30_p50_p90"", ""1"", ""1""]}",0.5136,0.51
+m147,data/derived/results.json,"{""keys"": [""model4"", ""method_b_insitu_40t_p30_p50_p90"", ""10"", ""1""]}",0.8522,0.85
+m148,data/derived/results.json,"{""keys"": [""model4"", ""method_b_insitu_40t_p30_p50_p90"", ""30"", ""1""]}",0.9521,0.95
+m149,data/derived/results.json,"{""keys"": [""model4"", ""nfz_hco3_part_of_flux_p30_p50_p90_y30"", ""40t""]}","[0.4, 0.48, 0.68]",0.40 / 0.48 / 0.68
+m150,data/derived/results.json,"{""keys"": [""model2"", ""lhs_share_runs_alk_past60_above_base_past20_y30""]}",0.057,5.7%
+m151,data/derived/results.json,"{""keys"": [""model2"", ""lhs_max_alk_past60_minus_base_past20_y30""]}",0.034,0.034
+m152,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0022346501687274, 0.0038901887323786, 0.0191100941770081]",0.2% / 0.4% / 1.9%
+m153,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0228217045260032, 0.0371960621129299, 0.1281249227600218]",2.3% / 3.7% / 12.8%
+m154,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0018270262501679, 0.0037259659224712, 0.0174463079617627]",0.18% / 0.37% / 1.74%
+m155,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.105902618817477, -0.8111585851032425, -0.0781883350662982]",-1.11 / -0.81 / -0.08
+m156,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3277137025915835, -1.0598485473196608, -0.5140517164176349]",-1.33 / -1.06 / -0.51
+m157,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0014316555575462, 0.0029031394909443, 0.0180067015318641]",0.1% / 0.3% / 1.8%
+m158,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0184667325935656, 0.0329575307796251, 0.1261669336396859]",1.8% / 3.3% / 12.6%
+m159,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0014948235969326, 0.0031237957955653, 0.0163432680169768]",0.15% / 0.31% / 1.63%
+m160,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1245096018192404, -0.8296739284389081, -0.0914986521658689]",-1.12 / -0.83 / -0.09
+m161,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.329818383190969, -1.061746786418551, -0.5162580118558222]",-1.33 / -1.06 / -0.52
+m162,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0020741766284047, 0.0037827650288507, 0.0190759532757977]",0.2% / 0.4% / 1.9%
+m163,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.022476565474422, 0.0369872192519142, 0.1281120846530329]",2.2% / 3.7% / 12.8%
+m164,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0017793085544256, 0.0036306797051427, 0.0172779828206584]",0.18% / 0.36% / 1.73%
+m165,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1088155577975638, -0.8121765479366497, -0.0784120631563364]",-1.11 / -0.81 / -0.08
+m166,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3277162283924413, -1.0598804458386062, -0.5140594012097602]",-1.33 / -1.06 / -0.51
+m167,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0009232675394957, 0.0017124799655167, 0.0099850034999734]",0.1% / 0.2% / 1.0%
+m168,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0093853077170357, 0.0170391382035445, 0.0758824437815872]",0.9% / 1.7% / 7.6%
+m169,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.000765857511005, 0.0014390829841415, 0.0070295939676697]",0.08% / 0.14% / 0.70%
+m170,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.215886962037121, -0.9340921199758024, -0.3301848763255007]",-1.22 / -0.93 / -0.33
+m171,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.353740058305365, -1.089006156874482, -0.5395006648995989]",-1.35 / -1.09 / -0.54
+m172,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0090625163808956]",0.0% / 0.0% / 0.9%
+m173,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0163579914995458, 0.120100086006104]",0.0% / 1.6% / 12.0%
+m174,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0088794161708772]",0.00% / 0.00% / 0.89%
+m175,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1875326096441066, -0.8921955552497439, -0.1496974082268346]",-1.19 / -0.89 / -0.15
+m176,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_lab_gross"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3511486735878264, -1.0852776537139257, -0.5380328788111616]",-1.35 / -1.09 / -0.54
+m177,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
+m178,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0423124581292019]",0.0% / 0.0% / 4.2%
+m179,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.00% / 0.00% / 0.00%
+m180,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3238428734167744, -1.044375780572144, -0.4592222230816871]",-1.32 / -1.04 / -0.46
+m181,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_gross"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.371932332551005, -1.1063582622137562, -0.5580551755469918]",-1.37 / -1.11 / -0.56
+m182,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
+m183,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
+m184,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.00% / 0.00% / 0.00%
+m185,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.1090488150334727, -0.5615148016327886]",-1.38 / -1.11 / -0.56
+m186,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_absolute"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.109197448069292, -0.5620865059381425]",-1.38 / -1.11 / -0.56
+m187,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
+m188,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.0% / 0.0% / 0.0%
+m189,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0]",0.00% / 0.00% / 0.00%
+m190,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3750929113508703, -1.1087834218814685, -0.5615148016327886]",-1.38 / -1.11 / -0.56
+m191,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_C"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.109197448069292, -0.5620865059381425]",-1.38 / -1.11 / -0.56
+m192,data/derived/results.json,"{""keys"": [""model3"", ""eta_river_used""]}",0.9899,0.990
+m193,data/derived/results.json,"{""keys"": [""model3"", ""drainage_alk_meq_l"", ""40 t/ha, year 30 (Model 2)""]}",0.013,0.013
+m194,data/derived/results.json,"{""keys"": [""model3"", ""max_si_calcite_mix_model2_cases""]}",-1.34,-1.34
+m195,data/derived/results.json,"{""keys"": [""model3"", ""eta_river_by_case"", ""upper bound: all of year-1 release at 100 t/ha, 392 mm drainage""]}",0.3144,0.31
+m196,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_p5_p30_p50_p95"", ""0""]}",0.835,0.835
+m197,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_p5_p30_p50_p95"", ""3""]}",0.842,0.842
+m198,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_warmest_month_p50""]}",0.819,0.819
+m199,data/derived/results.json,"{""keys"": [""model3"", ""eta_ocean_pco2_plus70_p50""]}",0.852,0.852
+m200,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac_nfz"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[6.1033861685728647e-05, 7.580601700866074e-05, 0.0001314923404917]",0.01% / 0.01% / 0.01%
+m201,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0014316555575462, 0.0029031394909443, 0.0180067015318641]",0.1% / 0.3% / 1.8%
+m202,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0184667325935656, 0.0329575307796251, 0.1261669336396859]",1.8% / 3.3% / 12.6%
+m203,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""credit_frac_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0093853077170357, 0.0170391382035445, 0.0758824437815872]",0.9% / 1.7% / 7.6%
+m204,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""credit_frac"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0018270262501679, 0.0037259659224712, 0.0174463079617627]",0.18% / 0.37% / 1.74%
+m205,data/derived/model4_summary.csv,"{""table"": ""one minus exp_share, P50, year 30, 40 t/ha""}",null,table
+m206,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0199607907658965, 0.0307905249680679, 0.0680525623874192]",0.020 / 0.031 / 0.068
+m207,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.09282744991201, 0.1272168592296975, 0.2285055212480324]",0.093 / 0.127 / 0.229
+m208,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.1600715665723601, 0.2091061592370293, 0.3474188430112578]",0.160 / 0.209 / 0.347
+m209,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.2610094417579359, 0.3275613754853553, 0.5091213925042369]",0.261 / 0.328 / 0.509
+m210,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3415740426164417, 0.4203251499311043, 0.6242553851100531]",0.342 / 0.420 / 0.624
+m211,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""nfz_share"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0001285534828083, 0.0001519861691999, 0.0002270189652737]",0.0001 / 0.0002 / 0.0002
+m212,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""nfz_share"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0004509266073279, 0.0007653908089508, 0.0034650113217627]",0.0005 / 0.0008 / 0.0035
+m213,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""nfz_share"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0022945279836875, 0.0040021764393193, 0.0195664563538844]",0.0023 / 0.0040 / 0.0196
+m214,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""nfz_share"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.01073912637843, 0.0181768244364831, 0.0749638845417994]",0.0107 / 0.0182 / 0.0750
+m215,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""nfz_share"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0234456612940296, 0.0382552647810327, 0.1321090546130414]",0.0234 / 0.0383 / 0.1321
+m216,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[1.848696376845646e-05, 2.8604973146379973e-05, 7.749068492318932e-05]",0.000 / 0.000 / 0.000
+m217,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0003144736973344, 0.0006997993336574, 0.0064097063260505]",0.000 / 0.001 / 0.006
+m218,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0032759267440646, 0.0073663344537033, 0.0620101751703691]",0.003 / 0.007 / 0.062
+m219,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0280240450041167, 0.0604544457682639, 0.3803987829868226]",0.028 / 0.060 / 0.380
+m220,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0851636795630289, 0.1719407300769115, 0.8330273930419363]",0.085 / 0.172 / 0.833
+m221,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""stored_nfz"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[4.634448326314243e-07, 1.900142832260608e-06, 1.4746969831799154e-05]",0.000 / 0.000 / 0.000
+m222,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""stored_nfz"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0002241166037486, 0.0004717753484766, 0.0036134185666509]",0.000 / 0.000 / 0.004
+m223,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""stored_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0020755579304992, 0.0042507145001963, 0.0344459076067994]",0.002 / 0.004 / 0.034
+m224,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""stored_nfz"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0153503207273348, 0.0315026063574101, 0.2229028762524759]",0.015 / 0.032 / 0.223
+m225,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0422894951822149, 0.0870407905576674, 0.506734676950555]",0.042 / 0.087 / 0.507
+m226,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[1.958962707358211e-06, 3.0493889109233445e-06, 6.961151309375248e-06]",0.000 / 0.000 / 0.000
+m227,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[1.285689645658676e-06, 1.0231469069607194e-05, 4.966340520646624e-05]",0.000 / 0.000 / 0.000
+m228,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0, 0.0, 0.0019636273391478]",0.000 / 0.000 / 0.002
+m229,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.000727254082326, 0.0027163838727222, 0.0219620770680259]",0.001 / 0.003 / 0.022
+m230,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0085204467545251, 0.0183996743102342, 0.1107318504330248]",0.009 / 0.018 / 0.111
+m231,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.2574131741491459, 0.2999279671736713, 0.4047396795289225]",0.26 / 0.30 / 0.40
+m232,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3578305857992755, 0.4120219527759165, 0.5440553829664838]",0.36 / 0.41 / 0.54
+m233,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.4615067187361585, 0.5513524804281802, 0.7492086414655933]",0.46 / 0.55 / 0.75
+m234,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.6515603673306992, 0.8312451154214684, 1.1885794973012735]",0.65 / 0.83 / 1.19
+m235,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.84 / 1.11 / 1.64
+m236,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.3442848916783416, -0.2998943501652787, -0.1984744418817212]",-0.34 / -0.30 / -0.20
+m237,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4631334029757654, -0.4095753974769166, -0.2779263961695106]",-0.46 / -0.41 / -0.28
+m238,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.6201473046904272, -0.5290665754149617, -0.3186578901089404]",-0.62 / -0.53 / -0.32
+m239,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.8967715237128855, -0.7059822117518868, -0.2740092615382913]",-0.90 / -0.71 / -0.27
+m240,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1245096018192404, -0.8296739284389081, -0.0914986521658689]",-1.12 / -0.83 / -0.09
+m241,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.3443007480625925, -0.2999260267894791, -0.1985400944308694]",-0.34 / -0.30 / -0.20
+m242,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4642227593056627, -0.4105294521111609, -0.2795647140935252]",-0.46 / -0.41 / -0.28
+m243,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.6277085526383409, -0.537924497405045, -0.3309621780379151]",-0.63 / -0.54 / -0.33
+m244,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.9364681582813807, -0.7506421892641718, -0.3591716358834247]",-0.94 / -0.75 / -0.36
+m245,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.215886962037121, -0.9340921199758024, -0.3301848763255007]",-1.22 / -0.93 / -0.33
+m246,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.3443027706515074, -0.2999249212546538, -0.1985354852497158]",-0.34 / -0.30 / -0.20
+m247,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4660233654724544, -0.4120122085503864, -0.2806114016462528]",-0.47 / -0.41 / -0.28
+m248,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.6409910530085237, -0.5507367025183991, -0.3482914259119948]",-0.64 / -0.55 / -0.35
+m249,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.9984279786675084, -0.8204947904960029, -0.4505622179412386]",-1.00 / -0.82 / -0.45
+m250,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3277137025915835, -1.0598485473196608, -0.5140517164176349]",-1.33 / -1.06 / -0.51
+m251,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""cert_nfz"", ""year"": 1}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.3443048279817308, -0.2999279671736713, -0.1985407591183084]",-0.34 / -0.30 / -0.20
+m252,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""cert_nfz"", ""year"": 5}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.4660325528246608, -0.4120219527759165, -0.2806130570748406]",-0.47 / -0.41 / -0.28
+m253,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""cert_nfz"", ""year"": 10}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-0.6414034947840337, -0.5513524804281802, -0.3492263113708061]",-0.64 / -0.55 / -0.35
+m254,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""cert_nfz"", ""year"": 20}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.007089955091293, -0.8312451154214684, -0.4601313412049796]",-1.01 / -0.83 / -0.46
+m255,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""cert_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.375172714868293, -1.1090488150334727, -0.5620865059381425]",-1.38 / -1.11 / -0.56
+m256,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_haulage"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0739612884033823, 0.097834975016087, 0.1697829565283022]",0.074 / 0.098 / 0.170
+m257,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_spreading"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0550112369903284, 0.0697501328187482, 0.0995248269238124]",0.055 / 0.070 / 0.100
+m258,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_feedstock"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0603163289340715, 0.0995708643170383, 0.179452407765752]",0.060 / 0.100 / 0.179
+m259,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""e_monitoring"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.5652367651866925, 0.834524553608245, 1.3678359977584456]",0.565 / 0.835 / 1.368
+m260,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.840 / 1.109 / 1.642
+m261,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0851636795630289, 0.1719407300769115, 0.8330273930419363]",0.085 / 0.172 / 0.833
+m262,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0422894951822149, 0.0870407905576674, 0.506734676950555]",0.042 / 0.087 / 0.507
+m263,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""stored"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0085204467545251, 0.0183996743102342, 0.1107318504330248]",0.009 / 0.018 / 0.111
+m264,data/derived/results.json,"{""keys"": [""model4"", ""potential_t_co2_ha_40t_p50""]}",15.01,15.0
+m265,data/derived/results.json,"{""keys"": [""model4"", ""keep_p30_p50_p90"", ""1""]}",0.974,0.974
+m266,data/derived/results.json,"{""keys"": [""model4"", ""stored_additive_40t_A_net_p30_p50_p90_y30""]}","[0.0, 0.0, 0.3862]",0.000 / 0.000 / 0.386
+m267,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.84 / 1.11 / 1.64
+m268,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 1}, ""cols"": [""P30""]}",-0.3442848916783416,-0.34
+m269,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30""]}",-1.1245096018192404,-1.12
+m270,data/derived/model4_sobol_net_nfz_y30.csv,"{""table"": ""top 5 by total index""}",null,table
+m271,data/derived/model4_sobol_stored_nfz_y30.csv,"{""table"": ""top 4 by total index""}",null,table
+m272,data/derived/model4_sobol_net_nfz_100t_y30.csv,"{""table"": ""top 4 by total index""}",null,table
+m273,data/derived/model4_sobol_y30.csv,"{""table"": ""top 2 by total index""}",null,table
+m274,data/derived/model4_sobol_cert_y30.csv,"{""table"": ""top 2 by total index""}",null,table
+m275,data/derived/model4_sobol_physical_y10.csv,"{""table"": ""top 3 by total index""}",null,table
+m276,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_nfz_y30"", ""0"", ""1""]}",0.363,0.36
+m277,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_nfz_y30"", ""1"", ""1""]}",0.352,0.35
+m278,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_nfz_y30"", ""2"", ""1""]}",0.153,0.15
+m279,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_stored_nfz_y30"", ""0"", ""1""]}",0.579,0.58
+m280,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_stored_nfz_y30"", ""1"", ""1""]}",0.244,0.24
+m281,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_y30"", ""0"", ""1""]}",0.876,0.88
+m282,data/derived/results.json,"{""keys"": [""model4"", ""se_stored_nfz_40t_basaltic_p50_y30""]}",15.8636,15.9
+m283,data/derived/results.json,"{""keys"": [""model4"", ""se_stored_nfz_40t_trachytic_p50_y30""]}",7.4526,7.5
+m284,data/derived/results.json,"{""keys"": [""model4"", ""cert_nfz_share_of_draws_penalised_to_zero_y30"", ""40t""]}",0.9998,99.98%
+m285,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.5696641109465911, 0.7132905505116635, 0.9965691080808587]",0.57 / 0.71 / 1.00
+m286,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0004856243636155, 0.0007240048922241, 0.001840749248411]",0.00 / 0.00 / 0.00
+m287,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.5712410241171333, 0.840925456517711, 1.3741075908970288]",0.57 / 0.84 / 1.37
+m288,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1063211425817996, -0.840009317228855, -0.2931814897624359]",-1.11 / -0.84 / -0.29
+m289,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_share_of_draws_positive_y30"", ""1t_B_insitu_net""]}",0.0,0%
+m290,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1060228973407495, -0.8400321029458386, -0.292901339368135]",-1.11 / -0.84 / -0.29
+m291,data/derived/model4_summary.csv,"{""filters"": {""case"": ""1t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1058636076779704, -0.8393539734242763, -0.2927744503791368]",-1.11 / -0.84 / -0.29
+m292,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3415740426164417, 0.4203251499311043, 0.6242553851100531]",0.34 / 0.42 / 0.62
+m293,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.0851636795630289, 0.1719407300769115, 0.8330273930419363]",0.09 / 0.17 / 0.83
+m294,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.8396760575994896, 1.109197448069292, 1.6419272494948458]",0.84 / 1.11 / 1.64
+m295,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.1245096018192404, -0.8296739284389081, -0.0914986521658689]",-1.12 / -0.83 / -0.09
+m296,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_share_of_draws_positive_y30"", ""40t_B_insitu_net""]}",0.082,8%
+m297,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.215886962037121, -0.9340921199758024, -0.3301848763255007]",-1.22 / -0.93 / -0.33
+m298,data/derived/model4_summary.csv,"{""filters"": {""case"": ""40t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.3277137025915835, -1.0598485473196608, -0.5140517164176349]",-1.33 / -1.06 / -0.51
+m299,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_B_insitu_net"", ""metric"": ""tau"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.212409390640321, 0.2715102552107171, 0.4627563681846058]",0.21 / 0.27 / 0.46
+m300,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_B_insitu_net"", ""metric"": ""stored_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[0.3641525776366511, 0.8073359881522807, 5.417989081507438]",0.36 / 0.81 / 5.42
+m301,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_B_insitu_net"", ""metric"": ""emissions"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[1.2517233694486831, 1.51881621147193, 2.0876721573356143]",1.25 / 1.52 / 2.09
+m302,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_B_insitu_net"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.0872755051391332, -0.5902542914113686, 3.8842229123355767]",-1.09 / -0.59 / 3.88
+m303,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_share_of_draws_positive_y30"", ""100t_B_insitu_net""]}",0.355,36%
+m304,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_column_hco3"", ""metric"": ""net_nfz"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.2487861857795506, -0.8168113061609179, 3.460627530503416]",-1.25 / -0.82 / 3.46
+m305,data/derived/model4_summary.csv,"{""filters"": {""case"": ""100t_N50_A_net"", ""metric"": ""net"", ""year"": 30}, ""cols"": [""P30"", ""P50"", ""P90""]}","[-1.659866992321247, -1.3618844300794022, -0.666987264817275]",-1.66 / -1.36 / -0.67
+m306,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_share_of_draws_positive_y30"", ""100t_column_hco3""]}",0.29,29%
+m307,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""n""]}",40,40
+m308,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""A_net"", ""net_p30_p50_p90_phreeqc""]}","[-1.491, -1.139, 2.8]",-1.49 / -1.14 / 2.80
+m309,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""A_net"", ""net_p30_p50_p90_emulator""]}","[-1.502, -1.153, 1.361]",-1.50 / -1.15 / 1.36
+m310,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""A_net"", ""net_positive_phreeqc""]}",13,13
+m311,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""A_net"", ""net_positive_emulator""]}",12,12
+m312,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""column_hco3"", ""net_positive_phreeqc""]}",13,13
+m313,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""column_hco3"", ""net_positive_emulator""]}",7,7
+m314,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""n""]}",20,20
+m315,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""A_net"", ""net_p30_p50_p90_phreeqc""]}","[-1.024, -0.839, -0.163]",-1.02 / -0.84 / -0.16
+m316,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""A_net"", ""net_p30_p50_p90_emulator""]}","[-0.996, -0.805, -0.246]",-1.00 / -0.81 / -0.25
+m317,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""A_net"", ""net_positive_phreeqc""]}",2,2
+m318,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""A_net"", ""net_positive_emulator""]}",1,1
+m319,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""p60_A_net"", ""net_p30_p50_p90_phreeqc""]}","[-1.765, -1.614, -0.391]",-1.76 / -1.61 / -0.39
+m320,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""p60_A_net"", ""net_p30_p50_p90_emulator""]}","[-1.744, -1.621, -0.786]",-1.74 / -1.62 / -0.79
+m321,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""p60_A_net"", ""net_positive_phreeqc""]}",3,3
+m322,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""p60_A_net"", ""net_positive_emulator""]}",0,0
+m323,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""p60_A_net"", ""net_p30_p50_p90_phreeqc""]}","[-1.29, -1.057, -0.424]",-1.29 / -1.06 / -0.42
+m324,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""p60_A_net"", ""net_p30_p50_p90_emulator""]}","[-1.292, -1.047, -0.426]",-1.29 / -1.05 / -0.43
+m325,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""p60_A_net"", ""net_positive_phreeqc""]}",0,0
+m326,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""p60_A_net"", ""net_positive_emulator""]}",0,0
+m327,data/derived/results.json,"{""keys"": [""model2"", ""design_rate_runs_total""]}",360,360
+m328,data/derived/results.json,"{""keys"": [""model4"", ""net_nfz_first_positive_year"", ""100t_B_insitu_net"", ""P90""]}",14,14
+m329,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""cert_nfz_y30""]}",1,1
+m330,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""net_nfz_y30""]}",5,5
+m331,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""physical_y30""]}",6,6
+m332,data/derived/results.json,"{""keys"": [""model4"", ""voi_above_floor_count"", ""tau_y10""]}",3,3
+m333,data/derived/model4_first_measurements.csv,"{""table"": ""all rows""}",null,table
+m334,data/derived/model4_voi.csv,"{""table"": ""six targets, all measurements""}",null,table
+m335,data/derived/model4_first_measurements_first_report_targets.csv,"{""table"": ""first five rows""}",null,table
+m336,data/derived/model4_voi.csv,"{""table"": ""target net_nfz_y30_100t, two largest gains""}",null,table
+m337,data/derived/results.json,"{""keys"": [""update"", ""real_observations""]}",0,0
+m338,data/derived/results.json,"{""keys"": [""update"", ""selftest_inputs_updated""]}",10,10
+m339,data/derived/results.json,"{""keys"": [""update"", ""selftest_median_width_ratio""]}",0.19,0.19
+m340,data/derived/results.json,"{""keys"": [""update"", ""selftest_truth_in_post90_share""]}",1.0,100%
+m341,data/derived/results.json,"{""keys"": [""update"", ""selftest_ess_stage2""]}",2237.0,"2,237"
+m342,data/derived/results.json,"{""keys"": [""update"", ""selftest_n""]}",10000,"10,000"
+m343,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_nfz_y30_prior_p30_p50_p90""]}","[-1.109, -0.808, -0.09]",-1.11 / -0.81 / -0.09
+m344,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_nfz_y30_post_p30_p50_p90""]}","[-1.328, -1.048, -0.518]",-1.33 / -1.05 / -0.52
+m345,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_nfz_y30_truth""]}",-1.057,-1.06
+m346,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_y30_prior_p30_p50_p90""]}","[-1.319, -1.052, -0.513]",-1.32 / -1.05 / -0.51
+m347,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_y30_post_p30_p50_p90""]}","[-1.367, -1.087, -0.553]",-1.37 / -1.09 / -0.55
+m348,data/derived/results.json,"{""keys"": [""update"", ""selftest_net_y30_truth""]}",-1.09,-1.09
+m349,data/derived/lab_batch_design.csv,"{""filters"": {""design"": ""3 pH x 3 replicates""}, ""cols"": [""se_order_lab""]}",0.0196717819666127,0.020
+m350,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""0""]}",0.115,0.115
+m351,data/derived/results.json,"{""keys"": [""lab"", ""batch_order_sd_prior_after"", ""1""]}",0.049,0.049
+m352,data/derived/results.json,"{""keys"": [""lab"", ""column_retained_share_40_100_p50"", ""0""]}",1.0,100.0%
+m353,data/derived/results.json,"{""keys"": [""lab"", ""column_leached_share_40_100_p50"", ""0""]}",0.0,0.0%
+m354,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_release_frac_40_100_p50"", ""0""]}",0.0316,3.2%
+m355,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_release_frac_40_100_p50"", ""1""]}",0.0292,2.9%
+m356,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_d_bs_0_10cm_40_100_p50""]}","[0.075, 0.172]",0.075 and 0.172
+m357,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_d_ph_0_10cm_40_100_p50""]}","[0.127, 0.301]",0.13 and 0.30
+m358,data/derived/results.json,"{""keys"": [""lab"", ""mesocosm_n_for_power80_bs_40t""]}",3,3
+m359,data/derived/lab_mesocosm_power.csv,"{""table"": ""replicates 3, 4, 6, 8""}",null,table
+m360,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_n_sets""]}",25,25
+m361,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_max_abs_bias_order""]}",0.0035,0.004
+m362,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_max_abs_bias_log10k""]}",0.0035,0.004
+m363,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_order_plain_min_max""]}","[0.8, 0.88]",80% to 88%
+m364,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_log10k_plain_min_max""]}","[0.88, 0.96]",88% to 96%
+m365,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_dof""]}",6,6
+m366,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_widening""]}",1.248,1.25
+m367,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_order_widened_min_max""]}","[0.84, 1.0]",84% to 100%
+m368,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_coverage_log10k_widened_min_max"", ""0""]}",0.96,96%
+m369,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_sd_fitted_order_min_max""]}","[0.0186, 0.0207]",0.019 to 0.021
+m370,data/derived/results.json,"{""keys"": [""lab"", ""batch_selftest_mean_se_order_min_max""]}","[0.0183, 0.021]",0.018 to 0.021
+m371,data/derived/rockchar_ledger_mc.csv,"{""table"": ""rates 40 and 100 t/ha""}",null,table
+m372,data/derived/rockchar_ledger_mc.csv,"{""filters"": {""scenario"": ""rock"", ""product_t_ha"": 100}, ""cols"": [""p_breakthrough_by_30""]}",0.7622,76%
+m373,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_export_share"", ""rock_100""]}",0.0048,0.5%
+m374,data/derived/results.json,"{""keys"": [""ledger_check"", ""runs_60_100t""]}",34,34
+m375,data/derived/results.json,"{""keys"": [""ledger_check"", ""release_frac_y30_60_100t_phreeqc_vs_ledger_p50"", ""1""]}",0.652,65%
+m376,data/derived/results.json,"{""keys"": [""ledger_check"", ""release_frac_y30_60_100t_phreeqc_vs_ledger_p50"", ""0""]}",0.321,32%
+m377,data/derived/results.json,"{""keys"": [""ledger_check"", ""p_breakthrough_y30_60_100t_f85_phreeqc_vs_ledger_release"", ""0""]}",0.118,12%
+m378,data/derived/results.json,"{""keys"": [""ledger_check"", ""p_breakthrough_y30_60_100t_f85_phreeqc_vs_ledger_release"", ""1""]}",0.529,53%
+m379,data/derived/results.json,"{""keys"": [""ledger_check"", ""export_share_y30_60_100t_ledger_f85_phreeqc_release_p50_p90""]}","[0.0, 0.0057]",0.0% / 0.6%
+m380,data/derived/results.json,"{""keys"": [""ledger_check"", ""export_share_y30_60_100t_phreeqc_p50_p90""]}","[0.0025, 0.026]",0.2% / 2.6%
+m381,data/derived/results.json,"{""keys"": [""ledger_check"", ""export_share_y30_60_100t_ledger_f85_ledger_release_p50_p90""]}","[0.0365, 0.4469]",3.6% / 44.7%
+m382,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""filters"": {""rates"": ""1-10 t/ha""}, ""cols"": [""release_frac_y30_phreeqc_p50""]}",0.752484150424533,75%
+m383,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""filters"": {""rates"": ""1-10 t/ha""}, ""cols"": [""release_frac_y30_ledger_p50""]}",0.6276204988043735,63%
+m384,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""filters"": {""rates"": ""1-10 t/ha""}, ""cols"": [""export_share_y30_phreeqc_p50""]}",0.0125627082566051,1.3%
+m385,data/derived/rockchar_ledger_vs_phreeqc.csv,"{""table"": ""all rows""}",null,table
+m386,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rock_40""]}",0.379,0.38
+m387,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rock_lime_40""]}",0.31,0.31
+m388,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rock_biochar_40""]}",0.364,0.36
+m389,data/derived/results.json,"{""keys"": [""rockchar"", ""phreeqc_y30_release_frac"", ""rockchar_40""]}",0.41,0.41
+m390,data/derived/rockchar_phreeqc.csv,"{""table"": ""year 30, all scenarios""}",null,table
+m391,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_100yr"", ""10""]}",13.8,13.8
+m392,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_100yr"", ""90""]}",31.8,31.8
+m393,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_1000yr"", ""10""]}",2.6,2.6
+m394,data/derived/results.json,"{""keys"": [""rockchar"", ""biochar_co2_t_ha_10t_1000yr"", ""90""]}",10.4,10.4
+m395,data/derived/results.json,"{""keys"": [""rockchar"", ""somba_bias_rock_biochar"", ""40""]}",0.032,3.2%
+m396,data/derived/results.json,"{""keys"": [""rockchar"", ""somba_bias_rock_biochar"", ""1""]}",1.26,126%
+m397,data/derived/results.json,"{""keys"": [""trial_statistics"", ""biochar_interaction_power_y10"", ""d_ph""]}",0.35,0.35
+m398,data/derived/results.json,"{""keys"": [""trial_statistics"", ""biochar_interaction_power_y10"", ""d_bs""]}",0.01,0.01
+m399,data/derived/results.json,"{""keys"": [""explorer"", ""scenarios""]}",54,54
+m400,data/derived/results.json,"{""keys"": [""explorer"", ""grid_points""]}",1215,"1,215"
+m401,data/derived/results.json,"{""keys"": [""explorer"", ""grid_out_of_range_share""]}",0.043,4.3%
+m402,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_stored_nfz_y30"", ""0"", ""1""]}",0.579,0.58
+m403,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_stored_nfz_y30"", ""1"", ""1""]}",0.244,0.24
+m404,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_stored_nfz_y30"", ""2"", ""1""]}",0.229,0.23
+m405,data/derived/rockchar_ledger_sobol.csv,"{""table"": ""largest total index""}",null,table
+m406,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_nfz_y30"", ""1"", ""1""]}",0.352,0.35
+m407,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top5_net_y30"", ""0"", ""1""]}",0.876,0.88
+m408,data/derived/results.json,"{""keys"": [""model4"", ""sobol_top3_cert_y30"", ""0"", ""1""]}",0.941,0.94
+m409,data/derived/results.json,"{""keys"": [""model2"", ""emulator_at_design_rate_y30"", ""40"", ""nfz_share"", ""error_factor""]}",1.52,1.52
+m410,data/derived/results.json,"{""keys"": [""model2"", ""emulator_at_design_rate_y30"", ""100"", ""nfz_share"", ""error_factor""]}",1.71,1.71
+m411,data/derived/results.json,"{""keys"": [""model2"", ""emulator_export_share_y30_median_true_pred""]}","""0.0069/0.0072""",0.0069 against 0.0072
+m412,data/derived/results.json,"{""keys"": [""model2"", ""emulator_export_share_y30_mean_true_pred""]}","""0.0310/0.0183""",0.0310 against 0.0183
+m413,data/derived/results.json,"{""keys"": [""model2"", ""emulator_export_share_y30_corr""]}",0.7,0.70
+m414,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel""]}",0.0228623003868109,0.023
+m415,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_y10_on""]}",0.0024555233242043,0.0025
+m416,data/derived/results.json,"{""keys"": [""model2"", ""training_runs""]}",660,660
+m417,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_training_runs""]}",0.0767318432584924,0.077
+m418,data/derived/results.json,"{""keys"": [""model2"", ""mass_balance_rel_training_runs_worst_year""]}",1,1
+m419,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_training_runs_y10_on""]}",0.0078515265394221,0.0079
+m420,data/derived/results.json,"{""keys"": [""model2"", ""median_abs_mass_balance_rel_training_runs""]}",0.00046366819386545004,0.0005
+m421,data/derived/results.json,"{""keys"": [""rockchar"", ""max_mass_balance_rel""]}",0.0029,0.0029
+m422,data/derived/results.json,"{""keys"": [""model4"", ""emulator_check_y30_abs_err_release_frac_max""]}",0.054,0.054
+m423,data/derived/results.json,"{""keys"": [""model4"", ""emulator_check_y30_export_share_phreeqc_vs_emulator_mean""]}","[0.0238, 0.0098]",0.0238 / 0.0098
+m424,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""nfz_share_p30_p50_p90_phreeqc""]}","[0.0199, 0.0323, 0.1932]",0.020 / 0.032 / 0.193
+m425,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""40t"", ""y30"", ""nfz_share_p30_p50_p90_emulator""]}","[0.0236, 0.0332, 0.1176]",0.024 / 0.033 / 0.118
+m426,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""nfz_share_p30_p50_p90_phreeqc""]}","[0.0396, 0.0864, 0.4913]",0.040 / 0.086 / 0.491
+m427,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""nfz_share_p30_p50_p90_emulator""]}","[0.0457, 0.0752, 0.368]",0.046 / 0.075 / 0.368
+m428,data/derived/results.json,"{""keys"": [""model4"", ""direct_check"", ""100t"", ""y30"", ""p60_A_net"", ""stored_mean_phreeqc_emulator""]}","[0.316, 0.11]",0.316 / 0.110
+m429,data/derived/results.json,"{""keys"": [""model2"", ""nfz_flux_vs_balance_max_abs_diff""]}",0.038,0.038
+m430,data/derived/results.json,"{""keys"": [""model2"", ""lhs_share_runs_alk_past60_above_base_past20_y30""]}",0.057,5.7%
+m431,data/derived/results.json,"{""keys"": [""model2"", ""lhs_max_alk_past60_minus_base_past20_y30""]}",0.034,0.034
+m432,data/derived/results.json,"{""keys"": [""model2"", ""lhs_share_runs_hco3_past60_above_hco3_past20_y30""]}",0.0,0.0%
+m433,data/derived/results.json,"{""keys"": [""model2"", ""emulator_central_direct_vs_emulator"", ""100"", ""nfz_share"", ""30""]}","[0.2254, 0.1718]",0.225 / 0.172

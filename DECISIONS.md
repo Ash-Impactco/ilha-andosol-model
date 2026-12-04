@@ -17,6 +17,7 @@ Each entry records a modelling or data decision, what it rests on (file and line
 | 6B Lab simulator | done: batch, columns, mesocosms, test plan, recalibration self-test with small-sample widening (D19) | models/lab_simulator.py, report/lab_test_plan.md |
 | 6C Explorer | done: offline, black and white, seven tabs | models/build_explorer.py, report/interactive/explorer.html |
 | 7 Report | done: one list of blocks rendered to Markdown and PDF; every number tagged to its source file; guards on the claims the text makes | models/build_report.py, models/report_render.py, report/Andosol_Isometric_Assessment.md and .pdf, report/summary.md |
+| 9 Review | in progress: audit in REVIEW.md, two accounting depths (D20), emulator retrained at the design rates, report, explorer and guide rebuilt | REVIEW.md, models/model2_cation_fate.py, models/model4_net_removal.py, models/first_measurements.py, models/build_guide.py, models/build_site.py |
 | 8 Verify | done: pytest (mass balance, PHREEQC conservation, Method B factor, published numbers, Equation 4 identities, value-of-information rule, ten spot-checked report numbers, non-disclosure scan), DOI check | tests/, tools/check_dois.py, data/derived/pytest_summary.json, data/derived/doi_check.csv |
 
 ## D1. Scope of the second brief
@@ -147,3 +148,36 @@ Two smaller points from the verification step:
 
 6. DOI check. Two of 33 DOIs did not match at first, and neither was a wrong DOI. The PHREEQC manual was cited by its main title only; the reference now carries the full registered title. One Portuguese journal article is registered with DataCite, whose publication year is the year the journal put the article online (2018), not the year of the printed volume (2009); the checker now reads the volume year from the series information of the same record and says so in a `note` column. A DOI is counted as matching only if the registered title and the year both agree with our citation.
 7. Explorer. The first-measurements table of the explorer was built from numbers already rounded to three significant figures and then rounded again for display, so three cells differed from the report in the last digit. The explorer now carries six significant figures for these rows and rounds once.
+
+## D20. Two accounting depths, and what was rerun (review of 4 December 2026)
+
+The first report counted removal where alkalinity leaves the 60 cm model column. The protocol counts it where base cations leave the near-field zone (NFZ), which it recommends to be the deeper of 20 cm or tillage depth plus 5 to 10 cm, and asks only for a reported estimate of the delay below that depth, which is not used for certificates (Section 8.3, guidance G-3HE8-0, and Section 10.4.5.4; REVIEW.md C1). On untilled pasture the NFZ is 20 cm. Decisions:
+
+1. Two readings, both labelled, neither called creditable. "Protocol arithmetic at a 20 cm near-field zone" takes the charge that has crossed 20 cm, found by balance of the subsoil (gain on subsoil exchange sites plus subsoil pore water plus export past 60 cm) and checked against the summed flux across the 20 cm plane (`nfz_flux_vs_balance_max_abs_diff` in results.json). "Alkalinity past 60 cm" is the first report's reading. The report leads with the first because it is what the protocol text says, and keeps the second because cations held between 20 and 60 cm have not yet carried bicarbonate out of the soil. Rejected: replacing one by the other.
+2. Acid correction under the 20 cm reading. Headline variant: Method B with in-situ pH, applied to the flux that leaves the zone (`B_insitu_net`), because a total-digestion mass balance measures the loss from the sampled layer and the protocol names Method B. Upper variant: no deduction (`A_net`). Stricter variant, not a protocol method: only the bicarbonate that the column itself carries across 20 cm (`column_hco3`). Method B is not the strictest non-zero reading: its factor rises with the pH of the treated topsoil, while a large part of the extra cation flux in the column is balanced by less acidity (H and Al) leaving and not by bicarbonate. Three literal readings leave nothing at the planning median (`A_absolute`, `B_insitu_gross`, `C`) and are reported as such.
+3. Emulator. The shares past 20 cm are heavy-tailed, so they are interpolated in log space. A check of the emulator against direct column runs on Monte Carlo draws showed that it damped the upper tail at 100 t/ha: the hypercube samples the rate log-uniformly from 1 to 100 t/ha, so few runs sit near 100 t/ha and none at it. 360 extra training runs at the three design rates were added (200 at 100 t/ha, 120 at 40 t/ha, 40 at 1 t/ha; fertiliser at 50, 50, 0 and 150 kg N/ha in rotation), cross-validation is reported per design rate, and Model 4 now reruns the column directly on a sample of its own draws (`direct_check` in results.json). Where the emulator still differs from the direct runs the report gives both. Rejected: reporting the 100 t/ha percentiles from the first emulator with a caveat.
+4. Monotone amounts. The cumulative amount past 20 cm is made non-decreasing in time (running maximum of the emulated value); the amount past 60 cm is left as modelled (REVIEW.md m5).
+5. Measurement penalty. Under the 20 cm reading the penalty of the soil mass balance is computed for a 0 to 20 cm sample layer, and the penalised balance is floored at zero before emissions are taken off (`cert_nfz`), which is how certificates work (D12).
+6. Ranking targets. First measurements are ranked on `cert_nfz` at year 30, then on net removal under the 20 cm reading, then on alkalinity past 60 cm, then on the fraction dissolved at year 10 (REVIEW.md M3). The first report's targets are kept as a comparison file (`model4_first_measurements_first_report_targets.csv`).
+7. Updater. Lysimeters at or above 30 cm are read as the flux across 20 cm; deeper ones as export past 60 cm.
+8. Not redone at 20 cm. Model 1's main tables and the trial statistics stay at 0 to 10 cm sampling (shallower sampling gives the stronger signal; the report says what 20 cm sampling costs). The proton-budget ledger of the second perspective stays a 0 to 60 cm screen.
+
+## D21. Outward-facing steps (request of 4 December 2026)
+
+The first brief said never to push and to keep everything local. The user has since asked for (a) a private site on Vercel with Vercel Authentication on, no custom domain and noindex on every page, and (b) a push to a new private GitHub repository, never to an existing or public one. The same message also carried the review brief's line "Do not push anywhere". Decisions:
+
+1. Vercel. A preview deployment only, to a project created for this model, after deployment protection is confirmed on the project; every URL is then fetched without cookies and must return the login page. If any page is public the deployment is removed.
+2. `site/` is built only from files that git does not ignore, so nothing under `data/raw` or `data/derived/private` can reach it, and the non-disclosure test scans it.
+3. GitHub. The push is held until the user confirms it in chat: the two instructions conflict, and a pushed history cannot be recalled with the access this machine has. `README.md` and the no-remote test are updated only if the push is approved.
+
+
+## D22. Avoided acid export is not counted at 60 cm (4 December 2026)
+
+A consistency test written for the review failed on the direct column runs. In a minority of the hypercube runs the alkalinity past 60 cm at year 30, rock plot minus control, is larger than the base-cation charge that has crossed 20 cm (share of runs and largest difference: results keys `model2.lhs_share_runs_alk_past60_above_base_past20_y30` and `model2.lhs_max_alk_past60_minus_base_past20_y30`). One such run was rerun and read year by year. The fertiliser acid strips the control topsoil of its own base cations; they move into the subsoil and displace acidity there, and that acidity leaves at 60 cm. The rock plot keeps its topsoil cations, so less acidity leaves. The alkalinity difference at 60 cm therefore holds avoided acid export, which the protocol notes and does not credit (Isometric EW protocol v1.3, Section 10.4.5.7).
+
+1. The emulator no longer forces the share past 20 cm, a cation charge, to be at least the share past 60 cm, an alkalinity.
+2. Model 4 caps what is counted at 60 cm at the cation charge that crossed 20 cm. The uncapped alkalinity is still reported as the physical flux (`physical`).
+3. The direct check of the 60 cm reading applies the same cap to the PHREEQC side.
+4. The test now checks the order like for like (bicarbonate past 60 cm against bicarbonate past 20 cm) and bounds the size of the effect.
+
+Both changes can only lower what is counted, so they are conservative. The first version of the report counted the whole alkalinity difference at 60 cm.

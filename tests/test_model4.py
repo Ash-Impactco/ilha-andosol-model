@@ -65,8 +65,8 @@ def test_deductions_never_raise_stored_removal(run):
 @needs_private
 def test_two_readings_are_ordered(run):
     """The 20 cm reading (protocol arithmetic at a 20 cm near-field zone) and the 60 cm reading (REVIEW.md C1):
-    what has crossed 20 cm includes what has left 60 cm, so the 20 cm reading stores at least as much with no
-    acid deduction; net is stored minus emissions under both; the measurement penalty only lowers the result; the
+    what is counted at 60 cm is capped at the cation charge that crossed 20 cm (avoided acid export is not
+    credited, D22), so the 20 cm reading stores at least as much with no acid deduction; net is stored minus emissions under both; the measurement penalty only lowers the result; the
     deeper sample layer has the larger standard error; and nothing stored exceeds the potential."""
     cfg, m4, inp, model = run
     o = m4.forward(inp, *model, rate=40.0, n_kg=50.0, accounting="A_net")

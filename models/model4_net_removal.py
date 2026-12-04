@@ -187,12 +187,16 @@ def forward(inp, emu, eq_kg, se_tab, rate=40.0, n_kg=50.0, accounting="A_net", p
     tau = np.maximum.accumulate(em["release_frac"], axis=1)
     W = tau * applied[:, None]
     NS = np.minimum(em["sorb_share"], 1.0) * W                                   # NetSorption over 0-60 cm
-    past60 = np.clip(em["export_share"], 0, 1) * W                               # charge that has crossed 60 cm
+    alk60 = np.clip(em["export_share"], 0, 1) * W                                # alkalinity past 60 cm, rock minus control
     # Charge that has crossed 20 cm. It is a cumulative amount: in the direct column runs it falls from one year to
     # the next in 2 of 300 runs and by no more than 0.001% of the release, so the emulated amount is not allowed to
-    # fall either. It includes what has crossed 60 cm and cannot exceed what has dissolved. (The amount past 60 cm
-    # does dip in the direct runs, by up to 0.08% of the release, so it is left as emulated.)
-    past20 = np.minimum(np.maximum(np.maximum.accumulate(np.clip(em["nfz_share"], 0, 1) * W, axis=1), past60), W)
+    # fall either. It cannot exceed what has dissolved. (The amount past 60 cm does dip in the direct runs, by up to
+    # 0.08% of the release, so it is left as emulated.)
+    past20 = np.minimum(np.maximum.accumulate(np.clip(em["nfz_share"], 0, 1) * W, axis=1), W)
+    # What is counted at 60 cm is capped at the cation charge that crossed 20 cm. In some direct runs (heavy fertiliser,
+    # little rock) the alkalinity past 60 cm is larger: the control column turns acid at 60 cm and the rock column later,
+    # so the difference holds acid that was not exported. The protocol notes that and does not credit it (D22).
+    past60 = np.minimum(alk60, past20)
     # the part of each that the column carries as bicarbonate (cumulative past 20 cm never falls in the direct runs)
     hco3_20 = np.minimum(np.maximum.accumulate(np.clip(em["nfz_hco3_share"], 0, 1) * W, axis=1), past20)
     hco3_60 = np.minimum(np.clip(em["export_hco3_share"], 0, 1) * W, past60)
@@ -212,7 +216,7 @@ def forward(inp, emu, eq_kg, se_tab, rate=40.0, n_kg=50.0, accounting="A_net", p
         left60_add = after(np.maximum(W - NS - bio - carb, 0.0))                 # the first report's rule (0-60 cm)
     eta = inp["eta_total"][:, None]
     k = eta * T_PER_EQ
-    stored_nfz, stored, physical = left20 * k, left60 * k, past60 * k
+    stored_nfz, stored, physical = left20 * k, left60 * k, alk60 * k                # physical: all alkalinity past 60 cm
     ones = np.ones((1, NY))
     years = np.arange(1, NY + 1)
     e_haulage = (rate * inp["haul_km"] * inp["road_ef_kg_tkm"] / 1000.0)[:, None] * ones            # one-off, t CO2e/ha
@@ -434,6 +438,38 @@ def emulator_spot_check(cfg, emu, n=8, seed=5, rate=40.0, n_kg=50.0):
     return pd.DataFrame(rows)
 
 
+def direct_check(cfg, emu, eq_kg, se_tab, spot, n, seed, rate, anion_flux, n_kg=50.0):
+    """Stored and net removal under the 20 cm reading at the spot-check draws, once with the shares of the direct
+    PHREEQC runs and once as Model 4 computes them from the emulator (same draws, same emissions). The check that
+    matters at 100 t/ha, where the share past 20 cm is steep and heavy-tailed."""
+    inp = draw_inputs(cfg, n, np.random.default_rng(seed))                 # the draws of emulator_spot_check
+    o = {acc: forward(inp, emu, eq_kg, se_tab, rate=rate, n_kg=n_kg, accounting=acc, anion_flux=anion_flux) for acc in ("A_net", "column_hco3")}
+    q = lambda z: [round(float(x), 3) for x in np.percentile(z, [30, 50, 90])]     # noqa: E731
+    res = dict(n=int(n))
+    for y in (10, 30):
+        h, yi = spot[spot.year == y], y - 1
+        k = o["A_net"]["potential_t"] * inp["eta_total"] * o["A_net"]["keep"][:, yi]
+        E = o["A_net"]["emissions"][:, yi]
+        direct = {"A_net": h.nfz_share_phreeqc.values * h.release_frac_phreeqc.values * k,
+                  "column_hco3": h.nfz_hco3_share_phreeqc.values * h.release_frac_phreeqc.values * k}
+        r = dict(nfz_share_p30_p50_p90_phreeqc=[round(float(x), 4) for x in np.percentile(h.nfz_share_phreeqc, [30, 50, 90])],
+                 nfz_share_p30_p50_p90_emulator=[round(float(x), 4) for x in np.percentile(o["A_net"]["nfz_share"][:, yi], [30, 50, 90])],
+                 release_frac_abs_err_max=round(float((h.release_frac_emulator - h.release_frac_phreeqc).abs().max()), 3))
+        for acc in direct:
+            st_e = o[acc]["stored_nfz"][:, yi]
+            r[acc] = dict(stored_p30_p50_p90_phreeqc=q(direct[acc]), stored_p30_p50_p90_emulator=q(st_e),
+                          net_p30_p50_p90_phreeqc=q(direct[acc] - E), net_p30_p50_p90_emulator=q(st_e - E),
+                          net_positive_phreeqc=int((direct[acc] - E > 0).sum()), net_positive_emulator=int((st_e - E > 0).sum()))
+        d60 = np.minimum(h.export_share_phreeqc.values, h.nfz_share_phreeqc.values) * h.release_frac_phreeqc.values * k   # 60 cm reading, capped (D22)
+        e60 = o["A_net"]["stored"][:, yi]
+        r["p60_A_net"] = dict(stored_p30_p50_p90_phreeqc=q(d60), stored_p30_p50_p90_emulator=q(e60),
+                              stored_mean_phreeqc_emulator=[round(float(d60.mean()), 3), round(float(e60.mean()), 3)],
+                              net_p30_p50_p90_phreeqc=q(d60 - E), net_p30_p50_p90_emulator=q(e60 - E),
+                              net_positive_phreeqc=int((d60 - E > 0).sum()), net_positive_emulator=int((e60 - E > 0).sum()))
+        res[f"y{y}"] = r
+    return res
+
+
 def main():
     cfg = load_config()
     rng = np.random.default_rng(cfg["meta"]["seed"] + 4)
@@ -463,8 +499,12 @@ def main():
                         outs[(rate, acc)] = out
     summary = pd.DataFrame(rows)
     summary.to_csv(OUT / "model4_summary.csv", index=False)
-    spot = emulator_spot_check(cfg, emu, n=3 if QUICK else 8)
+    # direct PHREEQC runs at random Monte Carlo draws against the emulator, at the two rates that matter
+    checks = {40: (3 if QUICK else 20, 5), 100: (3 if QUICK else 40, 7)}                 # rate: (draws, seed)
+    spots = {r: emulator_spot_check(cfg, emu, n=nn, seed=sd, rate=float(r)).assign(rate_t_ha=float(r)) for r, (nn, sd) in checks.items()}
+    spot = pd.concat(spots.values(), ignore_index=True)
     spot.to_csv(OUT / "model4_emulator_check.csv", index=False)
+    direct = {f"{r}t": direct_check(cfg, emu, eq_kg, se_tab, spots[r], nn, sd, float(r), anion_flux) for r, (nn, sd) in checks.items()}
     kw = dict(rate=40.0, n_kg=50.0, accounting="A_net", parent="basaltic", anion_flux=anion_flux)
     kwB = {**kw, "accounting": HEADLINE}
     nb = 256 if QUICK else cfg["meta"]["n_sobol_base"]
@@ -521,12 +561,8 @@ def main():
         "emulator_check_y30_abs_err_release_frac_max": round(float((s30.release_frac_emulator - s30.release_frac_phreeqc).abs().max()), 3),
         "emulator_check_y30_export_share_phreeqc_vs_emulator_mean": [round(float(s30.export_share_phreeqc.mean()), 4),
                                                                       round(float(s30.export_share_emulator.mean()), 4)],
-        "emulator_check_y30_nfz_share_phreeqc_vs_emulator_mean": [round(float(s30.nfz_share_phreeqc.mean()), 4),
-                                                                   round(float(s30.nfz_share_emulator.mean()), 4)],
-        "emulator_check_y30_nfz_share_phreeqc_vs_emulator_median": [round(float(s30.nfz_share_phreeqc.median()), 4),
-                                                                     round(float(s30.nfz_share_emulator.median()), 4)],
-        "emulator_check_y30_nfz_hco3_share_phreeqc_vs_emulator_median": [round(float(s30.nfz_hco3_share_phreeqc.median()), 4),
-                                                                          round(float(s30.nfz_hco3_share_emulator.median()), 4)],
+        "emulator_check_runs": int(spot.draw.count() // 2),
+        "direct_check": direct,
         "potential_t_co2_ha_40t_p50": round(float(np.median(out["potential_t"])), 2),
         "tau_40t_p50": {y: get("40t_N50_A_net", "tau", y) for y in YEARS_OUT},
         "ns_share_40t_p50": {y: get("40t_N50_A_net", "ns_share", y) for y in YEARS_OUT},

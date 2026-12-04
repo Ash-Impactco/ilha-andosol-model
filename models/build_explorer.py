@@ -105,11 +105,12 @@ def grid_block(cfg):
     oor = (~inside_box) | (dist > thr)
     tau = np.maximum.accumulate(em["release_frac"], axis=1)
     outs = dict(release_frac=tau[:, yi], sorb_share=em["sorb_share"][:, yi], export_share=em["export_share"][:, yi],
-                dph=(em["dph_top"] - em["dph_ctrl"])[:, yi])
+                nfz_share=np.clip(em["nfz_share"], 0.0, 1.0)[:, yi], dph=(em["dph_top"] - em["dph_ctrl"])[:, yi])
     res2 = load_results().get("model2", {})
     return dict(order=order, axes=axes, years=GRID_YEARS, oor=[int(v) for v in oor],
                 out={k: arr(v.ravel(), 3) for k, v in outs.items()},
-                fixed={k: sig(v) for k, v in med.items()}, threshold=sig(thr),
+                fixed={k: sig(v) for k, v in med.items()}, threshold=sig(thr), runs=int(res2["training_runs"]),
+                oor_share=sig(float(np.mean(oor))), ef={r: res2["emulator_at_design_rate_y30"][r]["nfz_share"]["error_factor"] for r in ("40", "100")},
                 rmse={k: res2.get(k) for k in ("emulator_rmse_export_share_y10", "emulator_rmse_export_share_y30", "emulator_rmse_sorb_share_y30")})
 
 
@@ -175,11 +176,22 @@ def stats_block():
 
 
 def headline():
+    """Headline planning numbers for the About tab and the guide: both readings, straight from the Model 4 summary."""
     res = load_results()
-    m3, m4r, rc = res.get("model3", {}), res.get("model4", {}), res.get("rockchar", {})
-    return dict(eta_total=m3.get("eta_total_p5_p30_p50_p95"), net_40=m4r.get("net_40t_A_net_p50"),
-                credit=m4r.get("credit_frac_40t_A_net_p30_p50_p90"), emissions=m4r.get("emissions_40t_p50_y30"),
-                generated=date.today().isoformat())
+    s4 = pd.read_csv(OUT / "model4_summary.csv")
+
+    def tri(case, metric, year=30):
+        r = s4[(s4.case == case) & (s4.metric == metric) & (s4.year == year)].iloc[0]
+        return [sig(r.P30, 4), sig(r.P50, 4), sig(r.P90, 4)]
+
+    hb, hc, ca = "40t_N50_B_insitu_net", "40t_N50_column_hco3", "40t_N50_A_net"
+    rows = [["Net removal at year 30, counted at 20 cm, Method B (t CO2e/ha)", tri(hb, "net_nfz"), 2],
+            ["Net removal at year 30, counted at 20 cm, column bicarbonate only (t CO2e/ha)", tri(hc, "net_nfz"), 2],
+            ["Net removal at year 30, counted at 60 cm (t CO2e/ha)", tri(ca, "net"), 2],
+            ["Share of dissolved cations counted at 20 cm, year 30, Method B", tri(hb, "credit_frac_nfz"), 3],
+            ["Share of dissolved cations counted at 60 cm, year 30", tri(ca, "credit_frac"), 4],
+            ["Project emissions by year 30 (t CO2e/ha)", tri(hb, "emissions"), 2]]
+    return dict(eta_total=res["model3"]["eta_total_p5_p30_p50_p95"], rows=rows, generated=date.today().isoformat())
 
 
 # ---------------------------------------------------------------------------------------
@@ -187,6 +199,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERW planning explorer: Azorean Andosols under grazed pasture (offline)</title>
 <style>
@@ -253,12 +266,12 @@ button.play{border:1.5px solid #000;background:#fff;padding:3px 12px;cursor:poin
 </section>
 
 <section id="t_what">
-<p class="note">Emulator lookup grid: Model 2's emulator, trained on 300 PHREEQC runs, evaluated on a grid of six inputs with the others at their prior medians. Where no training run lies within the usual spacing of the runs for this combination of the six inputs (further than 95% of runs are from their nearest neighbour), the emulator would be extrapolating and the results are greyed out.</p>
+<p class="note">Emulator lookup grid: Model 2's emulator, trained on <span id="w_runs"></span> PHREEQC runs, evaluated on a grid of six inputs with the others at their prior medians. Where no training run lies within the usual spacing of the runs for this combination of the six inputs (further than 95% of runs are from their nearest neighbour), the emulator would be extrapolating and the results are greyed out; <span id="w_share"></span> of the grid points are flagged in this way. The sliders move only between grid points, so they cannot leave the precomputed grid.</p>
 <div class="controls" id="w_ctl"></div>
 <div id="w_oor"></div>
 <div class="row" id="w_charts">
 <div class="panel"><h3>Rock dissolved (fraction of applied)</h3><svg id="w_c1" width="420" height="240"></svg></div>
-<div class="panel"><h3>Share of released charge held on exchangers and exported below 60 cm</h3><svg id="w_c2" width="420" height="240"></svg></div>
+<div class="panel"><h3>Share of released charge held on exchangers, past 20 cm and exported below 60 cm</h3><svg id="w_c2" width="420" height="240"></svg></div>
 <div class="panel"><h3>Topsoil (0-20 cm) pH change, treated minus control</h3><svg id="w_c3" width="420" height="240"></svg></div>
 </div>
 <p class="note" id="w_note"></p>
@@ -268,29 +281,35 @@ button.play{border:1.5px solid #000;background:#fff;padding:3px 12px;cursor:poin
 <div class="controls">
 <label class="ctl">Rock rate (t/ha)<select id="m_rate"><option>1</option><option selected>40</option><option>100</option></select></label>
 <label class="ctl">Fertiliser N (kg/ha/yr)<select id="m_n"><option>0</option><option selected>50</option><option>150</option></select></label>
-<label class="ctl">Accounting of non-carbonic weathering<select id="m_acc">
-<option value="A_net">A: porewater anions, net of control</option><option value="A_absolute">A: porewater anions, absolute</option>
-<option value="B_insitu_net">B: Dietzen-Rosing factor, in-situ pH, net</option><option value="B_insitu_gross">B: in-situ pH, gross</option>
-<option value="B_lab_net">B: lab pH, net</option><option value="B_lab_gross">B: lab pH, gross</option><option value="C">C: fertiliser N</option></select></label>
+<label class="ctl">Where removal is counted<select id="m_read"><option value="nfz" selected>At 20 cm: the protocol's near-field zone</option><option value="p60">At 60 cm: alkalinity leaving the model column</option></select></label>
+<label class="ctl">Reading of the acid (non-carbonic) correction<select id="m_acc">
+<option value="B_insitu_net" selected>B: Dietzen-Rosing factor, in-situ pH, on the flux that leaves (headline)</option>
+<option value="A_net">A: porewater anions, rock minus control (no deduction)</option>
+<option value="column_hco3">Bicarbonate the column carries (stricter; not a protocol method)</option>
+<option value="B_lab_net">B: lab pH, on the flux that leaves</option><option value="B_insitu_gross">B: in-situ pH, on gross weathering</option>
+<option value="B_lab_gross">B: lab pH, on gross weathering</option><option value="A_absolute">A: porewater anions, absolute</option><option value="C">C: fertiliser N</option></select></label>
 <label class="ctl">Immobile tracer set (measurement term)<select id="m_par"><option value="basaltic">Basaltic soil parent</option><option value="trachytic">Trachytic soil parent</option></select></label>
 </div>
 <div id="m_msg"></div>
 <div class="row">
-<div class="panel"><h3>Net removal (t CO2e/ha): stored minus project emissions</h3><svg id="m_c1" width="460" height="270"></svg>
-<div class="note">Band: P30 to P90 of the prior Monte Carlo; solid line P50; dashed P30. The table also gives the net value after the measurement penalty (stored minus 0.524 standard errors of the soil mass balance with 30 samples, minus emissions).</div></div>
+<div class="panel"><h3>Net removal (t CO2e/ha): counted minus project emissions</h3><svg id="m_c1" width="460" height="270"></svg>
+<div class="note">Band: P30 to P90 of the prior Monte Carlo; solid line P50; dashed P30. The table also gives the net value after the measurement penalty (counted minus 0.524 standard errors of the soil mass balance with 30 samples, minus emissions). Two readings of where removal is counted are offered: at 20 cm, the protocol's near-field zone on untilled land, and at 60 cm, where alkalinity leaves the model column. Both are model projections; neither is creditable removal.</div></div>
 <div class="panel"><h3>Percentiles by year</h3><div id="m_tab"></div></div>
 <div class="panel"><h3>Value of information of the first measurements</h3>
 <label class="ctl">View<select id="m_voit">
 <option value="__first" selected>First measurements: merged list across targets</option>
-<option value="cert_y30_A_net">Net after measurement penalty, year 30 (method A)</option>
-<option value="net_y30_A_net">Net removal, year 30 (method A)</option>
-<option value="net_y10_A_net">Net removal, year 10 (method A)</option>
-<option value="net_y30_B_insitu_net">Net removal, year 30 (method B, in situ)</option>
-<option value="stored_y30_A_net">Stored removal before emissions, year 30</option>
-<option value="physical_y30">Physical removal (charge leaving the soil), year 30</option>
+<option value="cert_nfz_y30">Counted at 20 cm, net after the soil-balance penalty (floored), year 30</option>
+<option value="net_nfz_y30">Counted at 20 cm, net removal, method B, year 30</option>
+<option value="net_nfz_y30_A_net">Counted at 20 cm, net removal, no acid deduction, year 30</option>
+<option value="net_nfz_y30_column_hco3">Counted at 20 cm, net removal, column bicarbonate, year 30</option>
+<option value="net_nfz_y30_100t">Counted at 20 cm, net removal at 100 t/ha, year 30</option>
+<option value="stored_nfz_y30">Counted at 20 cm before emissions, year 30</option>
+<option value="net_y30_A_net">Counted at 60 cm, net removal, year 30</option>
+<option value="cert_y30_A_net">Counted at 60 cm, net after an unfloored penalty, year 30 (first version's target)</option>
+<option value="physical_y30">Alkalinity leaving 60 cm, year 30</option>
 <option value="tau_y10">Fraction of rock dissolved, year 10 (a fraction, not t/ha)</option>
 </select></label>
-<div id="m_voi"></div><div class="note">Expected gain in the planning P30 of a target if the measurement removed the uncertainty of its inputs (Model 4, D12, D18). The noise floor is the gain the same method finds for random inputs that do nothing. The merged list uses one rule: a gain counts if it clears the floor and is at least 1% of the resolvable gain of its target (mean minus P30); targets in priority order (net after penalty, net, physical removal, fraction dissolved), then gain per euro; each measurement once; no padding. Its ranking index is percentage points of the resolvable gain per 1,000 EUR: it ranks within a target and is not a return, because the net balance is negative from planning P30 to P90. Choose a single target to see every candidate on it; rows marked "no" do not clear the floor and are not ranked. Costs are indicative assumptions (A28).</div></div>
+<div id="m_voi"></div><div class="note">Expected gain in the planning P30 of a target if the measurement removed the uncertainty of its inputs (Model 4, D12, D18). The noise floor is the gain the same method finds for random inputs that do nothing. The merged list uses one rule: a gain counts if it clears the floor and is at least 1% of the resolvable gain of its target (mean minus P30); targets in priority order (net after the penalty at 20 cm floored at zero, net at 20 cm, alkalinity leaving 60 cm, fraction dissolved), then gain per euro; each measurement once; no padding. Its ranking index is percentage points of the resolvable gain per 1,000 EUR: it ranks within a target and is not a return, because the net balance is negative from planning P30 to P90. Choose a single target to see every candidate on it; rows marked "no" do not clear the floor and are not ranked. Costs are indicative assumptions (A28).</div></div>
 </div>
 </section>
 
@@ -436,21 +455,23 @@ function drawWhat(){const ix=G.order.map(a=>+$('w_'+a).value);G.order.forEach((a
  const bad=G.oor[idx]===1;$('w_oor').innerHTML=bad?'<div class="oor">Outside the emulator\'s training runs: no PHREEQC run lies this close to this combination of inputs. Treat these curves as unreliable; run PHREEQC directly for this case.</div>':'';
  $('w_charts').classList.toggle('grey',bad);
  chart($('w_c1'),{series:[{x:G.years,y:sl('release_frac'),marker:true}],xlab:'Years after spreading',ylab:'Fraction dissolved',ymin:0});
- chart($('w_c2'),{series:[{x:G.years,y:sl('sorb_share'),marker:true,label:'held on exchangers'},{x:G.years,y:sl('export_share'),dash:'5 3',marker:true,label:'exported below 60 cm'}],xlab:'Years after spreading',ylab:'Share of released charge',ymin:0,ymax:1.05,legendBottom:true,legendLeft:true});
+ chart($('w_c2'),{series:[{x:G.years,y:sl('sorb_share'),marker:true,label:'held on exchangers'},{x:G.years,y:sl('nfz_share'),dash:'2 2',marker:true,label:'past 20 cm'},{x:G.years,y:sl('export_share'),dash:'5 3',marker:true,label:'exported below 60 cm'}],xlab:'Years after spreading',ylab:'Share of released charge',ymin:0,ymax:1.05,legendBottom:true,legendLeft:true});
  chart($('w_c3'),{series:[{x:G.years,y:sl('dph'),marker:true}],xlab:'Years after spreading',ylab:'pH change'});
- $('w_note').textContent='Other inputs fixed at prior medians: lab pH '+G.fixed.soil_ph_lab+', bulk density '+G.fixed.bulk_density_g_cm3+' g/cm3, water content '+G.fixed.theta_fc+', pH order '+G.fixed.diss_ph_order+', nitrate leaching share '+G.fixed.n_leach_frac+', subsoil bases '+G.fixed.sub_sum_bases_cmolc_kg+' cmolc/kg, fertiliser 50 kg N/ha/yr. Emulator cross-validation RMSE: export share '+fmt(G.rmse.emulator_rmse_export_share_y30,3)+' (year 30), held share '+fmt(G.rmse.emulator_rmse_sorb_share_y30,3)+' (year 30).';}
+ $('w_note').textContent='Other inputs fixed at prior medians: lab pH '+G.fixed.soil_ph_lab+', bulk density '+G.fixed.bulk_density_g_cm3+' g/cm3, water content '+G.fixed.theta_fc+', pH order '+G.fixed.diss_ph_order+', nitrate leaching share '+G.fixed.n_leach_frac+', subsoil bases '+G.fixed.sub_sum_bases_cmolc_kg+' cmolc/kg, fertiliser 50 kg N/ha/yr. Emulator cross-validation RMSE: export share '+fmt(G.rmse.emulator_rmse_export_share_y30,3)+' (year 30), held share '+fmt(G.rmse.emulator_rmse_sorb_share_y30,3)+' (year 30). The share past 20 cm of a held-out run is predicted to within a typical factor of '+fmt(G.ef['40'],2)+' at 40 t/ha and '+fmt(G.ef['100'],2)+' at 100 t/ha.';}
+$('w_runs').textContent=G.runs;$('w_share').textContent=pct(G.oor_share,1);
 G.order.forEach(a=>$('w_'+a).addEventListener('input',drawWhat));drawWhat();
 
 /* ---------------- net removal ---------------- */
-function drawNet(){const r=$('m_rate').value,n=$('m_n').value,acc=$('m_acc').value,par=$('m_par').value;
+function drawNet(){const r=$('m_rate').value,n=$('m_n').value,acc=$('m_acc').value,par=$('m_par').value,nz=$('m_read').value==='nfz';
  const key=r+'t_N'+n+'_'+acc+(par==='trachytic'?'_trachytic':'');const c=D.m4[key];
- if(!c){$('m_msg').innerHTML='<div class="oor">Not run for this combination. All accounting methods were run at 40 t/ha with 50 kg N/ha; other rates and N levels have methods A (net) and B (in-situ, net); the trachytic tracer set was run with method A (net) only.</div>';clear($('m_c1'));$('m_tab').innerHTML='';return;}
- $('m_msg').innerHTML='';const nt=c.net,ce=c.cert;
+ if(!c){$('m_msg').innerHTML='<div class="oor">Not run for this combination. All eight readings of the acid correction were run at 40 t/ha with 50 kg N/ha; other rates and N levels have A (rock minus control), B (in-situ pH, on the flux that leaves) and the column bicarbonate; the trachytic tracer set was run for A and B.</div>';clear($('m_c1'));$('m_tab').innerHTML='';return;}
+ $('m_msg').innerHTML='';const nt=nz?c.net_nfz:c.net;
  chart($('m_c1'),{bands:[{x:nt.year,lo:nt.P30,hi:nt.P90,fill:'#ddd'}],series:[{x:nt.year,y:nt.P50,marker:true,label:'P50'},{x:nt.year,y:nt.P30,dash:'5 3',label:'P30'}],xlab:'Years after spreading',ylab:'t CO2e per ha'});
- const metrics=[['stored','Stored (Equation 4)'],['emissions','Project emissions'],['net','Net removal'],['cert','Net after measurement penalty'],['credit_frac','Creditable fraction of dissolution'],['tau','Fraction of rock dissolved']];
- const rows=[];metrics.forEach(([m,lab])=>{if(!c[m])return;c[m].year.forEach((y,i)=>{rows.push([lab,y,fmt(c[m].P30[i],3),fmt(c[m].P50[i],3),fmt(c[m].P90[i],3)]);});});
+ const metrics=nz?[['stored_nfz','Counted at 20 cm (after acid correction, river and ocean)'],['emissions','Project emissions'],['net_nfz','Net removal'],['cert_nfz','Net after the penalty of a 0-20 cm soil balance, floored at zero'],['credit_frac_nfz','Share of dissolved cations counted'],['nfz_share','Share of released charge past 20 cm'],['tau','Fraction of rock dissolved']]
+  :[['stored','Counted at 60 cm (after acid correction, river and ocean)'],['emissions','Project emissions'],['net','Net removal'],['cert_floor','Net after the soil-balance penalty, floored at zero'],['credit_frac','Share of dissolved cations counted'],['exp_share','Share of released charge past 60 cm'],['tau','Fraction of rock dissolved']];
+ const rows=[];metrics.forEach(([m,lab])=>{if(!c[m])return;const d=(m.indexOf('share')>=0||m.indexOf('credit')>=0)?4:3;c[m].year.forEach((y,i)=>{rows.push([lab,y,fmt(c[m].P30[i],d),fmt(c[m].P50[i],d),fmt(c[m].P90[i],d)]);});});
  $('m_tab').innerHTML=table(['Quantity','Year','P30','P50','P90'],rows);}
-['m_rate','m_n','m_acc','m_par'].forEach(id=>$(id).addEventListener('input',drawNet));drawNet();
+['m_rate','m_n','m_acc','m_par','m_read'].forEach(id=>$(id).addEventListener('input',drawNet));drawNet();
 function sg(v){return ok(v)?(Math.abs(v)<1e-6?'0':String(Number(Number(v).toPrecision(2)))):'n/a';}
 function drawVOI(){const t=$('m_voit').value;
  if(t==='__first'){$('m_voi').innerHTML=table(['Rank','First measurement','Target on which it counts','Gain in P30','Noise floor','Share of resolvable gain (%)','Cost (EUR)','Ranking index'],D.first.map(r=>[r.rank,r.m+(r.marginal?' (marginal)':''),r.target,sg(r.gain)+(r.unit==='fraction'?'':' t CO2e/ha'),sg(r.floor),fmt(r.share,1),fmt(r.cost,0),fmt(r.idx,1)]));return;}
@@ -499,12 +520,10 @@ fillContrasts();drawStats();
 $('s_feas').innerHTML=table(['Layout','Plot side (m)','Plots needed','Plots that fit (upper bound)','Area needed (ha)'],D.stats.feas.map(r=>[r[0],fmt(r[1],0),ok(r[2])?fmt(r[2],0):'n/a',fmt(r[3],0),ok(r[4])?fmt(r[4],1):'n/a']));
 
 /* ---------------- about ---------------- */
-(()=>{const h=D.head;let s='<h3>Headline planning numbers (40 t/ha, 50 kg N/ha, method A net)</h3><table><tr><th>Quantity</th><th>Value</th></tr>';
- if(h.net_40)s+='<tr><td>Net removal P50, t CO2e/ha (years 1, 3, 5, 10, 30)</td><td>'+Object.values(h.net_40).map(v=>fmt(v,2)).join(', ')+'</td></tr>';
- if(h.credit&&h.credit['30'])s+='<tr><td>Creditable fraction of dissolution at year 30 (P30, P50, P90)</td><td>'+h.credit['30'].map(v=>fmt(v,3)).join(', ')+'</td></tr>';
- if(h.emissions!==undefined&&h.emissions!==null)s+='<tr><td>Project emissions by year 30, P50 (t CO2e/ha)</td><td>'+fmt(h.emissions,2)+'</td></tr>';
- if(h.eta_total)s+='<tr><td>River and ocean retention (P5, P30, P50, P95)</td><td>'+h.eta_total.map(v=>fmt(v,3)).join(', ')+'</td></tr>';
- $('a_head').innerHTML=s+'</table>';})();
+(()=>{const h=D.head;let t='<h3>Headline planning numbers (40 t/ha, 50 kg N/ha; model projections, not creditable removal)</h3><table><tr><th>Quantity</th><th>P30 / P50 / P90</th></tr>';
+ h.rows.forEach(r=>{t+='<tr><td>'+r[0]+'</td><td>'+r[1].map(v=>fmt(v,r[2])).join(' / ')+'</td></tr>';});
+ t+='<tr><td>River and ocean retention (P5 / P30 / P50 / P95)</td><td>'+h.eta_total.map(v=>fmt(v,3)).join(' / ')+'</td></tr>';
+ $('a_head').innerHTML=t+'</table><p class="note">Built on '+h.generated+'. A guide for readers who are not specialists, built from the same data files, is in <a href="guide.html">guide.html</a>.</p>';})();
 </script>
 </body>
 </html>
