@@ -412,13 +412,13 @@ m410,data/derived/results.json,"{""keys"": [""model2"", ""emulator_at_design_rat
 m411,data/derived/results.json,"{""keys"": [""model2"", ""emulator_export_share_y30_median_true_pred""]}","""0.0069/0.0072""",0.0069 against 0.0072
 m412,data/derived/results.json,"{""keys"": [""model2"", ""emulator_export_share_y30_mean_true_pred""]}","""0.0310/0.0183""",0.0310 against 0.0183
 m413,data/derived/results.json,"{""keys"": [""model2"", ""emulator_export_share_y30_corr""]}",0.7,0.70
-m414,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel""]}",0.0228623003868109,0.023
-m415,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_y10_on""]}",0.0024555233242043,0.0025
+m414,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel""]}",0.02286230038681095,0.023
+m415,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_y10_on""]}",0.0024555233242043793,0.0025
 m416,data/derived/results.json,"{""keys"": [""model2"", ""training_runs""]}",660,660
-m417,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_training_runs""]}",0.0767318432584924,0.077
+m417,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_training_runs""]}",0.07673184325849249,0.077
 m418,data/derived/results.json,"{""keys"": [""model2"", ""mass_balance_rel_training_runs_worst_year""]}",1,1
-m419,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_training_runs_y10_on""]}",0.0078515265394221,0.0079
-m420,data/derived/results.json,"{""keys"": [""model2"", ""median_abs_mass_balance_rel_training_runs""]}",0.00046366819386545004,0.0005
+m419,data/derived/results.json,"{""keys"": [""model2"", ""max_abs_mass_balance_rel_training_runs_y10_on""]}",0.007851526539422142,0.0079
+m420,data/derived/results.json,"{""keys"": [""model2"", ""median_abs_mass_balance_rel_training_runs""]}",0.0004636681938654854,0.0005
 m421,data/derived/results.json,"{""keys"": [""rockchar"", ""max_mass_balance_rel""]}",0.0029,0.0029
 m422,data/derived/results.json,"{""keys"": [""model4"", ""emulator_check_y30_abs_err_release_frac_max""]}",0.054,0.054
 m423,data/derived/results.json,"{""keys"": [""model4"", ""emulator_check_y30_export_share_phreeqc_vs_emulator_mean""]}","[0.0238, 0.0098]",0.0238 / 0.0098
