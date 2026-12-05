@@ -149,7 +149,8 @@ def test_no_figure_is_typed_into_the_text_of_the_page():
 
 def test_the_wording_is_checked_against_the_figures_it_is_wrapped_around(built):
     P.checked(built)
-    for key, value in (("peat_worst", 1.0), ("trees_soil", [0.5, 2.0]), ("cryptomeria", [1.0, 2.0]), ("biochar_left", [0.4, 0.9])):
+    for key, value in (("peat_worst", 1.0), ("trees_soil", [0.5, 2.0]), ("cryptomeria", [1.0, 2.0]), ("biochar_left", [0.4, 0.9]),
+                       ("forest_plan", 1.0), ("trees", [1.0, 14.0]), ("horizon_yr", 50.0)):
         changed = copy.deepcopy(built)
         changed["factors"][key] = value
         with pytest.raises(SystemExit):

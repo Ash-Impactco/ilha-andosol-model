@@ -362,7 +362,8 @@ def checked(d) -> None:
     f = d["factors"]
     ok = (f["peat_worst"] < 0 < f["peat"][0] and f["trees_soil"][0] < 0 < f["trees_soil"][1]
           and f["cryptomeria"][1] > f["peat"][1] > max(f["forest_upper"], f["trees"][1], f["pasture_soc"][1])
-          and f["biochar_left"][0] > 0.5 and f["forest_plan"] < f["forest_upper"])
+          and f["peat"][0] < min(f["cryptomeria"][0], f["forest_plan"], f["trees"][0])
+          and f["biochar_left"][0] > 0.5 and f["forest_plan"] < f["forest_upper"] and f["horizon_yr"] == 100)
     if not ok:
         raise SystemExit("other_options_page: the figures no longer fit the wording of the page; revise the text of figures()")
 
