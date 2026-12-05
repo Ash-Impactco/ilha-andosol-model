@@ -31,6 +31,7 @@ STEPS = [
     ("stats", "trial_statistics", "Trial statistics: t-test, ANOVA, MANOVA, mixed models, power"),
     ("lab", "lab_simulator", "Lab simulator: batch, columns, mesocosms"),
     ("update", "update_with_field_data", "Field-data updater (fake-data self-test)"),
+    ("cdr", "cdr_options", "Other removal options on Azorean land: desk screening for the site tab"),
     ("explorer", "build_explorer", "Offline interactive explorer"),
     ("report", "build_report", "Report (Markdown and PDF)"),
     ("guide", "build_guide", "Offline guide for non-specialists (same data as the explorer; findings from the report)"),

@@ -16,7 +16,7 @@ import numpy as np
 
 from common import (DATA, FEEDSTOCK_LABEL, OUT, RAW, load_quarry_oxides, oxide_eq_per_kg,
                     steinour_isometric, update_results)
-from references import REF
+from references import REF, write_used
 
 # --------------------------------------------------------------------------
 # Published inputs (values typed from the cited papers; see notes for table/page)
@@ -252,10 +252,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(frows[0].keys())); w.writeheader(); w.writerows(frows)
     write_csv(DATA / "feedstock_parameters.csv",
               ["parameter", "value", "low", "high", "units", "source", "notes"], build_feedstock_rows(frows, q, priv), 5)
-    with open(DATA / "references_used.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["key", "citation"])
-        for k, v in REF.items():
-            w.writerow([k, v])
+    write_used(DATA / "references_used.csv")
 
     def pick(label_start, incl, eta_start):
         r = [x for x in frows if x["feedstock"].startswith(label_start) and x["include_Na_K"] == incl and x["eta"].startswith(eta_start)][0]
