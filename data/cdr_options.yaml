@@ -7,16 +7,19 @@
 #     in references.py;
 #   * ranges, not single values; `basis` says whether a range is one published range or bounds taken across sources;
 #   * `kind` is "removal" or "avoided emission" or "both"; the page never books an avoided emission as removal;
-#   * `verdict` is "fits", "conditional" or "poor fit": this study's judgement, with the reason in `why`;
-#   * `land` names the land class an option takes, so that the case study cannot give one hectare to two options;
+#   * `verdict` is "fits", "conditional" or "poor fit": this study's judgement, with the reason in `why`. Enhanced
+#     weathering, the reference, is "open": whether it works here is the question the model itself studies;
+#   * the words of an option (`name`, `short`, `lasts`, `base`, `why`, `what`, `caveats`) carry no figures; figures
+#     live in the evidence entries, and the page formats them from there. `lasts` and `why` are this study's reading;
+#   * `zones` says where on the island an option sits; in the area tool one hectare of pasture goes to one use only;
 #   * figures at island scale are screening arithmetic done in code, labelled as such wherever they are shown.
 #
-# Planned options: biochar from local biomass; native forest restoration and production forestry; peatland
-# rewetting; pasture soil carbon; hedgerows and trees in pasture; CO2 mineral storage in basalt with geothermal
-# energy (with direct air capture or biogenic CO2). Ocean options: a short note only (the question was about land).
-# Case study: chosen by the evidence (the island with published land-cover, forestry and peat figures).
-# Interactive part: a clickable island cross-section and sliders for area that return ranges per option, never one
-# figure summed across different durabilities.
+# Besides `value`, `low`, `high` and `sd`, an entry may carry further numbers read in the same place of the same
+# source (for example `rotation_yr`, `since`, `year`), so that the page never has to type one.
+#
+# What the file holds: the evidence; the zones of the island cross-section; nine options (enhanced weathering as
+# the reference, biochar, native forest, production forestry, peat, pasture soil carbon, trees in pasture, the
+# geothermal plants' CO2 into basalt, direct air capture); what was not screened; the case study.
 meta:
   written: 5 December 2026
   status: screening written; nothing here is measured or creditable removal
@@ -47,7 +50,7 @@ evidence:
   az_fra_forest_share: {value: 0.21, unit: fraction, what: "Forest cover of the Azores (232 thousand ha) in the FAO country report; cryptomeria 22% and Pittosporum undulatum about 43% of it; one regional forest inventory, of 2007", ref: fra2025pt, read: "introduction"}
   az_pittosporum_ha_2011: {value: 24000, unit: ha, what: "Area occupied by Pittosporum undulatum in the Azores (49% of the forested area in that paper's count); found in 62% of 547 one-km2 samples, from sea level to about 800 m, most often between 100 and 400 m", ref: lourenco2011, read: "abstract"}
   # ---- woody biomass -------------------------------------------------------------------------------------
-  smg_pittosporum_agb_t_yr: {value: 11903, unit: "t dry matter/yr", what: "São Miguel: above-ground biomass of Pittosporum undulatum available each year on a 26-year rotation of the area mapped as dominated by it (127 stands sampled on three islands)", ref: borgessilva2018, read: "abstract; dry-weight basis from borgessilva_slides"}
+  smg_pittosporum_agb_t_yr: {value: 11903, rotation_yr: 26, unit: "t dry matter/yr", what: "São Miguel: above-ground biomass of Pittosporum undulatum available each year on a 26-year rotation of the area mapped as dominated by it (127 stands sampled on three islands)", ref: borgessilva2018, read: "abstract; dry-weight basis from borgessilva_slides"}
   ter_pittosporum_agb_t_yr: {value: 2594, unit: "t dry matter/yr", what: "Terceira: same estimate", ref: borgessilva2018, read: "abstract"}
   gra_pittosporum_agb_t_yr: {value: 1570, unit: "t dry matter/yr", what: "Graciosa: same estimate", ref: borgessilva2018, read: "abstract"}
   az_cryptomeria_harvest_m3_yr: {value: 100000, unit: "m3/yr", what: "Cryptomeria wood harvested per year in the Azores from about 1.3 km2 approved for felling; about 30% becomes by-products (sawdust, bark) with little or no commercial use", ref: lima2024, read: "introduction"}
@@ -74,7 +77,7 @@ evidence:
   ew_tree_c: {low: 185.5, high: 247.7, unit: "Mg C/ha", what: "Exotic woodland, carbon in trees: Pico 247.7 (se 34.4), Terceira 185.5 (se 23.5); the São Miguel mean of 4,569.4 (se 1,472.3) comes from a few old stands on small plots and is not used here", ref: borgessilva2022, read: "table 7", basis: "Pico and Terceira means"}
   forest_soil_c_top: {low: 25.8, high: 100.0, unit: "Mg C/ha", what: "Soil carbon in the sampled top layer under forest: 25.8 to 30.4 on Pico, 65.1 to 89.5 on São Miguel, 76.1 to 100.0 on Terceira; no significant difference between forest types", ref: borgessilva2022, read: "table 7 and results", basis: "range of the nine means"}
   # ---- the region's greenhouse gas inventory -----------------------------------------------------------
-  az_ghg_2024_mt: {value: 2.09, unit: "Mt CO2e", what: "Greenhouse gas emissions of the Azores in 2024 without land use (energy 48.1%, agriculture 46.0%, waste 5.8%; up 70.4% on 1990); uncertainty given as 8.4%", ref: irerpa2026, read: "summary"}
+  az_ghg_2024_mt: {value: 2.09, year: 2024, unit: "Mt CO2e", what: "Greenhouse gas emissions of the Azores in 2024 without land use (energy 48.1%, agriculture 46.0%, waste 5.8%; up 70.4% on 1990); uncertainty given as 8.4%", ref: irerpa2026, read: "summary"}
   az_agri_ghg_2024_kt: {value: 961.8, unit: "kt CO2e", what: "Emissions of the agriculture sector in 2024 (up 94.6% on 1990)", ref: irerpa2026, read: "sector overview"}
   az_lulucf_2024_t: {value: -125404, y1990: -409796, y2023: 71213, unit: "t CO2", what: "Net balance of land use, land-use change and forestry in 2024 (a net sink; it was -409,796 t in 1990 and a net source of 71,213 t in 2023): forest -141 kt, forest products -45 kt, cropland +58 kt. The sink has shrunk mainly because more production forest is being felled", ref: irerpa2026, read: "sector overview and annex totals"}
   az_inventory_land_shares: {value: 0.56, unit: fraction, what: "Pasture as a share of land use in the inventory's land classes (forest 24%); emissions from drained or rewetted organic soils are marked not estimated", ref: irerpa2026, read: "land-use key messages and completeness table"}
@@ -87,7 +90,7 @@ evidence:
   # ---- restoration already done on São Miguel (the case study) ------------------------------------------
   smg_sci_ha: {value: 2010, unit: ha, what: "Site of Community Importance Serra da Tronqueira / Planalto dos Graminhais, east of São Miguel (municipalities of Nordeste and Povoação), designated through the project", ref: life_laurissilva, read: "results"}
   smg_peat_restored_ha: {low: 75, high: 83, unit: ha, what: "Peatland actively restored on the Graminhais plateau: 75 ha (layman's report; cattle removed, drainage ditches closed, invasive Gunnera removed, peat mosses inoculated) to 81 or 83 ha (LIFE database and the project's summary); a further 24 ha conserved next to it by the forestry service", ref: life_laurissilva, read: "results; also spea_layman and panorama_priolo", basis: "range across the three accounts"}
-  smg_laurel_restored_ha: {low: 350, high: 450, unit: ha, what: "Native laurel forest restored in the same area since 2003 by removing invasive plants and planting more than 200,000 native plants: over 350 ha (295 ha humid, 31 ha mesic laurel forest) in one account, more than 450 ha in the same page's summary", ref: panorama_priolo, read: "building blocks and impacts", basis: "the two figures on the page"}
+  smg_laurel_restored_ha: {low: 350, high: 450, since: 2003, unit: ha, what: "Native laurel forest restored in the same area since 2003 by removing invasive plants and planting more than 200,000 native plants: over 350 ha (295 ha humid, 31 ha mesic laurel forest) in one account, more than 450 ha in the same page's summary", ref: panorama_priolo, read: "building blocks and impacts", basis: "the two figures on the page"}
   smg_terraspriolo: {value: 56, unit: ha, what: "LIFE Terras do Priolo (2013 to 2019): 56 ha of altitude laurel forest restored as a protective ring, 26 ha of mesic laurel forest (8 ha of it pure Pittosporum undulatum stands), 6 ha along a watercourse, between 300 and 800 m, with 277,000 native plants", ref: life_terraspriolo, read: "results"}
   smg_lifeip_targets: {value: 373, unit: ha, what: "LIFE IP Azores Natura proposal for this area: recovery of 373 ha of laurel and juniper forest (300 ha in another line of the same document), and 16 ha of degraded cryptomeria plantation converted to natural vegetation; the plateau's bogs were modified in the second half of the twentieth century to make cattle pasture", ref: lifeip_proposal, read: "sub-actions C.5.2 and C.5.5"}
   smg_protected_habitats: {value: 1785, unit: ha, what: "Natural forest habitats in the two protected areas of the project (1,308 ha laurel forest, 168 ha juniper forest, 309 ha heath) and 99 ha of peat habitats", ref: spea_layman, read: "page 2"}
@@ -139,7 +142,7 @@ options:
     kind: removal
     lasts: "Very long for the carbon that reaches the sea as bicarbonate; how much gets there, and when, is what this model studies."
     base: "This model; no field data yet."
-    verdict: conditional
+    verdict: open
     why: "It is the subject of the rest of this site. The rock, the pasture and the rain are there; whether it gives a net removal on these soils depends on measurements that have not been made. The headline findings on the home page say what the model shows so far."
     what: "Crushed basalt is spread on grazed pasture. As it dissolves, carbon dioxide from soil air becomes dissolved bicarbonate, which has to leave the soil and reach the sea to count."
     caveats: ["Nothing has been spread. See the Results and Limits pages."]
@@ -150,7 +153,7 @@ options:
     short: "Biochar"
     zones: [woodland, pasture]
     kind: removal
-    lasts: "Centuries for most of the carbon. The share left after a hundred years depends on the kiln temperature and on how warm the soil is."
+    lasts: "Most of the carbon in the biochar is still there after a hundred years in the model used here. The share depends on the kiln temperature and on how warm the soil is."
     base: "Azorean figures for the wood supply; a global model for yield and persistence."
     verdict: fits
     why: "The feedstock exists and cutting it is already wanted: Pittosporum undulatum is the main invasive tree, and felling cryptomeria leaves by-products with little use. Biochar can share a pasture with basalt, which the rock-char part of this model studies. The supply is small, so the yearly tonnage is modest."
@@ -186,7 +189,7 @@ options:
     lasts: "Until felling, unless the wood goes into products that last. Stands are felled after about three decades."
     base: "Azorean figures, the uptake rate quoted through a second source."
     verdict: conditional
-    why: "Fast uptake, short stay. The stands take up carbon quickly, but felling returns most of it within decades, and the region's land-use sink has shrunk since the first inventory year. Its best part in a removal plan is as the source of long-lived timber and of residues for biochar."
+    why: "Fast uptake, short stay. The stands take up carbon quickly, but they are felled after a few decades, so the carbon on a given hectare rises and falls, and the region's land-use sink has shrunk since the first inventory year as more production forest is felled. Its best part in a removal plan is as the source of long-lived timber and of residues for biochar."
     what: "Planted stands of Cryptomeria japonica, grown for timber on a rotation."
     caveats:
       - "The uptake figure is cited through secondary sources, not read in the original."
@@ -199,13 +202,13 @@ options:
     zones: [peat]
     kind: avoided emission
     lasts: "The saving lasts while the peat stays wet. The carbon already in the peat stays where it is."
-    base: "Azorean maps of peat; emission factors from northern Europe, because nothing has been measured on Azorean peat."
+    base: "Azorean maps of peat; default emission factors for the temperate zone, because nothing has been measured on Azorean peat."
     verdict: fits
-    why: "The largest effect per hectare of anything screened here, with gains for water and nature, and restoration is already under way on two islands. But it is an avoided emission, not a removal: it stops degraded peat from giving off carbon. It belongs in a climate plan, not in a removal claim."
+    why: "Per hectare only a growing plantation comes higher in this screening, and the saving comes with gains for water and nature. Restoration is already under way on São Miguel. But it is an avoided emission, not a removal: it stops degraded peat from giving off carbon. It belongs in a climate plan, not in a removal claim."
     what: "Cattle are taken off, drainage ditches are closed, invasive plants removed and peat mosses brought back, so that the peat stays wet."
     caveats:
       - "The factors are for drained peat under grassland. How much of the degraded Azorean peat is drained in that sense is not established."
-      - "Rewetted peat gives off methane. With the highest methane factor of the default range the first years show a net warming, not a saving."
+      - "Rewetted peat gives off methane. With the highest methane factor of the default range the result is a net warming, not a saving."
       - "The regional inventory does not estimate emissions from drained or rewetted organic soils."
     evidence: [ter_peat_ha, ter_peat_degraded_ha, az_peat_original_ha, filipe_complex, smg_graminhais_peat_ha, smg_peat_restored_ha, peat_ef_grass_poor_c, peat_ef_rewetted_poor_c, peat_drained_grass_poor_co2e, peat_rewetted_co2e, peat_rewet_meta_c, az_inventory_land_shares]
     refs: [mendes2019, mendes2021, spongeboost, spea_layman, paul2018, ipcc2014wet, darusman2023, irerpa2026]
@@ -214,7 +217,7 @@ options:
     short: "Pasture soil carbon"
     zones: [pasture]
     kind: removal
-    lasts: "Only while the practice continues. The gain levels off and is lost again if the management changes."
+    lasts: "Only while the practice continues: carbon gained through management can be lost again if the management changes."
     base: "A global synthesis; no Azorean trial was found."
     verdict: conditional
     why: "Pasture is most of the farmland, so the area is there. But Andosols already hold a great deal of organic carbon, a small yearly change is hard to measure against that stock, and the gain is easily reversed. It is worth having as a side effect of good grazing, not as a removal to rely on."
@@ -247,7 +250,7 @@ options:
     lasts: "Very long: the carbon turns into carbonate minerals in the rock."
     base: "Azorean figures for the plants; field evidence from Iceland and other basalt sites."
     verdict: conditional
-    why: "The islands have the basalt, the hot reservoirs and the wells, and a plant of the same kind in Iceland already does this. But the gas comes from the volcano, so storing it avoids an emission; it does not take carbon out of the air. No storage study for the Azores was found."
+    why: "The islands have the basalt, the hot reservoirs and the wells, and a geothermal plant in Iceland already does this. But the gas comes from the volcano, so storing it avoids an emission; it does not take carbon out of the air. No storage study for the Azores was found."
     what: "The CO2 that comes up with the geothermal fluid is caught, dissolved in water and injected into basalt, where it reacts to carbonate minerals."
     caveats:
       - "Whether the reservoir rock and the water supply suit injection has not been studied here."

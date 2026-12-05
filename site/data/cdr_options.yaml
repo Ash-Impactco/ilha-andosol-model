@@ -1,0 +1,282 @@
+# Other carbon removal options on Azorean land: screening inputs for the site tab "Other options" (DECISIONS D30).
+# Read by models/cdr_options.py, which writes data/derived/cdr_options.json; models/build_site.py builds the tab from that.
+#
+# Rules of this file (tests/test_cdr_options.py checks them):
+#   * every number carries `ref`, a key of models/references.py, and was read in the fetched text of that source in
+#     the session of 5 December 2026 (nothing is taken from memory); a source read only as an abstract is tagged so
+#     in references.py;
+#   * ranges, not single values; `basis` says whether a range is one published range or bounds taken across sources;
+#   * `kind` is "removal" or "avoided emission" or "both"; the page never books an avoided emission as removal;
+#   * `verdict` is "fits", "conditional" or "poor fit": this study's judgement, with the reason in `why`. Enhanced
+#     weathering, the reference, is "open": whether it works here is the question the model itself studies;
+#   * the words of an option (`name`, `short`, `lasts`, `base`, `why`, `what`, `caveats`) carry no figures; figures
+#     live in the evidence entries, and the page formats them from there. `lasts` and `why` are this study's reading;
+#   * `zones` says where on the island an option sits; in the area tool one hectare of pasture goes to one use only;
+#   * figures at island scale are screening arithmetic done in code, labelled as such wherever they are shown.
+#
+# Besides `value`, `low`, `high` and `sd`, an entry may carry further numbers read in the same place of the same
+# source (for example `rotation_yr`, `since`, `year`), so that the page never has to type one.
+#
+# What the file holds: the evidence; the zones of the island cross-section; nine options (enhanced weathering as
+# the reference, biochar, native forest, production forestry, peat, pasture soil carbon, trees in pasture, the
+# geothermal plants' CO2 into basalt, direct air capture); what was not screened; the case study.
+meta:
+  written: 5 December 2026
+  status: screening written; nothing here is measured or creditable removal
+# ------------------------------------------------------------------------------------------------------------
+# EVIDENCE: one entry per figure or statement read in a fetched source. `ref` is a key of models/references.py.
+# `read` says where in the source it was seen. Nothing below is from memory.
+# ------------------------------------------------------------------------------------------------------------
+evidence:
+  # ---- land use and forest cover -----------------------------------------------------------------------
+  az_uaa_2019_ha: {value: 120632, unit: ha, what: "Utilised agricultural area of the Azores, 2019 agricultural census (52% of the region's area)", ref: reaa2023, read: "page Superfície agrícola e florestal"}
+  az_pasture_share_of_uaa_2019: {value: 0.75, unit: fraction, what: "Permanent pasture as a share of the utilised agricultural area, 2019 (lowest 50% on Terceira, highest 97% on Corvo)", ref: reaa2023, read: "page Superfície agrícola e florestal"}
+  az_pasture_share_of_region_2019: {value: 0.39, unit: fraction, what: "Permanent pasture as a share of the region's total area, 2019", ref: reaa2023, read: "page Síntese"}
+  az_forest_area_ha: {value: 71500, unit: ha, what: "Forest area of the Azores in the 2007 regional forest inventory, as reported in 2023: about 22.2 thousand ha of forest stands (production forest) and 49.3 thousand ha of other forest areas; about 30% of the region", ref: reaa2023, read: "page Superfície agrícola e florestal"}
+  az_production_forest_ha: {value: 22200, unit: ha, what: "Forest stands (production forest), 2007 inventory; 54% of it on São Miguel; production forest covers 16% of São Miguel", ref: reaa2023, read: "page Superfície agrícola e florestal"}
+  az_pittosporum_share_of_forest: {value: 0.33, unit: fraction, what: "Share of the regional forest area occupied by Pittosporum undulatum (about 11.7 thousand ha on Pico alone)", ref: reaa2023, read: "page Superfície agrícola e florestal"}
+  az_cryptomeria_share_of_production_forest: {value: 0.56, unit: fraction, what: "Cryptomeria japonica as a share of production forest area (acacia 20%, eucalyptus 16%); São Miguel holds 66% of the regional cryptomeria production area; about two thirds of production forest is private, mean holding 4.2 ha", ref: reaa2023, read: "page Floresta de produção"}
+  az_wood_stock_m3: {value: 5000000, unit: m3, what: "Standing wood of cryptomeria and eucalyptus estimated by the regional forest service: about 5 million m3 (over 4 million cryptomeria) on 13.4 thousand ha (11 thousand ha cryptomeria)", ref: reaa2023, read: "page Floresta de produção"}
+  az_cryptomeria_ha: {value: 12698, unit: ha, what: "Cryptomeria stands in the Azores, pure and mixed; about 4,500 ha managed by the regional government, 2,119 ha of those on São Miguel", ref: drrf_cripto, read: "page text"}
+  smg_cryptomeria_ha: {value: 8540.5, unit: ha, what: "São Miguel: area of stands with Cryptomeria japonica as dominant species (2007 inventory as tabulated in 2017)", ref: prac2017, read: "table 6.3.9"}
+  smg_pittosporum_ha: {value: 3750.3, unit: ha, what: "São Miguel: area dominated by Pittosporum undulatum (table 6.3.17 of the same report gives 3,701.36 ha)", ref: prac2017, read: "table 6.3.9"}
+  smg_acacia_ha: {value: 2955.7, unit: ha, what: "São Miguel: area dominated by Acacia melanoxylon", ref: prac2017, read: "table 6.3.9"}
+  smg_eucalyptus_ha: {value: 684.2, unit: ha, what: "São Miguel: area dominated by Eucalyptus globulus", ref: prac2017, read: "table 6.3.9"}
+  smg_forest_ha: {value: 16540.8, unit: ha, what: "São Miguel: forest area (the report gives 49,343.2 ha for the region, 21.2% of its land use)", ref: prac2017, read: "forest paragraph"}
+  ter_cryptomeria_ha: {value: 1609.9, unit: ha, what: "Terceira: area dominated by Cryptomeria japonica", ref: prac2017, read: "table 6.3.9"}
+  ter_eucalyptus_ha: {value: 2575.0, unit: ha, what: "Terceira: area dominated by Eucalyptus globulus", ref: prac2017, read: "table 6.3.9"}
+  ter_pittosporum_ha: {value: 1347.9, unit: ha, what: "Terceira: area dominated by Pittosporum undulatum", ref: prac2017, read: "table 6.3.9"}
+  pic_pittosporum_ha: {value: 11705.1, unit: ha, what: "Pico: area dominated by Pittosporum undulatum", ref: prac2017, read: "table 6.3.9"}
+  az_fra_forest_share: {value: 0.21, unit: fraction, what: "Forest cover of the Azores (232 thousand ha) in the FAO country report; cryptomeria 22% and Pittosporum undulatum about 43% of it; one regional forest inventory, of 2007", ref: fra2025pt, read: "introduction"}
+  az_pittosporum_ha_2011: {value: 24000, unit: ha, what: "Area occupied by Pittosporum undulatum in the Azores (49% of the forested area in that paper's count); found in 62% of 547 one-km2 samples, from sea level to about 800 m, most often between 100 and 400 m", ref: lourenco2011, read: "abstract"}
+  # ---- woody biomass -------------------------------------------------------------------------------------
+  smg_pittosporum_agb_t_yr: {value: 11903, rotation_yr: 26, unit: "t dry matter/yr", what: "São Miguel: above-ground biomass of Pittosporum undulatum available each year on a 26-year rotation of the area mapped as dominated by it (127 stands sampled on three islands)", ref: borgessilva2018, read: "abstract; dry-weight basis from borgessilva_slides"}
+  ter_pittosporum_agb_t_yr: {value: 2594, unit: "t dry matter/yr", what: "Terceira: same estimate", ref: borgessilva2018, read: "abstract"}
+  gra_pittosporum_agb_t_yr: {value: 1570, unit: "t dry matter/yr", what: "Graciosa: same estimate", ref: borgessilva2018, read: "abstract"}
+  az_cryptomeria_harvest_m3_yr: {value: 100000, unit: "m3/yr", what: "Cryptomeria wood harvested per year in the Azores from about 1.3 km2 approved for felling; about 30% becomes by-products (sawdust, bark) with little or no commercial use", ref: lima2024, read: "introduction"}
+  # ---- forest carbon -------------------------------------------------------------------------------------
+  az_cryptomeria_c_stock_gg: {value: 2816, per_ha: 217, sd: 1594, unit: "Gg C", what: "Carbon stock of the Azorean cryptomeria forest on 12,968 ha, about 217 Mg C/ha", ref: abreu2011, read: "as quoted in borgessilva2022, discussion"}
+  az_cryptomeria_c_rate: {value: 8.36, sd: 3.93, unit: "t C/ha/yr", what: "Carbon uptake of cryptomeria stands in the Azores, whole tree (stem, crown and root); given there as about 30 t CO2/ha/yr", ref: abreu2011, read: "as quoted on florestaspt"}
+  az_cryptomeria_rotation_yr: {value: 30, unit: yr, what: "Minimum rotation of cryptomeria stands in the Azores; yearly growth can exceed 20 m3/ha; São Miguel stands average 32 years", ref: borgessilva2022, read: "discussion"}
+  ter_native_forest_c_mg_ha: {value: 239.17, unit: "Mg/ha", what: "Carbon estimated for natural forest on Terceira by a 2012 master's thesis, about 75% of it in Juniperus brevifolia, as quoted by the paper; the paper's own plots found natural forest to hold the least tree carbon of the three forest types on all three islands", ref: borgessilva2022, read: "discussion"}
+  forest_types_finding: {value: null, unit: text, what: "90 stands on São Miguel, Terceira and Pico (10 natural, 10 production, 10 exotic woodland per island): tree carbon largest in production forest and lowest in natural forest, except very high values in old exotic woodland on São Miguel; soil carbon differed between islands, not between forest types; natural forest is the hotspot of plant diversity", ref: borgessilva2022, read: "abstract, results, conclusion"}
+  pico_invest_pools: {value: null, unit: text, what: "Carbon pools used for Pico in a land-use study (literature values, not measured on Pico), Mg C/ha: cryptomeria 206.4 above ground and 51.9 below; grassland 0.23 above, 0.02 below, 89.9 in soil; bog 658 in soil (a British value). Bogs stored by far the most carbon per hectare", ref: vergilio2016, read: "table of pools and discussion"}
+  # ---- peatland ------------------------------------------------------------------------------------------
+  ter_peat_ha: {value: 3011, unit: ha, what: "Peatland on Terceira: forested 1,324.84 ha (44%), bog 421.54 ha (14%), fen 90.33 ha (3%), degraded 1,174.29 ha (39%); 46% still in natural condition; 82% inside the Natural Park", ref: mendes2019, read: "summary; areas by class from table 1 of mendes2021"}
+  ter_peat_degraded_ha: {value: 1174.29, unit: ha, what: "Degraded peatland on Terceira", ref: mendes2021, read: "table 1 (based on mendes2019)"}
+  az_peat_original_ha: {value: 35000, unit: ha, what: "Estimated original peatland area of the Azores; less than 30% persists and more than half of that is degraded or under pressure, mainly from use as pasture", ref: mendes2019, read: "introduction; same figures in mendes2021"}
+  filipe_complex: {value: 12.57, unit: ha, what: "Criação do Filipe peatland complex, Terceira, 450 m a.s.l.: peat up to 7 m deep, about 207,910 m3 of peat; peatland within a 200 ha buffer fell from 64 ha in 1958 to 21 ha in 2018; margins ploughed to pasture in the 1980s; water table lower than in 1998; the authors ask for cattle to be removed and for an active restoration plan, and cite work showing grazed Azorean peatland can regenerate once cattle are removed", ref: mendes2021, read: "results and discussion"}
+  smg_graminhais_peat_ha: {value: 100, unit: ha, what: "Graminhais Plateau: the largest peatland area on São Miguel, more than 100 ha; degraded by grazing and invasive plants; restoration under two LIFE projects (LIFE07 NAT/P/000630 and LIFE17 IPE/PT/00010)", ref: spongeboost, read: "page text", bound: lower}
+  life_ip_azores_natura: {value: 19087522, unit: EUR, what: "LIFE IP Azores Natura, 2019 to 2027: total eligible budget; target habitats include active raised bogs (7110), bog woodland (91D0), degraded raised bogs (7120), blanket bogs (7130), endemic juniper forest (9560) and Macaronesian laurel forest (9360)", ref: lifeazoresnatura, read: "page text"}
+  # ---- geothermal energy and mineral storage -----------------------------------------------------------
+  carbfix_pilot: {value: 0.95, unit: fraction, what: "Share of the CO2 injected in the 2012 Carbfix pilot in Iceland that mineralised, mainly as calcium carbonate, in under two years at 20 to 50 degC; the Coda Terminal project aims at 3 Mt CO2 a year and tests seawater as the carrier", ref: galeczka2026, read: "highlights and introduction"}
+  # ---- forest carbon measured on plots (Borges Silva et al. 2022, table 7; mean and standard error, Mg C/ha) -----
+  # Plots are 10 m x 10 m, so per-hectare values scale up single large trees; soil is the top 5 to 10 cm only.
+  nf_tree_c: {low: 133.2, high: 147.4, unit: "Mg C/ha", what: "Natural forest, carbon in trees above and below ground: Pico 147.4 (se 34.9), São Miguel 133.2 (se 22.9), Terceira 145.6 (se 14.1)", ref: borgessilva2022, read: "table 7", basis: "range of the three island means"}
+  pf_tree_c: {low: 475.0, high: 797.1, unit: "Mg C/ha", what: "Production forest, carbon in trees: Pico 526.8 (se 56.9), São Miguel 475.0 (se 82.4), Terceira 797.1 (se 87.2); far above the 217 Mg C/ha of the regional estimate (abreu2011), which this study prefers for whole stands", ref: borgessilva2022, read: "table 7", basis: "range of the three island means"}
+  ew_tree_c: {low: 185.5, high: 247.7, unit: "Mg C/ha", what: "Exotic woodland, carbon in trees: Pico 247.7 (se 34.4), Terceira 185.5 (se 23.5); the São Miguel mean of 4,569.4 (se 1,472.3) comes from a few old stands on small plots and is not used here", ref: borgessilva2022, read: "table 7", basis: "Pico and Terceira means"}
+  forest_soil_c_top: {low: 25.8, high: 100.0, unit: "Mg C/ha", what: "Soil carbon in the sampled top layer under forest: 25.8 to 30.4 on Pico, 65.1 to 89.5 on São Miguel, 76.1 to 100.0 on Terceira; no significant difference between forest types", ref: borgessilva2022, read: "table 7 and results", basis: "range of the nine means"}
+  # ---- the region's greenhouse gas inventory -----------------------------------------------------------
+  az_ghg_2024_mt: {value: 2.09, year: 2024, unit: "Mt CO2e", what: "Greenhouse gas emissions of the Azores in 2024 without land use (energy 48.1%, agriculture 46.0%, waste 5.8%; up 70.4% on 1990); uncertainty given as 8.4%", ref: irerpa2026, read: "summary"}
+  az_agri_ghg_2024_kt: {value: 961.8, unit: "kt CO2e", what: "Emissions of the agriculture sector in 2024 (up 94.6% on 1990)", ref: irerpa2026, read: "sector overview"}
+  az_lulucf_2024_t: {value: -125404, y1990: -409796, y2023: 71213, unit: "t CO2", what: "Net balance of land use, land-use change and forestry in 2024 (a net sink; it was -409,796 t in 1990 and a net source of 71,213 t in 2023): forest -141 kt, forest products -45 kt, cropland +58 kt. The sink has shrunk mainly because more production forest is being felled", ref: irerpa2026, read: "sector overview and annex totals"}
+  az_inventory_land_shares: {value: 0.56, unit: fraction, what: "Pasture as a share of land use in the inventory's land classes (forest 24%); emissions from drained or rewetted organic soils are marked not estimated", ref: irerpa2026, read: "land-use key messages and completeness table"}
+  # ---- peat emission factors (IPCC Wetlands Supplement Tier 1, temperate zone; none measured in the Azores) ----
+  peat_ef_grass_poor_c: {value: 5.3, low: 3.7, high: 6.9, unit: "t CO2-C/ha/yr", what: "Drained grassland on nutrient-poor organic soil, CO2 (7 studies); nutrient-rich: 3.6 (1.8 to 5.4) shallow-drained, 6.1 (5.1 to 7.3) deep-drained", ref: ipcc2014wet, read: "table 1 of paul2018; same values in table A1 of goodrich2025", basis: "mean and 95% confidence interval"}
+  peat_ef_rewetted_poor_c: {value: -0.23, low: -0.64, high: 0.18, unit: "t CO2-C/ha/yr", what: "Rewetted nutrient-poor organic soil, CO2 (43 studies; natural sites are included in this class); nutrient-rich 0.50 (-0.71 to 1.71)", ref: ipcc2014wet, read: "table 1 of paul2018", basis: "mean and 95% confidence interval"}
+  peat_drained_grass_poor_co2e: {value: 23.2, unit: "t CO2e/ha/yr", what: "Worked example with the Tier 1 factors: all soil emissions of drained nutrient-poor grassland (CO2 with dissolved carbon 20.53, methane 0.70, nitrous oxide 2.01)", ref: cxc2014, read: "table 5"}
+  peat_rewetted_co2e: {value: 1.7, ch4: 1.72, ch4_low: 0.06, ch4_high: 8.32, unit: "t CO2e/ha/yr", what: "Same worked example for rewetted organic soil (CO2 0.004, methane 1.72, nitrous oxide taken as negligible); methane after rewetting 1.72 (0.06 to 8.32) on nutrient-poor soil", ref: cxc2014, read: "tables 3 and 5"}
+  peat_rewet_meta_c: {value: 1.343, sd: 0.36, unit: "t CO2-C/ha/yr", what: "Average fall in CO2 emission after rewetting drained peat in a meta-analysis (methane rose by 0.033 t CH4-C/ha/yr); the authors call rewetting a way of avoiding emissions", ref: darusman2023, read: "conclusions"}
+  # ---- restoration already done on São Miguel (the case study) ------------------------------------------
+  smg_sci_ha: {value: 2010, unit: ha, what: "Site of Community Importance Serra da Tronqueira / Planalto dos Graminhais, east of São Miguel (municipalities of Nordeste and Povoação), designated through the project", ref: life_laurissilva, read: "results"}
+  smg_peat_restored_ha: {low: 75, high: 83, unit: ha, what: "Peatland actively restored on the Graminhais plateau: 75 ha (layman's report; cattle removed, drainage ditches closed, invasive Gunnera removed, peat mosses inoculated) to 81 or 83 ha (LIFE database and the project's summary); a further 24 ha conserved next to it by the forestry service", ref: life_laurissilva, read: "results; also spea_layman and panorama_priolo", basis: "range across the three accounts"}
+  smg_laurel_restored_ha: {low: 350, high: 450, since: 2003, unit: ha, what: "Native laurel forest restored in the same area since 2003 by removing invasive plants and planting more than 200,000 native plants: over 350 ha (295 ha humid, 31 ha mesic laurel forest) in one account, more than 450 ha in the same page's summary", ref: panorama_priolo, read: "building blocks and impacts", basis: "the two figures on the page"}
+  smg_terraspriolo: {value: 56, unit: ha, what: "LIFE Terras do Priolo (2013 to 2019): 56 ha of altitude laurel forest restored as a protective ring, 26 ha of mesic laurel forest (8 ha of it pure Pittosporum undulatum stands), 6 ha along a watercourse, between 300 and 800 m, with 277,000 native plants", ref: life_terraspriolo, read: "results"}
+  smg_lifeip_targets: {value: 373, unit: ha, what: "LIFE IP Azores Natura proposal for this area: recovery of 373 ha of laurel and juniper forest (300 ha in another line of the same document), and 16 ha of degraded cryptomeria plantation converted to natural vegetation; the plateau's bogs were modified in the second half of the twentieth century to make cattle pasture", ref: lifeip_proposal, read: "sub-actions C.5.2 and C.5.5"}
+  smg_protected_habitats: {value: 1785, unit: ha, what: "Natural forest habitats in the two protected areas of the project (1,308 ha laurel forest, 168 ha juniper forest, 309 ha heath) and 99 ha of peat habitats", ref: spea_layman, read: "page 2"}
+  # ---- geothermal power on São Miguel and Terceira, and what Iceland does with its CO2 ---------------------
+  smg_geothermal_2025: {value: 161.7, share_of_demand: 0.329, unit: "GWh/yr", what: "Geothermal electricity generated on São Miguel in 2025 by two binary plants in the Ribeira Grande field (23 MW net together): 32.9% of the island's demand; Terceira's Pico Alto plant (3.5 MW net) gave 4.1 GWh; planned additions (12 MW and 5 MW) are expected to lift the São Miguel share to 51% by 2027", ref: nunes2026, read: "abstract, Azores section and conclusions"}
+  smg_geothermal_co2_t_day: {value: 90, unit: "t CO2/day", what: "CO2 released together by the two geothermal plants on São Miguel (about a tenth of the 1,030 t a day that Furnas volcano emits naturally); reservoir at about 240 degC reached by wells 1 to 1.5 km deep on the north flank of Fogo volcano; geothermal power avoided about 87,000 t CO2 in 2018", ref: franco2019, read: "page text"}
+  hellisheidi_injection: {value: 12000, share_of_plant: 0.34, unit: "t CO2/yr", what: "CO2 from the Hellisheiði geothermal plant in Iceland captured and injected into basalt below 900 m, about 34% of the plant's emissions; about 60% of it mineralised within four months, and the report notes that part of the rest stays dissolved for an undetermined time", ref: diamond2025, read: "project maturity and proof of containment"}
+  # ---- biochar from wood (Woolf et al. 2021; the carbon fraction and permanence functions are in models/rockchar.py) ----
+  wood_ash_frac: {value: 0.022, sd: 0.039, unit: "mass fraction, dry matter", what: "Ash content of wood (507 samples in the Phyllis2 database)", ref: woolf2021, read: "table 1"}
+  wood_c_daf: {value: 0.507, sd: 0.021, unit: "mass fraction, dry and ash-free", what: "Carbon content of wood (488 samples)", ref: woolf2021, read: "table 1"}
+  wood_lignin_pct: {value: 24.7, sd: 6.8, unit: "% of dry matter", what: "Lignin content of wood (136 samples)", ref: woolf2021, read: "table 1"}
+  biochar_yield_eq: {value: null, unit: text, what: "Yield of dry, ash-free biochar per unit of dry, ash-free feedstock: 0.1261 + 0.5391 exp(-0.004 T) + 0.002733 L, with T the pyrolysis temperature and L the lignin content in per cent (146 values from 18 articles, R2 0.65). The supporting information of the source regression (woolf2014) prints T in kelvin and lignin as a mass fraction; the text of the 2021 paper as fetched gives no unit. models/cdr_options.py compares both readings with the paper's own table 2 and carries both: kelvin gives the lower yield (ASSUMPTIONS A40)", ref: woolf2021, read: "equation 3, in the repository copy of the paper (open-science.canada.ca); woolf2014 supporting information, equation 5"}
+  biochar_fc_wood: {low: 0.70, high: 0.81, unit: "mass fraction, dry matter", what: "Organic carbon fraction of wood biochar by pyrolysis class: 0.70 (sd 0.05) at 350 to 450 degC, 0.77 (0.06) at 450 to 600 degC, 0.81 (0.07) at 600 degC and above", ref: woolf2021, read: "table 2"}
+  rice_ash_frac: {value: 0.179, sd: 0.039, unit: "mass fraction, dry matter", what: "Ash content of rice residues (42 samples); used only to test the reading of the yield equation on a high-ash feedstock", ref: woolf2021, read: "table 1"}
+  rice_lignin_pct: {value: 17.9, sd: 9.6, unit: "% of dry matter", what: "Lignin content of rice residues (13 samples); used only for the same test", ref: woolf2021, read: "table 1"}
+  biochar_fc_rice: {low: 0.46, high: 0.48, unit: "mass fraction, dry matter", what: "Organic carbon fraction of biochar from rice residues by pyrolysis class: 0.46 (sd 0.05), 0.48 (0.06), 0.48 (0.07)", ref: woolf2021, read: "table 2"}
+  # ---- soil carbon under managed grassland; trees and hedgerows in farmland (not Azorean studies) ---------------
+  # The agroforestry rows were read through a text extraction of tables 2 and 3 that does not keep the row grouping
+  # reliably: "cool temperate, Europe" is this study's reading of where the rows sit, not a quotation.
+  grass_soc_improved: {value: 0.47, grazing: 0.28, low: 0.105, high: 1.0, unit: "t C/ha/yr", what: "Soil carbon gain under improved grassland management, average over all studies of a global synthesis; the abstract gives rates from 0.105 to more than 1 by practice (grazing management 0.28, sowing legumes 0.66, fertilisation 0.57); only 48.9% of grazing-management studies found a gain, and conversion of native vegetation to pasture gave 0.02, not different from zero (a loss of 0.84 in the newer temperate studies of forest turned into pasture)", ref: conant2017, read: "abstract, results and discussion"}
+  silvopasture_biomass_c: {value: 2.17, below_low: 0.29, below_high: 0.83, trees_per_ha: 225, sd: 1.05, low: 1.12, high: 3.17, unit: "t C/ha/yr", what: "Carbon stored each year in the above-ground biomass of trees in silvopasture, cool temperate Europe (4 studies, 225 trees/ha, sd 126); below ground 0.56 (0.29 to 0.83)", ref: cardinael2018, read: "table 3"}
+  silvopasture_soc: {value: 0.19, sd: 0.41, low: -0.27, high: 0.76, unit: "t C/ha/yr", what: "Change in soil carbon when grassland becomes silvopasture, cool temperate Europe (5 studies): the range spans a loss and a gain", ref: cardinael2018, read: "table 2"}
+  hedgerow_biomass_c_km: {value: 0.47, below_low: 0.09, below_high: 0.15, sd: 0.13, low: 0.36, high: 0.61, unit: "t C per km of hedgerow per year", what: "Carbon stored each year in the above-ground biomass of hedgerows, cool temperate Europe (3 studies; the table gives hedgerows per kilometre, not per hectare of field); below ground 0.11 (0.09 to 0.15)", ref: cardinael2018, read: "table 3"}
+  hedgerow_soc_cropland: {value: 0.68, sd: 0.34, low: 0.26, high: 0.99, unit: "t C/ha/yr", what: "Soil carbon gain where a hedgerow replaces cropland, cool temperate Europe (4 studies); the table has no pooled figure for hedgerows planted on grassland", ref: cardinael2018, read: "table 2"}
+  # ---- growth of native forest: nothing published for the Azores; the nearest inventory-based figure -----------
+  nf_c_increment_hierro: {low: 1.55, high: 4.63, unit: "t C/ha/yr", what: "Yearly carbon increment of trees from national forest inventory plots on El Hierro, Canary Islands: 1.55 in the Morella faya and Erica arborea forest (2,669.5 ha, stock 94.6 Mg C/ha) and 4.63 in stands of native and non-native broadleaves (123.1 ha, stock 74.1 Mg C/ha). Not an Azorean measurement", ref: cruzperez2024, read: "table 1"}
+  laurel_mature_c_canaries: {value: 413.2, sd: 149.5, unit: "Mg C/ha", what: "Average carbon density of humid laurel forest in the Canary Islands, modelled from inventory plots, laser scanning and satellite data", ref: otto2026, read: "abstract"}
+  az_nf_growth_gap: {value: null, unit: text, what: "The authors of the Azorean forest carbon study say that growth rates of natural forest are needed for better estimates of carbon uptake and call for tree-ring studies; the searches of 5 December 2026 found no published growth rate for Azorean natural forest", ref: borgessilva2022, read: "discussion"}
+  # ---- standards and field evidence for mineral storage ------------------------------------------------------
+  isometric_pathways: {value: null, unit: text, what: "Isometric groups its protocols into six pathways: biomass carbon removal and storage, enhanced weathering, mineralisation, direct air capture, marine, biosphere", ref: isometric_protocols, read: "protocols page"}
+  mineralised_fraction_sites: {low: 0.60, high: 0.95, unit: fraction, what: "Share of injected CO2 fixed as carbonate minerals at field sites: Carbfix pilot, Iceland (20 to 33 degC) 95% in 24 months by one method and 72% (sd 5) by another; CarbFix2, Iceland (above 250 degC) 60% in 4 months; Wallula, USA (36 degC) 60% in 24 months; Jizan, Saudi Arabia (45 degC) 70% in 10 months", ref: diamond2025, read: "table in section 2.6"}
+# ------------------------------------------------------------------------------------------------------------
+# OPTIONS. The words are this study's; they carry no figures. Every figure shown for an option is computed in
+# models/cdr_options.py from the evidence ids listed under `evidence`. `zones` are the parts of the island
+# cross-section on the page. `verdict` and `why` are this study's judgement, not a finding of any source.
+# ------------------------------------------------------------------------------------------------------------
+zones:
+  lowland: {name: "Coast and lowland", what: "Towns, crops, quarries and, on the north slope of São Miguel, the geothermal plants."}
+  pasture: {name: "Pasture on the slopes", what: "Grazed permanent pasture on Andosols: most of the farmland, and the land this model is about."}
+  woodland: {name: "Invasive woodland and production forest", what: "Stands of Pittosporum undulatum, the main invasive tree, and planted cryptomeria."}
+  upland_forest: {name: "Native forest of the uplands", what: "What is left of the laurel and juniper forest, and the land where it is being restored."}
+  peat: {name: "Upland peat", what: "Bogs and peaty ground of the wet plateaus, much of it degraded by grazing."}
+  underground: {name: "Basalt and the geothermal reservoir", what: "Young basalt and, at depth, the hot reservoir that the geothermal plants tap."}
+options:
+  - id: erw
+    name: "Enhanced weathering of basalt on pasture"
+    short: "Rock on pasture"
+    zones: [pasture]
+    kind: removal
+    lasts: "Very long for the carbon that reaches the sea as bicarbonate; how much gets there, and when, is what this model studies."
+    base: "This model; no field data yet."
+    verdict: open
+    why: "It is the subject of the rest of this site. The rock, the pasture and the rain are there; whether it gives a net removal on these soils depends on measurements that have not been made. The headline findings on the home page say what the model shows so far."
+    what: "Crushed basalt is spread on grazed pasture. As it dissolves, carbon dioxide from soil air becomes dissolved bicarbonate, which has to leave the soil and reach the sea to count."
+    caveats: ["Nothing has been spread. See the Results and Limits pages."]
+    evidence: []
+    refs: [isoEW]
+  - id: biochar
+    name: "Biochar from invasive wood and forestry residues"
+    short: "Biochar"
+    zones: [woodland, pasture]
+    kind: removal
+    lasts: "Most of the carbon in the biochar is still there after a hundred years in the model used here. The share depends on the kiln temperature and on how warm the soil is."
+    base: "Azorean figures for the wood supply; a global model for yield and persistence."
+    verdict: fits
+    why: "The feedstock exists and cutting it is already wanted: Pittosporum undulatum is the main invasive tree, and felling cryptomeria leaves by-products with little use. Biochar can share a pasture with basalt, which the rock-char part of this model studies. The supply is small, so the yearly tonnage is modest."
+    what: "Wood is heated with little air. Part of its carbon stays behind as charcoal, which is worked into the soil; the rest goes back to the air in the kiln."
+    caveats:
+      - "Gross figure: emissions from harvest, transport and the kiln are not subtracted."
+      - "The yearly supply assumes that the stands regrow on a rotation. If the aim is to remove the invader for good, the wood is there once, and what grows afterwards decides the balance."
+      - "The change in the carbon standing in the harvested woodland is not counted."
+      - "The yield equation can be read in two ways; the range covers both (Assumptions, A40)."
+    evidence: [smg_pittosporum_agb_t_yr, ter_pittosporum_agb_t_yr, gra_pittosporum_agb_t_yr, az_cryptomeria_harvest_m3_yr, wood_ash_frac, wood_c_daf, wood_lignin_pct, biochar_yield_eq, biochar_fc_wood, az_pittosporum_ha_2011]
+    refs: [woolf2021, woolf2014, borgessilva2018, lima2024, lourenco2011]
+  - id: native_forest
+    name: "Native forest restoration (laurel and juniper forest)"
+    short: "Native forest"
+    zones: [upland_forest, pasture]
+    kind: removal
+    lasts: "As long as the forest stands. Storms, invasive plants and a change of land use can undo it."
+    base: "Carbon stocks measured on Azorean plots; the growth rate is from the Canary Islands, because none is published for the Azores."
+    verdict: conditional
+    why: "Carbon is gained only where native forest takes the place of pasture or bare ground. Where it replaces invasive woodland or cryptomeria, as most of the restoration on São Miguel has done, the plots measured on the islands hold less carbon in the trees of natural forest than in the stands it replaces. The case for it is nature and water first, and it grows slowly."
+    what: "Invasive plants are cleared and native trees planted or allowed to return."
+    caveats:
+      - "Tree carbon only; soil carbon did not differ between forest types on the measured plots."
+      - "The planning figure is the increment of a native forest type on El Hierro; the upper bound is from stands there that include non-native broadleaves."
+      - "Young plantings on exposed uplands may store less in their first decades; no figure was found."
+    evidence: [nf_tree_c, ew_tree_c, pf_tree_c, forest_types_finding, nf_c_increment_hierro, laurel_mature_c_canaries, az_nf_growth_gap, smg_laurel_restored_ha, smg_terraspriolo]
+    refs: [borgessilva2022, cruzperez2024, otto2026, spea_layman, life_terraspriolo]
+  - id: cryptomeria
+    name: "Production forestry (cryptomeria)"
+    short: "Plantation forestry"
+    zones: [woodland]
+    kind: removal
+    lasts: "Until felling, unless the wood goes into products that last. Stands are felled after about three decades."
+    base: "Azorean figures, the uptake rate quoted through a second source."
+    verdict: conditional
+    why: "Fast uptake, short stay. The stands take up carbon quickly, but they are felled after a few decades, so the carbon on a given hectare rises and falls, and the region's land-use sink has shrunk since the first inventory year as more production forest is felled. Its best part in a removal plan is as the source of long-lived timber and of residues for biochar."
+    what: "Planted stands of Cryptomeria japonica, grown for timber on a rotation."
+    caveats:
+      - "The uptake figure is cited through secondary sources, not read in the original."
+      - "A plantation of one exotic species; restoration projects are converting some stands to native forest."
+    evidence: [az_cryptomeria_c_rate, az_cryptomeria_c_stock_gg, az_cryptomeria_rotation_yr, az_cryptomeria_ha, smg_cryptomeria_ha, az_cryptomeria_harvest_m3_yr, az_lulucf_2024_t]
+    refs: [abreu2011, florestaspt, borgessilva2022, drrf_cripto, prac2017, lima2024, irerpa2026]
+  - id: peat
+    name: "Peatland rewetting and restoration"
+    short: "Peat rewetting"
+    zones: [peat]
+    kind: avoided emission
+    lasts: "The saving lasts while the peat stays wet. The carbon already in the peat stays where it is."
+    base: "Azorean maps of peat; default emission factors for the temperate zone, because nothing has been measured on Azorean peat."
+    verdict: fits
+    why: "Per hectare only a growing plantation comes higher in this screening, and the saving comes with gains for water and nature. Restoration is already under way on São Miguel. But it is an avoided emission, not a removal: it stops degraded peat from giving off carbon. It belongs in a climate plan, not in a removal claim."
+    what: "Cattle are taken off, drainage ditches are closed, invasive plants removed and peat mosses brought back, so that the peat stays wet."
+    caveats:
+      - "The factors are for drained peat under grassland. How much of the degraded Azorean peat is drained in that sense is not established."
+      - "Rewetted peat gives off methane. With the highest methane factor of the default range the result is a net warming, not a saving."
+      - "The regional inventory does not estimate emissions from drained or rewetted organic soils."
+    evidence: [ter_peat_ha, ter_peat_degraded_ha, az_peat_original_ha, filipe_complex, smg_graminhais_peat_ha, smg_peat_restored_ha, peat_ef_grass_poor_c, peat_ef_rewetted_poor_c, peat_drained_grass_poor_co2e, peat_rewetted_co2e, peat_rewet_meta_c, az_inventory_land_shares]
+    refs: [mendes2019, mendes2021, spongeboost, spea_layman, paul2018, ipcc2014wet, darusman2023, irerpa2026]
+  - id: pasture_soc
+    name: "Soil carbon in pasture (grazing management, legumes)"
+    short: "Pasture soil carbon"
+    zones: [pasture]
+    kind: removal
+    lasts: "Only while the practice continues: carbon gained through management can be lost again if the management changes."
+    base: "A global synthesis; no Azorean trial was found."
+    verdict: conditional
+    why: "Pasture is most of the farmland, so the area is there. But Andosols already hold a great deal of organic carbon, a small yearly change is hard to measure against that stock, and the gain is easily reversed. It is worth having as a side effect of good grazing, not as a removal to rely on."
+    what: "Changes in grazing, sown legumes or better grass species that leave more carbon in the soil."
+    caveats:
+      - "Fewer than half of the grazing-management studies in the synthesis found a gain."
+      - "Gains from fertiliser bring nitrous oxide with them, which the synthesis does not count."
+    evidence: [grass_soc_improved, az_pasture_share_of_uaa_2019, az_uaa_2019_ha]
+    refs: [conant2017, reaa2023, auxtero2009]
+  - id: trees_pasture
+    name: "Trees and hedgerows in pasture"
+    short: "Trees in pasture"
+    zones: [pasture]
+    kind: removal
+    lasts: "As long as the trees stand."
+    base: "A global review, rows for temperate Europe; nothing Azorean."
+    verdict: fits
+    why: "It keeps the pasture in use and can share it with basalt and biochar. Wood and roots add carbon each year, while the soil may gain or lose a little. The figures come from continental Europe and should be read as an order of magnitude."
+    what: "Scattered trees, shelter belts or hedgerows planted in grazed land."
+    caveats:
+      - "The soil figure spans a loss and a gain, so it is shown apart and not added."
+      - "The table rows were read through a text extraction; their grouping by climate is this study's reading."
+    evidence: [silvopasture_biomass_c, silvopasture_soc, hedgerow_biomass_c_km, hedgerow_soc_cropland]
+    refs: [cardinael2018]
+  - id: geo_co2
+    name: "Storing the geothermal plants' own CO2 in basalt"
+    short: "Geothermal CO2 into rock"
+    zones: [underground, lowland]
+    kind: avoided emission
+    lasts: "Very long: the carbon turns into carbonate minerals in the rock."
+    base: "Azorean figures for the plants; field evidence from Iceland and other basalt sites."
+    verdict: conditional
+    why: "The islands have the basalt, the hot reservoirs and the wells, and a geothermal plant in Iceland already does this. But the gas comes from the volcano, so storing it avoids an emission; it does not take carbon out of the air. No storage study for the Azores was found."
+    what: "The CO2 that comes up with the geothermal fluid is caught, dissolved in water and injected into basalt, where it reacts to carbonate minerals."
+    caveats:
+      - "Whether the reservoir rock and the water supply suit injection has not been studied here."
+      - "The share captured at the Icelandic plant is used as the starting point; a larger share is an assumption."
+    evidence: [smg_geothermal_co2_t_day, smg_geothermal_2025, hellisheidi_injection, carbfix_pilot, mineralised_fraction_sites]
+    refs: [franco2019, nunes2026, galeczka2026, matter2016, diamond2025]
+  - id: dac
+    name: "Direct air capture with storage in basalt"
+    short: "Air capture"
+    zones: [underground, lowland]
+    kind: removal
+    lasts: "Very long, for the same reason."
+    base: "Field evidence from Iceland; nothing Azorean."
+    verdict: poor fit
+    why: "It needs a storage site that has been studied and a large supply of clean power and heat. Neither is in place: no storage study for the Azores was found, and geothermal power covers only part of São Miguel's demand, so the rest of the grid still has to be supplied first."
+    what: "Machines take CO2 straight from the air; it is then injected into basalt as above."
+    caveats: ["Not sized here: no figure is given, because none would rest on Azorean evidence."]
+    evidence: [smg_geothermal_2025, mineralised_fraction_sites]
+    refs: [nunes2026, diamond2025]
+not_screened:
+  - "Ocean methods. The question was about land. Isometric lists a marine pathway; nothing was read on it for this page."
+  - "Bioenergy with carbon capture and storage, and burying biomass. Nothing was read on them for this page."
+  - "Costs, and whether any option could earn certified credits. National and European carbon market rules were not read, so this page says nothing on eligibility."
+case_study:
+  island: "São Miguel"
+  site: "Serra da Tronqueira and Planalto dos Graminhais"
+  comparison: "Terceira"
+  evidence: [smg_sci_ha, smg_peat_restored_ha, smg_laurel_restored_ha, smg_terraspriolo, smg_lifeip_targets, smg_protected_habitats, smg_graminhais_peat_ha, life_ip_azores_natura, ter_peat_ha, ter_peat_degraded_ha, filipe_complex]
+  refs: [life_laurissilva, life_terraspriolo, spea_layman, panorama_priolo, lifeip_proposal, spongeboost, lifeazoresnatura, mendes2019, mendes2021]

@@ -41,7 +41,7 @@
    "kind": "removal",
    "lasts": "Very long for the carbon that reaches the sea as bicarbonate; how much gets there, and when, is what this model studies.",
    "base": "This model; no field data yet.",
-   "verdict": "conditional",
+   "verdict": "open",
    "why": "It is the subject of the rest of this site. The rock, the pasture and the rain are there; whether it gives a net removal on these soils depends on measurements that have not been made. The headline findings on the home page say what the model shows so far.",
    "what": "Crushed basalt is spread on grazed pasture. As it dissolves, carbon dioxide from soil air becomes dissolved bicarbonate, which has to leave the soil and reach the sea to count.",
    "caveats": [
@@ -61,7 +61,7 @@
     "pasture"
    ],
    "kind": "removal",
-   "lasts": "Centuries for most of the carbon. The share left after a hundred years depends on the kiln temperature and on how warm the soil is.",
+   "lasts": "Most of the carbon in the biochar is still there after a hundred years in the model used here. The share depends on the kiln temperature and on how warm the soil is.",
    "base": "Azorean figures for the wood supply; a global model for yield and persistence.",
    "verdict": "fits",
    "why": "The feedstock exists and cutting it is already wanted: Pittosporum undulatum is the main invasive tree, and felling cryptomeria leaves by-products with little use. Biochar can share a pasture with basalt, which the rock-char part of this model studies. The supply is small, so the yearly tonnage is modest.",
@@ -141,7 +141,7 @@
    "lasts": "Until felling, unless the wood goes into products that last. Stands are felled after about three decades.",
    "base": "Azorean figures, the uptake rate quoted through a second source.",
    "verdict": "conditional",
-   "why": "Fast uptake, short stay. The stands take up carbon quickly, but felling returns most of it within decades, and the region's land-use sink has shrunk since the first inventory year. Its best part in a removal plan is as the source of long-lived timber and of residues for biochar.",
+   "why": "Fast uptake, short stay. The stands take up carbon quickly, but they are felled after a few decades, so the carbon on a given hectare rises and falls, and the region's land-use sink has shrunk since the first inventory year as more production forest is felled. Its best part in a removal plan is as the source of long-lived timber and of residues for biochar.",
    "what": "Planted stands of Cryptomeria japonica, grown for timber on a rotation.",
    "caveats": [
     "The uptake figure is cited through secondary sources, not read in the original.",
@@ -175,13 +175,13 @@
    ],
    "kind": "avoided emission",
    "lasts": "The saving lasts while the peat stays wet. The carbon already in the peat stays where it is.",
-   "base": "Azorean maps of peat; emission factors from northern Europe, because nothing has been measured on Azorean peat.",
+   "base": "Azorean maps of peat; default emission factors for the temperate zone, because nothing has been measured on Azorean peat.",
    "verdict": "fits",
-   "why": "The largest effect per hectare of anything screened here, with gains for water and nature, and restoration is already under way on two islands. But it is an avoided emission, not a removal: it stops degraded peat from giving off carbon. It belongs in a climate plan, not in a removal claim.",
+   "why": "Per hectare only a growing plantation comes higher in this screening, and the saving comes with gains for water and nature. Restoration is already under way on São Miguel. But it is an avoided emission, not a removal: it stops degraded peat from giving off carbon. It belongs in a climate plan, not in a removal claim.",
    "what": "Cattle are taken off, drainage ditches are closed, invasive plants removed and peat mosses brought back, so that the peat stays wet.",
    "caveats": [
     "The factors are for drained peat under grassland. How much of the degraded Azorean peat is drained in that sense is not established.",
-    "Rewetted peat gives off methane. With the highest methane factor of the default range the first years show a net warming, not a saving.",
+    "Rewetted peat gives off methane. With the highest methane factor of the default range the result is a net warming, not a saving.",
     "The regional inventory does not estimate emissions from drained or rewetted organic soils."
    ],
    "evidence": [
@@ -217,7 +217,7 @@
     "pasture"
    ],
    "kind": "removal",
-   "lasts": "Only while the practice continues. The gain levels off and is lost again if the management changes.",
+   "lasts": "Only while the practice continues: carbon gained through management can be lost again if the management changes.",
    "base": "A global synthesis; no Azorean trial was found.",
    "verdict": "conditional",
    "why": "Pasture is most of the farmland, so the area is there. But Andosols already hold a great deal of organic carbon, a small yearly change is hard to measure against that stock, and the gain is easily reversed. It is worth having as a side effect of good grazing, not as a removal to rely on.",
@@ -276,7 +276,7 @@
    "lasts": "Very long: the carbon turns into carbonate minerals in the rock.",
    "base": "Azorean figures for the plants; field evidence from Iceland and other basalt sites.",
    "verdict": "conditional",
-   "why": "The islands have the basalt, the hot reservoirs and the wells, and a plant of the same kind in Iceland already does this. But the gas comes from the volcano, so storing it avoids an emission; it does not take carbon out of the air. No storage study for the Azores was found.",
+   "why": "The islands have the basalt, the hot reservoirs and the wells, and a geothermal plant in Iceland already does this. But the gas comes from the volcano, so storing it avoids an emission; it does not take carbon out of the air. No storage study for the Azores was found.",
    "what": "The CO2 that comes up with the geothermal fluid is caught, dissolved in water and injected into basalt, where it reacts to carbonate minerals.",
    "caveats": [
     "Whether the reservoir rock and the water supply suit injection has not been studied here.",
@@ -360,6 +360,7 @@
  },
  "factors": {
   "c_to_co2": 3.6641,
+  "horizon_yr": 100.0,
   "kiln_c": [
    400.0,
    700.0
@@ -383,6 +384,10 @@
   "biochar_share_of_wood_c": [
    0.216887,
    0.350477
+  ],
+  "biochar_left": [
+   0.63,
+   0.856
   ],
   "peat": [
    3.20089,
@@ -849,6 +854,7 @@
   },
   "smg_pittosporum_agb_t_yr": {
    "value": 11903,
+   "rotation_yr": 26,
    "unit": "t dry matter/yr",
    "what": "São Miguel: above-ground biomass of Pittosporum undulatum available each year on a 26-year rotation of the area mapped as dominated by it (127 stands sampled on three islands)",
    "ref": "borgessilva2018",
@@ -1008,6 +1014,7 @@
   },
   "az_ghg_2024_mt": {
    "value": 2.09,
+   "year": 2024,
    "unit": "Mt CO2e",
    "what": "Greenhouse gas emissions of the Azores in 2024 without land use (energy 48.1%, agriculture 46.0%, waste 5.8%; up 70.4% on 1990); uncertainty given as 8.4%",
    "ref": "irerpa2026",
@@ -1100,6 +1107,7 @@
   "smg_laurel_restored_ha": {
    "low": 350,
    "high": 450,
+   "since": 2003,
    "unit": "ha",
    "what": "Native laurel forest restored in the same area since 2003 by removing invasive plants and planting more than 200,000 native plants: over 350 ha (295 ha humid, 31 ha mesic laurel forest) in one account, more than 450 ha in the same page's summary",
    "ref": "panorama_priolo",

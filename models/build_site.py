@@ -4,7 +4,8 @@ Pages: a landing page with the five headline findings; the guide and the explore
 as a web page with the PDF; methods (what each model does as its code documents it, the PHREEQC input of the central
 case with the feedstock composition withheld, the statistical approach, and where each part meets the protocol);
 parameters and priors; every figure with the tables behind it; validation; assumptions, decisions, limits and the
-review; the lab plan and the field templates; the protocol checklist; the references with their DOIs.
+review; the lab plan and the field templates; a screening of other carbon removal options on Azorean land (the
+text, drawing and area tool are in models/other_options_page.py); the protocol checklist; the references with their DOIs.
 
 Rules the builder enforces and fails on:
   * sources come only from `git ls-files --cached --others --exclude-standard`, so nothing ignored (data/raw,
@@ -36,6 +37,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import other_options_page
 from build_report import NAME, headline_findings
 from common import FEEDSTOCK_LABEL, OUT, ROOT, load_config, load_results
 
@@ -50,7 +52,7 @@ NAV = [("index.html", "Home"), ("guide.html", "Guide"), ("explorer.html", "Explo
        ("methods.html", "Methods"), ("parameters.html", "Parameters"), ("results.html", "Results"),
        ("validation.html", "Validation"), ("assumptions.html", "Assumptions"), ("decisions.html", "Decisions"),
        ("limitations.html", "Limits"), ("review.html", "Review"), ("lab-and-field.html", "Lab and field"),
-       ("requirements.html", "Protocol checklist"), ("references.html", "References")]
+       (other_options_page.FILE, "Other options"), ("requirements.html", "Protocol checklist"), ("references.html", "References")]
 
 DESCRIBE = [
     ("guide.html", "Guide", "For readers who are not specialists: the five findings with the evidence behind each, the story of one tonne "
@@ -73,6 +75,9 @@ DESCRIBE = [
     ("review.html", "Review", "The independent review: what was checked, what was wrong, and the log of every fix."),
     ("lab-and-field.html", "Lab plan and field templates", "The lab test plan, and the templates in which lab and field results are "
      "entered so that the model can be updated."),
+    (other_options_page.FILE, "Other options", "A desk screening, kept apart from the model: what else could remove carbon on Azorean "
+     "land, or avoid an emission, beside rock on pasture. A drawing of the island shows where each option sits, a case study from São "
+     "Miguel applies the published ranges, and an area tool lets the reader change the areas. Every figure links to its source."),
     ("requirements.html", "Protocol checklist", "Requirement by requirement: what the protocol asks and how the plan meets it."),
     ("references.html", "References", "Every source used, with its DOI where one exists."),
     ("readme.html", "Repository guide", "How the repository is laid out and how to rerun everything."),
@@ -702,13 +707,22 @@ def lab_and_field() -> None:
          [(2, "lab", t1), (2, "field", t2), (2, "templates", "Templates")])
 
 
+def other_options(keys, md) -> None:
+    """The tab "Other options": a desk screening built from data/derived/cdr_options.json (DECISIONS D30)."""
+    d = json.loads(read("data/derived/cdr_options.json"))
+    df = pd.read_csv(src("data/references_used.csv"), dtype=str, keep_default_na=False)
+    title, body, toc = other_options_page.render(d, headline_findings(md), keys, dict(zip(df.key, df.citation)))
+    page(other_options_page.FILE, title, body, toc)
+
+
 def references() -> dict:
     df = pd.read_csv(src("data/references_used.csv"), dtype=str, keep_default_na=False)
     keys = set(df.key)
     rows = "".join(f'<tr id="{esc(k)}"><td><code>{esc(k)}</code></td><td>{plain(c)}</td></tr>' for k, c in zip(df.key, df.citation))
     n_doi = int(df.citation.str.contains(r"10\.\d{4,9}/").sum())
     page("references.html", "References",
-         f'<p>{len(df)} sources are cited by the models, the tables and the report; {n_doi} carry a DOI, which links to the publisher. '
+         f'<p>{len(df)} sources are cited by the models, the tables, the report and the screening of <a href="{other_options_page.FILE}">'
+         f'other options</a>; {n_doi} carry a DOI, which links to the publisher. '
          'The marks in square brackets say how each source was used, as recorded in the reference list of the repository. '
          '<a href="data/references_used.csv">Download as CSV</a>; the DOI check is in <a href="data/doi_check.csv">doi_check.csv</a>.</p>'
          f'<div class="tw"><table><thead><tr><th>Key</th><th>Citation</th></tr></thead><tbody>{rows}</tbody></table></div>')
@@ -774,7 +788,7 @@ def main() -> None:
 
     md = read(f"report/{NAME}.md")
     res = load_results()
-    (SITE / "style.css").write_text(CSS, encoding="utf-8")
+    (SITE / "style.css").write_text(CSS + other_options_page.STYLE, encoding="utf-8")
     copy("report/interactive/guide.html", "guide.html")
     copy("report/interactive/explorer.html", "explorer.html")
     copy(f"report/{NAME}.pdf", f"{NAME}.pdf")
@@ -783,7 +797,8 @@ def main() -> None:
     tables = sorted(f.split("/")[-1] for f in VISIBLE if re.fullmatch(r"data/derived/[^/]+\.(csv|json)", f))
     for t in tables:
         copy(f"data/derived/{t}", f"data/{t}")
-    for rel in ("data/andosol_parameters.csv", "data/feedstock_parameters.csv", "data/references_used.csv", "config.yaml"):
+    for rel in ("data/andosol_parameters.csv", "data/feedstock_parameters.csv", "data/references_used.csv", "data/cdr_options.yaml",
+                "config.yaml"):
         copy(rel, "data/" + rel.split("/")[-1])
 
     keys = references()
@@ -799,6 +814,7 @@ def main() -> None:
     limitations(md)
     md_page("review.html", "REVIEW.md")
     lab_and_field()
+    other_options(keys, md)
     md_page("requirements.html", "report/protocol_requirements.md")
     md_page("readme.html", "README.md")
 

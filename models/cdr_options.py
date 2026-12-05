@@ -28,10 +28,11 @@ from rockchar import C_TO_CO2, biochar_carbon_frac, f_perm
 SRC = DATA / "cdr_options.yaml"
 DEST = OUT / "cdr_options.json"
 KINDS = ("removal", "avoided emission", "both")
-VERDICTS = ("fits", "conditional", "poor fit")
+VERDICTS = ("fits", "conditional", "poor fit", "open")     # "open" is for the reference option, which the model itself studies
 WORDS = ("name", "short", "lasts", "base", "why", "what")
 CLASS_T = (400.0, 525.0, 650.0)         # one temperature inside each pyrolysis class of Woolf et al. (2021), for the check of table 2
 ALLOWED_IN_WORDS = ("CO2", "A40")       # the only places where a digit may stand in the words of an option
+HORIZON = 100                           # years over which the persistence of biochar carbon is counted
 
 
 def load() -> dict:
@@ -94,10 +95,10 @@ def yield_check(ev) -> dict:
 
 
 def stored_per_t_wood(ev, t_c, soil_t, kelvin=False):
-    """t CO2 still held after 100 years in the biochar made from one tonne of dry wood (gross: no process emissions)."""
+    """t CO2 still held after HORIZON years in the biochar made from one tonne of dry wood (gross: no process emissions)."""
     ash = ev["wood_ash_frac"]["value"]
     carbon = (1.0 - ash) * biochar_yield(t_c, ev["wood_lignin_pct"]["value"], kelvin) * biochar_carbon_frac(t_c, 0.0)
-    return carbon * f_perm(t_c, soil_t, 100) * C_TO_CO2
+    return carbon * f_perm(t_c, soil_t, HORIZON) * C_TO_CO2
 
 
 def _find(cfg, key):
@@ -129,16 +130,18 @@ def factors(d) -> dict:
     tt, ss = np.meshgrid(np.arange(float(kiln["low"]), float(kiln["high"]) + 0.5, 1.0),
                          np.arange(float(soil.low), float(soil.high) + 0.01, 0.5))
     per_t = {k: stored_per_t_wood(ev, tt, ss, k) for k in (False, True)}
+    left = f_perm(tt, ss, HORIZON)
     wood_c = (1.0 - v("wood_ash_frac")) * v("wood_c_daf") * C_TO_CO2
     fall = v("peat_rewet_meta_c") * C_TO_CO2
     released = v("smg_geothermal_co2_t_day") * 365.0
     f = {
-        "c_to_co2": C_TO_CO2,
+        "c_to_co2": C_TO_CO2, "horizon_yr": HORIZON,
         "kiln_c": [float(kiln["low"]), float(kiln["high"])], "soil_c": [float(soil.low), float(soil.high)],
         "biochar_per_t": [per_t[True].min(), per_t[False].max()],
         "biochar_per_t_celsius": [per_t[False].min(), per_t[False].max()],
         "biochar_per_t_kelvin": [per_t[True].min(), per_t[True].max()],
         "biochar_share_of_wood_c": [per_t[True].min() / wood_c, per_t[False].max() / wood_c],
+        "biochar_left": [left.min(), left.max()],
         "peat": [fall - v("peat_rewetted_co2e", "ch4"), v("peat_drained_grass_poor_co2e") - v("peat_rewetted_co2e")],
         "peat_worst": fall - v("peat_rewetted_co2e", "ch4_high"),
         "forest_plan": v("nf_c_increment_hierro", "low") * C_TO_CO2,

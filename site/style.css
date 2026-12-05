@@ -33,3 +33,23 @@ figcaption{font-size:14px;margin-top:4px;max-width:88ch}
 .card p{margin:4px 0}
 footer{border-top:1px solid #000;margin-top:40px;padding-top:10px;padding-bottom:30px;font-size:13px;color:#333}
 @media print{nav{display:none}}
+.opts{display:none;flex-wrap:wrap;gap:6px;margin:10px 0}
+.js .opts{display:flex}
+.opts button,.tool button{font:inherit;font-size:14px;color:#000;background:#fff;border:1px solid #000;padding:5px 10px;cursor:pointer}
+.opts button[aria-pressed="true"]{color:#fff;background:#000}
+.opt{border:1px solid #000;padding:2px 14px 8px;margin:12px 0;max-width:88ch}
+.js .opt.off{display:none}
+.island{overflow-x:auto;margin:10px 0 4px;border:1px solid #777;max-width:1000px}
+.island svg{display:block;width:100%;min-width:700px;height:auto}
+.zl{list-style:none;padding:0}
+.zl li{padding:3px 8px;border-left:3px solid transparent}
+.zl li.on{border-left-color:#000;background:#eee}
+.sliders{display:none;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px 26px;margin:12px 0;max-width:88ch}
+.js .sliders{display:grid}
+.sliders label{display:block;font-size:14px}
+.sliders input{width:100%;accent-color:#000}
+.sliders output{font-weight:700}
+.jsonly{display:none}
+.js .jsonly{display:block}
+#cdr-say{min-height:3em;border-left:3px solid #000;padding:2px 10px}
+@media print{.js .opt.off{display:block}.opts,.sliders,.jsonly{display:none!important}}
