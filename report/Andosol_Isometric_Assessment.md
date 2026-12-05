@@ -1,6 +1,6 @@
 # Enhanced weathering of basalt on Azorean Andosols under grazed pasture: a planning assessment against Isometric Enhanced Weathering in Agriculture v1.3
 
-Lomba da Maia trial, São Miguel. Prepared for Ilha Carbon. Built on 4 December 2026 from the code in this repository (code state d9f9e5f). Feedstock: São Miguel quarry basalt (anonymised).
+Lomba da Maia trial, São Miguel. Prepared for Ilha Carbon. Built on 5 December 2026 from the code in this repository (code state 7589286). Feedstock: São Miguel quarry basalt (anonymised).
 
 > Planning model only. No rock has been spread and no field data exist. Nothing in this report is measured or creditable removal, and nothing in it should be quoted as a carbon claim. Its purpose is to decide what to measure, how many samples to take and what the first field results are likely to mean.
 
@@ -399,7 +399,7 @@ Table 16. Checks run on this build. Test names refer to the `tests` folder.
 
 | Check | Result |
 |---|---|
-| pytest | 60 passed, 0 failed, 0 skipped (last full run before this build: 4 December 2026, 16:37) |
+| pytest | 78 passed, 0 failed, 0 skipped (last full run before this build: 5 December 2026, 20:42) |
 | Forward and inverse soil mass balance (`test_model1.py`) | Exact round trip; density-invariant; reproduces the published Mg-based dissolved fraction of Dietzen et al. 2026 and the consistency of Suhrhoff et al. 2025 Table 2 |
 | PHREEQC base-cation conservation (`test_model2.py`) | Error of the base-cation balance relative to the cations added so far. Scenario runs: at most 0.023 [m414] in any year and 0.0025 [m415] from year 10 on. The 660 [m416] emulator training runs: at most 0.077 [m417], in year 1 [m418] when the cations added so far are smallest, 0.0079 [m419] from year 10 on and a median of 0.0005 [m420]. Amendment runs: 0.0029 [m421]. The first version quoted the scenario runs alone as all runs |
 | Efficiency factor of Method B (`test_model2.py`) | End points and the laboratory to in-situ pH pair published in Dietzen et al. 2026 for the factor of Dietzen and Rosing 2023 reproduced |
@@ -409,7 +409,7 @@ Table 16. Checks run on this build. Test names refer to the `tests` folder.
 | Charge past 20 cm (`test_model2.py`) | Summed flux across 20 cm against the balance of the subsoil: largest difference 0.038 [m429] of the release; the bicarbonate part never above the whole. Alkalinity past 60 cm above the cation charge past 20 cm (by more than 0.01 of the release) in 5.7% [m430] of hypercube runs, by at most 0.034 [m431]: avoided acid export, not counted (D22); bicarbonate past 60 cm above bicarbonate past 20 cm in 0.0% [m432]. Central column against the emulator at 100 t/ha, year 30: 0.225 / 0.172 [m433] |
 | Ocean factor (`test_model3.py`) | Equals the numerical derivative of DIC with respect to alkalinity; falls with temperature |
 | Updater (`test_update_lab.py`) | Grid posterior matches the analytical answer; lysimeter units; synthetic truth recovered |
-| DOI check against Crossref and DataCite (`tools/check_dois.py`) | 33 of 33 DOIs in the reference registry (`models/references.py`, which holds every source cited here) resolve to the cited title and year; none failed. For 1 of them the year comes from the series information of the record, because the registered year is the year the article was put online (see the `note` column of the file) |
+| DOI check against Crossref and DataCite (`tools/check_dois.py`) | 49 of 49 DOIs in the reference registry (`models/references.py`, which holds every source cited here) resolve to the cited title and year; none failed. For 1 of them the year comes from the series information of the record, because the registered year is the year the article was put online (see the `note` column of the file) |
 | Non-disclosure scan (`test_nda.py`) | Tracked files, git history and this PDF scanned for names and raw feedstock values; the same scan runs before every commit (`tools/pre-commit`) |
 
 A spot-check test (`tests/test_report.py`) draws ten tagged numbers from Appendix A at random with a fixed seed, reads each again from its source file and compares it with the text. The DOI check asks Crossref, or DataCite where the DOI is registered there, for the title and year of every DOI in the reference registry and compares them with ours (`data/derived/doi_check.csv`). Sources without a DOI (protocol documents, software manuals, the 1977 soil survey) are not covered by it.
@@ -431,7 +431,7 @@ Table 17. Main files. Raw inputs, including the feedstock analysis, are in `data
 | `report/interactive/guide.html` | Offline guide for readers who are not specialists; same data as the explorer. |
 | `site/` | Landing page, guide and explorer for private hosting; built from files in git only. |
 | `REVIEW.md` | Review of the first version: issues, evidence, fixes, and the change in the headline numbers. |
-| `ASSUMPTIONS.md`, `DECISIONS.md` | Every assumption (A1 to A38) and decision (D1 to D29) with its reason. |
+| `ASSUMPTIONS.md`, `DECISIONS.md` | Every assumption (A1 to A45) and decision (D1 to D30) with its reason. |
 | `README.md` | How to run, what is where, and the three assumptions that matter most. |
 | `tests/` | pytest checks, including the non-disclosure scan of files, history and this PDF. |
 
