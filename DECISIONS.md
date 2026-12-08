@@ -312,3 +312,12 @@ Checks made on the built page. In a browser the script's table was compared with
 Not used. One further study of hedgerows could not be fetched, so nothing from it is on the page, and the page says so.
 
 `data/references_used.csv` is now written by one function, `write_used` in `models/references.py`, called by `models/phase2_parameters.py` and `models/cdr_options.py`. The report's own reference list is unchanged: it prints only the sources the report cites.
+
+## D31. A one-page case study on the site (8 December 2026)
+
+The owner asked for a one-page showcase of the work for LinkedIn, with the pictures, and then for it to be added to the site and pushed ("Yes, add and push"). The site therefore has a page `case-study.html` ("Case study", second in the menu), written by `models/case_study_page.py` after the page "Other options", whose island drawing it reuses. It summarises the problem, the four models, two headline findings with their figures, the first five measurements and the screening of other options, and links only to pages of the site.
+
+Rules kept. The page quotes figures from the report and from the page "Other options"; the build stops if a quoted figure is no longer in its source (this caught a peat range written as 21.5 where the page rounds it to 22). It names no account and no hosting address, so it does not link to the code repository: the address of the repository holds the owner's account name, which the scan refuses in published material. It carries robots noindex like every other page and says that it is a planning model, not a carbon claim.
+
+The square-slide carousel made for the same post, and a standalone copy of the case study with the outside addresses, are kept outside git on the owner's machine, because they hold those addresses.
+

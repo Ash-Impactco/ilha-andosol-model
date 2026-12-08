@@ -37,6 +37,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import case_study_page
 import other_options_page
 from build_report import NAME, headline_findings
 from common import FEEDSTOCK_LABEL, OUT, ROOT, load_config, load_results
@@ -48,13 +49,15 @@ KEEP = {".vercel"}
 VISIBLE: set = set()
 PAGES: list = []
 
-NAV = [("index.html", "Home"), ("guide.html", "Guide"), ("explorer.html", "Explorer"), ("report.html", "Report"),
+NAV = [("index.html", "Home"), (case_study_page.FILE, "Case study"), ("guide.html", "Guide"), ("explorer.html", "Explorer"), ("report.html", "Report"),
        ("methods.html", "Methods"), ("parameters.html", "Parameters"), ("results.html", "Results"),
        ("validation.html", "Validation"), ("assumptions.html", "Assumptions"), ("decisions.html", "Decisions"),
        ("limitations.html", "Limits"), ("review.html", "Review"), ("lab-and-field.html", "Lab and field"),
        (other_options_page.FILE, "Other options"), ("requirements.html", "Protocol checklist"), ("references.html", "References")]
 
 DESCRIBE = [
+    (case_study_page.FILE, "Case study", "The work on one page, for readers new to it: the problem, the four models, the two main "
+     "findings with their figures, what to measure first and the other options for Azorean land, with links into this site."),
     ("guide.html", "Guide", "For readers who are not specialists: the five findings with the evidence behind each, the story of one tonne "
      "of basalt, the protocol checklist with a status for every requirement, two scenarios side by side, what to measure first, "
      "and the planned lab tests with a place to enter measured results. One offline file."),
@@ -815,6 +818,8 @@ def main() -> None:
     md_page("review.html", "REVIEW.md")
     lab_and_field()
     other_options(keys, md)
+    case_study_page.write(SITE, md, ROBOTS, FEEDSTOCK_LABEL)    # after Other options: it reuses that page's drawing
+    PAGES.append(case_study_page.FILE)
     md_page("requirements.html", "report/protocol_requirements.md")
     md_page("readme.html", "README.md")
 

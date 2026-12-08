@@ -130,3 +130,19 @@ def test_hosting_build_replaces_a_leftover_output_folder_only_on_the_hosting_ser
         assert r.returncode == 0 and files == ["data/x.csv", "index.html"], r.stderr
     else:
         assert r.returncode != 0 and files == ["stale.html"], "elsewhere the script must not touch a folder it did not make"
+
+
+def test_the_case_study_is_linked_and_its_quoted_figures_are_checked():
+    """D31: the one-page case study is in the menu, and its build stops when a quoted figure leaves its source."""
+    import sys
+    sys.path.insert(0, str(ROOT / "models"))
+    import case_study_page as C
+    page = (SITE / C.FILE).read_text(encoding="utf-8")
+    assert 'content="noindex' in page and "not a carbon claim" in page
+    assert f'href="{C.FILE}"' in (SITE / "index.html").read_text(encoding="utf-8")
+    assert "https://" not in re.sub(r'<svg.*?</svg>', "", page, flags=re.S)       # links stay inside the site
+    md = (ROOT / "report" / "Andosol_Isometric_Assessment.md").read_text(encoding="utf-8")
+    other = (SITE / "other-options.html").read_text(encoding="utf-8")
+    C.render(md, other, "noindex", "x")
+    with pytest.raises(SystemExit):
+        C.render(md.replace("-0.83", "-0.99"), other, "noindex", "x")
