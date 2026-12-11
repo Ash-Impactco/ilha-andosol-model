@@ -1,0 +1,10 @@
+feedstock,id,diameter_um,score,mineral_term,size_term
+Basalt,basalt_bhvo2,100.0,42.2,0.369,0.5
+Basalt,basalt_bhvo2,50.0,48.2,0.369,0.651
+Basalt,basalt_bhvo2,20.0,56.1,0.369,0.849
+Wollastonite product,wollastonite_h2020,100.0,56.2,0.604,0.5
+Wollastonite product,wollastonite_h2020,50.0,62.3,0.604,0.651
+Wollastonite product,wollastonite_h2020,20.0,70.2,0.604,0.849
+Dunite,dunite_dts1,100.0,62.1,0.702,0.5
+Dunite,dunite_dts1,50.0,68.1,0.702,0.651
+Dunite,dunite_dts1,20.0,76.1,0.702,0.849

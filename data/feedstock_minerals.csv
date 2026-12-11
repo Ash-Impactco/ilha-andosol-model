@@ -1,0 +1,5 @@
+feedstock_id,mineral,wt_pct,basis,source_key,notes
+wollastonite_h2020,wollastonite,49.0,measured XRD,HAQUE_2020,
+wollastonite_h2020,diopside,20.4,measured XRD,HAQUE_2020,
+wollastonite_h2020,calcite,3.8,measured calcimeter,HAQUE_2020,Carbonate. Not dissolved in the simulator and not counted as CO2 capture.
+wollastonite_h2020,unspecified,26.8,by difference,HAQUE_2020,The paper describes the remainder as free SiO2 and minor silicates aluminates and sulfates. Treated as inert here.

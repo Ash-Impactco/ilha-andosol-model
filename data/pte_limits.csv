@@ -1,0 +1,19 @@
+framework,framework_name,element,species,limit_mg_kg,kind,source_key,note
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Cd,total,1.5,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Cr,Cr(VI),2,limit,EU_2019_1009,Limit is for hexavalent chromium not total chromium
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Hg,total,1,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Ni,total,100,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Pb,total,120,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),As,inorganic,40,limit,EU_2019_1009,Limit is for inorganic arsenic
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Cu,total,300,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Zn,total,800,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC3B,EU 2019/1009 inorganic soil improver (PFC 3(B)),Cr,total,200,labelling,EU_2019_1009,Annex III: above this value the label must state the maximum quantity and exact source of total chromium
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Cd,total,2,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Cr,Cr(VI),2,limit,EU_2019_1009,Limit is for hexavalent chromium not total chromium
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Hg,total,1,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Ni,total,90,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Pb,total,120,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),As,total,40,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Cu,total,300,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Zn,total,800,limit,EU_2019_1009,mg/kg dry matter
+EU_FPR_PFC2,EU 2019/1009 liming material (PFC 2),Cr,total,200,labelling,EU_2019_1009,Annex III: above this value the label must state the maximum quantity and exact source of total chromium

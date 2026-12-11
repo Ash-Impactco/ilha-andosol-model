@@ -1,0 +1,12 @@
+,Basalt,Wollastonite product,Dunite
+"CO2 potential, bicarbonate (t/t, upper bound)",0.374,0.573,1.086
+"CO2 potential, carbonate (t/t, upper bound)",0.169,0.268,0.543
+reactivity score at 50 um (100 to 20 um),48 (42 to 56),62 (56 to 70),68 (62 to 76)
+PTE screen,"fail; Ni: fail, Cr: needs speciation",not reported,"fail; Ni: fail, Cr: needs speciation"
+PTEs not reported,"As, Hg","Ni, Cr, As, Cd, Pb, Cu, Zn, Hg",Hg
+alkalinity at 1 month (meq/kgw),0.0218 (0.00066 to 0.095),0.708 (0.28 to 2.2),0.0702 (0.023 to 0.24)
+alkalinity at 6 months (meq/kgw),0.0346 (0.0069 to 0.13),2.58 (1.1 to 7.7),0.226 (0.089 to 0.72)
+alkalinity at 12 months (meq/kgw),0.0482 (0.013 to 0.18),4.16 (1.8 to 12),0.366 (0.15 to 1.2)
+simulated CO2 uptake at 12 months (kg/t),0.908 (0.39 to 2.6),135 (66 to 2.8e+02),11.4 (5 to 30)
+"sample mass, main mineral, 5 mm, 5% (g)",22.2,18.9,0.9
+"sample mass, 1% accessory, 5 mm, 5% (g)",2774.0,2774.0,2774.0

@@ -1,0 +1,20 @@
+feedstock,phase,wt_pct,basis,rate_constants,note
+Basalt,plagioclase (An56),43.97,normative (calculated),labradorite,Rate constants of labradorite. Al is assumed to stay in secondary solids.
+Basalt,clinopyroxene (Mg# 0.67),24.15,normative (calculated),diopside,Rate constants and density of diopside. Fe is assumed to stay in secondary oxides.
+Basalt,orthopyroxene (Mg# 0.67),17.96,normative (calculated),enstatite,Rate constants and density of enstatite. Fe is assumed to stay in secondary oxides.
+Basalt,k_feldspar,3.03,normative (calculated),k_feldspar,Volume is that of microcline
+Basalt,quartz,1.32,normative (calculated),quartz,
+Basalt,apatite,0.62,normative (calculated),none (inert here),Accessory phase; treated as inert.
+Basalt,ilmenite,5.19,normative (calculated),none (inert here),Accessory phase; treated as inert.
+Basalt,magnetite,2.69,normative (calculated),none (inert here),Accessory phase; treated as inert.
+Wollastonite product,wollastonite,49.0,measured XRD,wollastonite,
+Wollastonite product,diopside,20.4,measured XRD,diopside,
+Wollastonite product,calcite,3.8,measured calcimeter,none (inert here),Carbonate. Not dissolved in the simulator.
+Wollastonite product,unspecified,26.8,by difference,none (inert here),No rate data in this tool; treated as inert.
+Dunite,plagioclase (An84),0.56,normative (calculated),bytownite,Rate constants of bytownite. Al is assumed to stay in secondary solids.
+Dunite,clinopyroxene (Mg# 0.93),0.28,normative (calculated),diopside,Rate constants and density of diopside. Fe is assumed to stay in secondary oxides.
+Dunite,orthopyroxene (Mg# 0.93),0.95,normative (calculated),enstatite,Rate constants and density of enstatite. Fe is assumed to stay in secondary oxides.
+Dunite,olivine (Fo93),95.24,normative (calculated),forsterite,Rate constants and density of forsterite. Fe is assumed to stay in secondary oxides.
+Dunite,k_feldspar,0.01,normative (calculated),k_feldspar,Volume is that of microcline
+Dunite,ilmenite,0.01,normative (calculated),none (inert here),Accessory phase; treated as inert.
+Dunite,magnetite,1.35,normative (calculated),none (inert here),Accessory phase; treated as inert.

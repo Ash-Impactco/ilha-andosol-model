@@ -1,0 +1,49 @@
+id,feedstock,constituent,mass_fraction,top_size_mm,target_rel_error_pct,K_g_cm3,min_sample_mass_g,increments
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,0.1,5.0,0.4439,0.00017756973494762233,30
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,0.1,2.0,0.4439,0.0011098108434226396,30
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,2.0,5.0,0.4439,1.4205578795809786,30
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,2.0,2.0,0.4439,8.878486747381118,30
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,5.0,5.0,0.4439,22.196216868452787,30
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,5.0,2.0,0.4439,138.72635542782993,30
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,20.0,5.0,0.4439,1420.5578795809784,30
+basalt_bhvo2,Basalt,main mineral: plagioclase (An56),0.44,20.0,2.0,0.4439,8878.486747381115,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,0.1,5.0,55.4895,0.0221958,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,0.1,2.0,55.4895,0.13872375000000003,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,2.0,5.0,55.4895,177.5664,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,2.0,2.0,55.4895,1109.7900000000002,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,5.0,5.0,55.4895,2774.4749999999995,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,5.0,2.0,55.4895,17340.46875,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,20.0,5.0,55.4895,177566.39999999997,30
+basalt_bhvo2,Basalt,"accessory phase, 1% (illustrative)",0.01,20.0,2.0,55.4895,1109790.0,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,0.1,5.0,0.378,0.00015121769986189965,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,0.1,2.0,0.378,0.0009451106241368729,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,2.0,5.0,0.378,1.2097415988951974,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,2.0,2.0,0.378,7.560884993094985,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,5.0,5.0,0.378,18.902212482737454,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,5.0,2.0,0.378,118.1388280171091,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,20.0,5.0,0.378,1209.741598895197,30
+wollastonite_h2020,Wollastonite product,main mineral: wollastonite,0.49,20.0,2.0,0.378,7560.884993094983,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,0.1,5.0,55.4895,0.0221958,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,0.1,2.0,55.4895,0.13872375000000003,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,2.0,5.0,55.4895,177.5664,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,2.0,2.0,55.4895,1109.7900000000002,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,5.0,5.0,55.4895,2774.4749999999995,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,5.0,2.0,55.4895,17340.46875,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,20.0,5.0,55.4895,177566.39999999997,30
+wollastonite_h2020,Wollastonite product,"accessory phase, 1% (illustrative)",0.01,20.0,2.0,55.4895,1109790.0,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,0.1,5.0,0.0182,7.279370712262669e-06,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,0.1,2.0,0.0182,4.5496066951641686e-05,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,2.0,5.0,0.0182,0.058234965698101354,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,2.0,2.0,0.0182,0.3639685356131335,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,5.0,5.0,0.0182,0.9099213390328333,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,5.0,2.0,0.0182,5.687008368955209,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,20.0,5.0,0.0182,58.234965698101334,30
+dunite_dts1,Dunite,main mineral: olivine (Fo93),0.952,20.0,2.0,0.0182,363.9685356131334,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,0.1,5.0,55.4895,0.0221958,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,0.1,2.0,55.4895,0.13872375000000003,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,2.0,5.0,55.4895,177.5664,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,2.0,2.0,55.4895,1109.7900000000002,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,5.0,5.0,55.4895,2774.4749999999995,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,5.0,2.0,55.4895,17340.46875,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,20.0,5.0,55.4895,177566.39999999997,30
+dunite_dts1,Dunite,"accessory phase, 1% (illustrative)",0.01,20.0,2.0,55.4895,1109790.0,30

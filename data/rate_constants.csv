@@ -1,0 +1,15 @@
+mineral,formula_unit,log_k_acid,Ea_acid_kJ_mol,n_acid,log_k_neutral,Ea_neutral_kJ_mol,log_k_base,Ea_base_kJ_mol,n_base,pk_table,source_key,note
+albite,NaAlSi3O8,-10.16,65.0,0.457,-12.56,69.8,-15.60,71.0,-0.572,Table 13,PK_2004,
+oligoclase,plagioclase An10-30,-9.67,65.0,0.457,-11.84,69.8,,,,Table 13,PK_2004,
+andesine,plagioclase An30-50,-8.88,53.5,0.541,-11.47,57.4,,,,Table 13,PK_2004,
+labradorite,plagioclase An50-70,-7.87,42.1,0.626,-10.91,45.2,,,,Table 13,PK_2004,
+bytownite,plagioclase An70-90,-5.85,29.3,1.018,-9.82,31.5,,,,Table 13,PK_2004,
+anorthite,CaAl2Si2O8,-3.50,16.6,1.411,-9.12,17.8,,,,Table 13,PK_2004,
+k_feldspar,KAlSi3O8,-10.06,51.7,0.500,-12.41,38.0,-21.20,94.1,-0.823,Table 15,PK_2004,
+quartz,SiO2,,,,-13.40,90.9,,,,Table 4,PK_2004,Neutral mechanism with geometric surface area. Quartz releases no Ca Mg Na or K.
+forsterite,Mg2SiO4,-6.85,67.2,0.470,-10.64,79.0,,,,Table 23,PK_2004,
+augite,Ca(Mg Fe)Si2O6,-6.82,78.0,0.700,-11.97,78.0,,,,Table 26,PK_2004,
+diopside,CaMgSi2O6,-6.36,96.1,0.710,-11.11,40.6,,,,Table 26,PK_2004,
+enstatite,MgSiO3,-9.02,80.0,0.600,-12.72,80.0,,,,Table 26,PK_2004,
+wollastonite,CaSiO3,-5.37,54.7,0.400,-8.88,54.7,,,,Table 26,PK_2004,
+basaltic_glass,,,,,,,,,,,NOT_FETCHED,Palandri and Kharaka (2004) give no basaltic glass parameters. The glass rate law in the literature depends on dissolved aluminium activity and its source could not be fetched in this session. Glass is not dissolved in the simulator.

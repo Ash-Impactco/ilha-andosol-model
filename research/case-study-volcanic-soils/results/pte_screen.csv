@@ -1,0 +1,28 @@
+feedstock,element,value_mg_kg,limit_mg_kg,limit_species,status,message
+Basalt,Ni,119.8,100.0,total,fail,119.8 mg/kg is above the limit of 100 mg/kg.
+Basalt,Cr,287.2,2.0,Cr(VI),needs speciation,"Total Cr is 287.2 mg/kg. The limit is 2 mg/kg for hexavalent chromium only, which a total analysis cannot confirm or rule out. A Cr(VI) test is needed. Total Cr is above 200 mg/kg, so the label must state the maximum quantity and exact source of total chromium (Annex III)."
+Basalt,Co,44.89,,,no limit,No limit for Co in this framework. Reported value: 44.89 mg/kg.
+Basalt,As,,40.0,inorganic,not reported,No value reported. The limit is 40 mg/kg.
+Basalt,Cd,0.152,1.5,total,pass,0.152 mg/kg is below the limit of 1.5 mg/kg.
+Basalt,Pb,1.653,120.0,total,pass,1.653 mg/kg is below the limit of 120 mg/kg.
+Basalt,Cu,129.3,300.0,total,pass,129.3 mg/kg is below the limit of 300 mg/kg.
+Basalt,Zn,103.9,800.0,total,pass,103.9 mg/kg is below the limit of 800 mg/kg.
+Basalt,Hg,,1.0,total,not reported,No value reported. The limit is 1 mg/kg.
+Wollastonite product,Ni,,100.0,total,not reported,No value reported. The limit is 100 mg/kg.
+Wollastonite product,Cr,,2.0,Cr(VI),not reported,No chromium value reported. The limit is 2 mg/kg Cr(VI).
+Wollastonite product,Co,,,,no limit,No limit for Co in this framework.
+Wollastonite product,As,,40.0,inorganic,not reported,No value reported. The limit is 40 mg/kg.
+Wollastonite product,Cd,,1.5,total,not reported,No value reported. The limit is 1.5 mg/kg.
+Wollastonite product,Pb,,120.0,total,not reported,No value reported. The limit is 120 mg/kg.
+Wollastonite product,Cu,,300.0,total,not reported,No value reported. The limit is 300 mg/kg.
+Wollastonite product,Zn,,800.0,total,not reported,No value reported. The limit is 800 mg/kg.
+Wollastonite product,Hg,,1.0,total,not reported,No value reported. The limit is 1 mg/kg.
+Dunite,Ni,2360.0,100.0,total,fail,2360 mg/kg is above the limit of 100 mg/kg.
+Dunite,Cr,3990.0,2.0,Cr(VI),needs speciation,"Total Cr is 3990 mg/kg. The limit is 2 mg/kg for hexavalent chromium only, which a total analysis cannot confirm or rule out. A Cr(VI) test is needed. Total Cr is above 200 mg/kg, so the label must state the maximum quantity and exact source of total chromium (Annex III)."
+Dunite,Co,140.0,,,no limit,No limit for Co in this framework. Reported value: 140 mg/kg.
+Dunite,As,0.034,40.0,inorganic,pass,"0.034 mg/kg is below the limit of 40 mg/kg. The limit is for inorganic As; the total is compared here, which is the cautious reading."
+Dunite,Cd,0.01,1.5,total,pass,0.01 mg/kg is below the limit of 1.5 mg/kg.
+Dunite,Pb,12.0,120.0,total,pass,12 mg/kg is below the limit of 120 mg/kg.
+Dunite,Cu,7.1,300.0,total,pass,7.1 mg/kg is below the limit of 300 mg/kg.
+Dunite,Zn,46.0,800.0,total,pass,46 mg/kg is below the limit of 800 mg/kg.
+Dunite,Hg,,1.0,total,not reported,No value reported. The limit is 1 mg/kg.

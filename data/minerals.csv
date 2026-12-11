@@ -1,0 +1,11 @@
+mineral,formula,molar_volume_cm3_mol,volume_source_key,CaO,MgO,Na2O,K2O,SiO2,rate_key,note
+albite,NaAlSi3O8,100.07,ROBIE_1995,0,0,0.5,0,3,albite,
+anorthite,CaAl2Si2O8,100.79,ROBIE_1995,1,0,0,0,2,anorthite,
+k_feldspar,KAlSi3O8,108.72,ROBIE_1995,0,0,0,0.5,3,k_feldspar,Volume is that of microcline
+quartz,SiO2,22.69,ROBIE_1995,0,0,0,0,1,quartz,
+forsterite,Mg2SiO4,43.65,ROBIE_1995,0,2,0,0,1,forsterite,
+diopside,CaMgSi2O6,66.09,ROBIE_1995,1,1,0,0,2,diopside,
+augite,CaMgSi2O6,66.09,ROBIE_1995,1,1,0,0,2,augite,Idealised as diopside composition and volume. Real augite also holds Fe Al and Na.
+enstatite,MgSiO3,31.31,ROBIE_1995,0,1,0,0,1,enstatite,
+wollastonite,CaSiO3,39.90,ROBIE_1995,1,0,0,0,1,wollastonite,
+calcite,CaCO3,36.93,ROBIE_1995,0,0,0,0,0,,Carbonate. Not dissolved in the simulator.
