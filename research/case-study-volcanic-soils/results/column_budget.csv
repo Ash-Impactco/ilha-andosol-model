@@ -1,0 +1,7 @@
+id,feedstock,soil_ph,years,released_eq_ha,on_exchanger_eq_ha,in_soil_water_eq_ha,drained_eq_ha,unaccounted_eq_ha,pct_released_held_on_exchanger,pct_released_drained,extra_alkalinity_drained_eq_ha,extra_DIC_drained_t_CO2_ha,extra_gibbsite_mol_ha,max_SI_calcite,top_pH_end,control_top_pH_end,budget_closure_pct
+basalt_bhvo2,Basalt,5.5,2.0,888.638,852.434,35.638,1.259,-0.692,95.9259,0.1416,1.2208,0.0,295.3151,-4.5043,5.6456,5.5,-0.0779
+wollastonite_h2020,Wollastonite product,5.5,2.0,107863.41,1659.013,6423.751,100187.14,-406.493,1.5381,92.8833,100183.4768,4.3727,563.4051,0.4014,7.1147,5.5,-0.3769
+dunite_dts1,Dunite,5.5,2.0,10084.286,1615.803,775.427,7737.708,-44.651,16.023,76.7303,7732.8255,0.337,563.931,-2.5339,6.3282,5.5,-0.4428
+basalt_bhvo2,Basalt,4.6,2.0,3030.786,3019.069,4.251,8.707,-1.241,99.6134,0.2873,1.6767,0.0,1014.969,-6.9755,4.6152,4.6,-0.041
+wollastonite_h2020,Wollastonite product,4.6,2.0,137589.328,135723.208,1824.765,74.494,-33.139,98.6437,0.0541,14.6396,0.0001,45647.3926,0.1327,6.8971,4.6,-0.0241
+dunite_dts1,Dunite,4.6,2.0,51392.417,51389.222,25.546,-13.896,-8.454,99.9938,-0.027,-3.2997,-0.0,17255.5734,-6.3514,4.9874,4.6,-0.0165

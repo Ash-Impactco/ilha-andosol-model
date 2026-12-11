@@ -46,10 +46,11 @@ NOT_MODELLED = [
 ]
 
 NEXT_STEPS = (
-    "Next steps: a batch model cannot say where the alkalinity goes. Full reactive transport in a soil "
-    "column, with water flow, cation exchange and secondary minerals, needs a tool such as MIN3P or "
-    "SCEPTER (Kanzaki et al. 2022, code published openly). MIN3P's licence terms have to be checked "
-    "before it is used or redistributed; they could not be confirmed from its website when this tool was written."
+    "Next steps: a batch model cannot say where the alkalinity goes. RockCheck's Soil column tab adds water "
+    "flow and cation exchange in a simple column. Research-grade reactive transport needs a tool such as "
+    "SCEPTER (Kanzaki et al. 2022; source public under the GNU GPL v3) or MIN3P (executable sent on request "
+    "from min3p.com; its licence terms come with the download and have to be checked before use). "
+    "See docs/models.md."
 )
 
 

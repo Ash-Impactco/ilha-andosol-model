@@ -52,6 +52,9 @@ wollastonite is a mined product that is about half wollastonite.
    mineral dissolving at its laboratory rate [6] on a geometric surface area. Sixteen runs per rock
    cover the corners of the scenario, plus a base run.
 5. **Sample mass** from Gy's formula [7].
+6. **Soil column** in PHREEQC: the same rocks in a 50 cm column of 20 layers that the drainage passes
+   through, with cation exchange in every layer, run with and without rock for two years at soil
+   water pH 5.5 and 4.6. Details below.
 
 ## Results
 
@@ -117,6 +120,58 @@ dense accessory phase at 1% of the mass, the kind of grain that often carries ni
 needs 2.8 kg at 5 mm and about 178 kg at 20 mm (the phase is an illustration, not data). Crush before
 you split, and size the primary sample for the trace metals.
 
+### Where the alkalinity goes: a soil column
+
+The batch runs say how fast each rock releases cations. They cannot say where the cations go. So the
+same rocks were put into a 50 cm soil column of 20 layers (`rockcheck.column`, PHREEQC TRANSPORT).
+The rock is mixed into the top 10 cm at 20 t/ha. The scenario's 1,500 mm of drainage passes down each
+year. Every layer holds exchange sites, the soil's cation exchange capacity (CEC): 15 cmol(+)/kg at
+a bulk density of 0.8 g/cm3 and a water content of 0.5. The bulk density follows FAO's "typically
+less than 0.9" [9]; the CEC and water content are design values. The exchanger starts in equilibrium
+with the soil water, whose aluminium is set by gibbsite solubility. A control column without rock
+runs alongside, and every result below is treated minus control (`results/column_budget.csv`).
+
+| Two years, 20 t/ha | Charge released by the rock (keq/ha) | Held on the exchanger | Drained out of the base | Extra DIC drained (t CO2/ha) |
+|---|---|---|---|---|
+| Basalt, pH 5.5 | 0.9 | 96% | 0.1% | 0.000 |
+| Wollastonite product, pH 5.5 | 108 | 2% | 93% | 4.37 |
+| Dunite, pH 5.5 | 10 | 16% | 77% | 0.34 |
+| Basalt, pH 4.6 | 3.0 | 99.6% | 0.3% | 0.000 |
+| Wollastonite product, pH 4.6 | 138 | 99% | 0.05% | 0.000 |
+| Dunite, pH 4.6 | 51 | 100% | 0% | 0.000 |
+
+The rest is in the soil water. The budget closes to within 0.5% in every run.
+
+![Heat maps, wollastonite at pH 5.5](figures/fig6_column_wollastonite_ph55.png)
+
+![Heat maps, wollastonite at pH 4.6](figures/fig7_column_wollastonite_ph46.png)
+
+*Figures 5 and 6. The wollastonite product in the column at soil water pH 5.5 and 4.6: depth against
+time. The dashed line is the base of the rock layer.*
+
+![Where the released charge went](figures/fig8_column_budget.png)
+
+*Figure 7. Where the base cation charge released by each rock ended up after two years.*
+
+**In acid soil the rock neutralises the soil before any carbon leaves.** In the control column at pH
+4.6, 48% of the exchange sites hold aluminium; at pH 5.5, 0.3% (model output). Cations from the rock
+displace that aluminium. It precipitates as gibbsite and releases acid, which uses up the alkalinity.
+At pH 4.6 the wollastonite product releases 138 keq/ha in two years and almost none of it drains out.
+Figure 6 shows the front of neutralised soil moving down about 12 cm below the rock layer. At pH 5.5
+the aluminium store is small (about 1.6 keq/ha over the 50 cm, calculated), so it is used up quickly
+and most of the charge drains.
+
+**The basalt does not get through even the small store in two years.** At pH 5.5 it releases 0.9 keq/ha
+in two years, less than the 1.6 keq/ha of exchangeable aluminium, and 96% of it stays on the exchanger.
+At pH 4.6 the store is about 286 keq/ha (calculated), roughly two centuries of the basalt's two-year
+release rate, and the rain keeps adding acid. For a slow rock on an acid Andosol, the drainage water
+would show nothing for years. What changes first is the exchange complex.
+
+**These numbers move with the design values.** The size of the aluminium store depends on the CEC,
+on the dissolved cations assumed in the soil water and on the database's exchange constants. The
+column has no pH-dependent charge, no plants and no seasons. It shows the mechanism and the order of
+magnitude, not a prediction for a field.
+
 ## Discussion
 
 ### Why Andosols complicate measurement
@@ -143,11 +198,12 @@ In Figure 3 the basalt captures 0.80 mol CO2 per equivalent of cations at pH 5.2
 0.25 at pH 4.4. Above the line there is no strong acid in the model; the basalt still reaches only
 0.90 at pH 5.5 because it releases so few cations that the water's own acidity is a visible share.
 
-The model understates the penalty. It holds one small dose of strong acid and never renews it, so the
-faster rocks use it up within days and stay near 1. A real acid Andosol has a reserve of exchangeable
-acidity that holds the pH down while the rock dissolves. That buffering is not modelled, and it is the
-first thing a better model should add. The scenario range of pH 5.2 to 5.8 sits on this edge; higher
-soil CO2 moves the edge down.
+The batch model understates the penalty. It holds one small dose of strong acid and never renews it,
+so the faster rocks use it up within days and stay near 1. A real acid Andosol has a reserve of
+exchangeable acidity that holds the pH down while the rock dissolves. The soil column above adds that
+reserve as exchangeable aluminium and renews the acid with every pulse of water, and at pH 4.6 it
+holds back nearly everything the rocks release for two years. The scenario range of pH 5.2 to 5.8 sits
+on this edge; higher soil CO2 moves the edge down.
 
 ### Slow but abundant, fast but limited
 
@@ -169,13 +225,14 @@ So the first-pass answer is not one rock:
 
 ## Limitations
 
-- **A beaker, not a soil.** No flow, exchange sites, secondary clays, carbonate precipitation, plants
-  or microbes. The simulator prints the full list.
+- **A beaker, then a simple column.** The batch runs have no flow and no exchange sites. The column
+  adds both, but with a fixed CEC, steady flow, fixed soil CO2, no clays or carbonate precipitation, no
+  plants and no seasons. Each tool prints its full list. For a research model see `docs/models.md`.
 - **Laboratory rates.** In a cropland mesocosm experiment with dunite, olivine rates derived from
   drainage water were "about 3 orders of magnitude lower than theoretical optimum dissolution rates"
   [15]. Every simulated uptake here is an upper bound for that reason alone.
 - **No slowing near equilibrium**, a geometric surface area from one particle diameter, and no glass.
-- **Soil buffering is not modelled**, so the cost of non-carbonic acid is understated.
+- **Soil buffering is in the column only**, as exchangeable aluminium, sized by design values.
 - **Normative mineralogy** for basalt and dunite; a quarter of the wollastonite product unidentified.
 - **Scenario values are design values.** Soil pH, temperature and evapotranspiration are unsourced.
 - **Three analyses are not three rock types.** Another basalt could pass the nickel limit.

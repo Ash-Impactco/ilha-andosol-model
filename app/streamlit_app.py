@@ -25,7 +25,7 @@ import streamlit as st
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import rockcheck  # noqa: E402
-from rockcheck import pte, reactivity, report, sampling, simulate, traceability
+from rockcheck import column, pte, reactivity, report, sampling, simulate, traceability
 from rockcheck.co2_potential import UPPER_BOUND_NOTE, both_pathways
 from rockcheck.data import OXIDES, PTE_ELEMENTS, get_feedstock, get_measured_minerals, load_feedstocks, load_minerals
 from rockcheck.minerals import feedstock_phases, phases_frame, phases_from_measured
@@ -130,8 +130,8 @@ st.markdown("Feedstock in use: **%s**%s" % (fs_name, " (%s)" % rock_type if rock
 if notes:
     st.caption(str(notes))
 
-tab_check, tab_sampling, tab_trace, tab_sim, tab_compare, tab_report = st.tabs(
-    ["Feedstock check", "Sampling", "Traceability", "Weathering simulator", "Compare", "Report"])
+tab_check, tab_sampling, tab_trace, tab_sim, tab_column, tab_compare, tab_report = st.tabs(
+    ["Feedstock check", "Sampling", "Traceability", "Weathering simulator", "Soil column", "Compare", "Report"])
 
 # ---------------------------------------------------------------- 1. Feedstock check
 with tab_check:
@@ -422,6 +422,103 @@ with tab_sim:
         else:
             st.caption("Set the inputs and press Run simulation.")
             assumptions_box(simulate.NOT_MODELLED, label="Soil processes that are not modelled")
+
+# ---------------------------------------------------------------- 4b. Soil column
+with tab_column:
+    st.subheader("Soil column: where the cations and alkalinity go")
+    st.markdown(
+        "The same rock and rate laws, now in a column of soil that water drains through. Rock is mixed into the top layer; "
+        "every layer holds exchange sites (cation exchange capacity) that start partly loaded with aluminium. "
+        "The column is run with and without rock, like a treated and a control plot. "
+        "Engine: **PHREEQC TRANSPORT** with **phreeqc.dat**.")
+    c1, c2, c3, c4 = st.columns(4)
+    col_rate = c1.number_input("Application rate (t/ha)", min_value=0.1, max_value=500.0, value=20.0, step=5.0, key="col_rate")
+    col_size = c2.number_input("Particle diameter (µm)", min_value=0.5, max_value=5000.0, value=float(d50), step=5.0, key="col_size")
+    col_ph = c3.number_input("Soil water pH", min_value=3.5, max_value=7.0, value=5.5, step=0.1, key="col_ph",
+                             help="Below about 5 the soil water carries more dissolved aluminium, so more of the exchanger holds Al.")
+    col_pco2 = c4.number_input("Soil air CO2 (µatm)", min_value=400.0, max_value=50000.0, value=4000.0, step=500.0, key="col_pco2")
+    c1, c2, c3, c4 = st.columns(4)
+    col_drain = c1.number_input("Drainage (mm per year)", min_value=50.0, max_value=5000.0, value=1500.0, step=100.0, key="col_drain")
+    col_years = c2.number_input("Years", min_value=0.25, max_value=5.0, value=2.0, step=0.25, key="col_years")
+    col_cec = c3.number_input("CEC (cmol(+) per kg soil)", min_value=0.0, max_value=80.0, value=15.0, step=1.0, key="col_cec",
+                              help="Design value. Andosol charge varies with pH; here it is fixed.")
+    col_mix = c4.number_input("Mixing depth (cm)", min_value=2.5, max_value=50.0, value=10.0, step=2.5, key="col_mix")
+    with st.expander("Soil and column settings"):
+        c1, c2, c3, c4 = st.columns(4)
+        col_theta = c1.number_input("Water content (m3 per m3)", min_value=0.1, max_value=0.8, value=0.5, step=0.05, key="col_theta")
+        col_bd = c2.number_input("Bulk density (g per cm3)", min_value=0.2, max_value=1.8, value=0.8, step=0.05, key="col_bd",
+                                 help="FAO: Andosol bulk density is typically below 0.9 Mg per m3.")
+        col_depth = c3.number_input("Column depth (cm)", min_value=10.0, max_value=200.0, value=50.0, step=10.0, key="col_depth")
+        col_temp = c4.number_input("Temperature (°C)", min_value=0.0, max_value=40.0, value=15.0, step=1.0, key="col_temp")
+    if not phases or not any(p.reactive for p in phases):
+        note("This feedstock has no mineral with rate constants, so there is nothing to simulate.", strong=True)
+    else:
+        if st.button("Run soil column", type="primary", key="col_run"):
+            try:
+                cin = column.ColumnInputs(
+                    phases=phases, application_rate_t_ha=col_rate, particle_diameter_um=col_size, soil_ph=col_ph, pco2_uatm=col_pco2,
+                    temp_c=col_temp, drainage_mm_per_year=col_drain, years=col_years, column_depth_cm=col_depth,
+                    mixing_depth_cm=min(col_mix, col_depth), water_content=col_theta, bulk_density_g_cm3=col_bd, cec_cmol_kg=col_cec)
+                with st.spinner("Running PHREEQC: %d pulses of water through %d layers, treated and control" % (cin.shifts, cin.n_cells)):
+                    st.session_state["column"] = column.run_column(cin)
+                    st.session_state["column_for"] = fs_name
+            except Exception as exc:
+                st.session_state.pop("column", None)
+                st.error("The column run failed: %s" % exc)
+        cres = st.session_state.get("column")
+        if cres is not None and st.session_state.get("column_for") != fs_name:
+            st.caption("The result below is for %s. Run again for the feedstock now in use." % st.session_state.get("column_for"))
+        if cres is not None:
+            s, b = cres.summary, cres.budget
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Charge released by the rock (keq per ha)", "%.3g" % (b["released_eq_ha"] / 1000.0))
+            c2.metric("Held on the exchanger (%)", "%.0f" % s["pct_released_held_on_exchanger"])
+            c3.metric("Drained out of the base (%)", "%.0f" % s["pct_released_drained"])
+            c4.metric("Extra DIC drained (t CO2 per ha)", "%.3g" % s["extra_DIC_drained_t_CO2_ha"])
+            bounded_caption()
+            if s["pct_released_held_on_exchanger"] > 50:
+                note("Most of what the rock released is still in the soil, on the exchanger, where it replaced aluminium and other "
+                     "cations. Displaced aluminium precipitates and releases acid, which consumes alkalinity. Until that store is "
+                     "full, little alkalinity, and so little carbon, leaves the soil.", strong=True)
+            fig = column.heatmap_figure(cres)
+            st.pyplot(fig)
+            plt.close(fig)
+            st.caption("Each heat map is depth (down) against time (across). The dashed line is the base of the layer the rock was mixed into. "
+                       "The third map is the change from the control column, so it shows only what the rock did.")
+            fig = column.budget_figure({fs_name: cres})
+            st.pyplot(fig)
+            plt.close(fig)
+            st.markdown("**Budget at the end of the run (per hectare)**")
+            st.dataframe(pd.DataFrame([
+                ("Base cation charge released by the rock (eq)", b["released_eq_ha"]),
+                ("Held on the exchanger (eq)", b["on_exchanger_eq_ha"]),
+                ("In the soil water (eq)", b["in_soil_water_eq_ha"]),
+                ("Drained out of the base (eq)", b["drained_eq_ha"]),
+                ("Not accounted for (eq), numerical error", b["unaccounted_eq_ha"]),
+                ("Extra alkalinity drained (eq)", s["extra_alkalinity_drained_eq_ha"]),
+                ("Extra dissolved inorganic carbon drained (t CO2)", s["extra_DIC_drained_t_CO2_ha"]),
+                ("Extra gibbsite formed (mol)", s["extra_gibbsite_mol_ha"]),
+                ("Highest calcite saturation index", s["max_SI_calcite"]),
+            ], columns=["quantity", "value"]).round(3), hide_index=True)
+            st.download_button("Download the treated column, every layer and pulse (CSV)", cres.treated.to_csv(index=False),
+                               "rockcheck_column.csv", "text/csv", key="dl_col")
+            assumptions_box(cres.assumptions)
+            assumptions_box(cres.not_modelled, label="What this column leaves out")
+            with st.expander("PHREEQC input file used for this run"):
+                st.code(cres.phreeqc_input, language=None)
+        else:
+            st.caption("Set the inputs and press Run soil column. A two-year run takes about ten seconds.")
+            assumptions_box(column.NOT_MODELLED, label="What this column leaves out")
+    with st.expander("Research models that go further: SCEPTER and MIN3P"):
+        st.markdown(
+            "**SCEPTER** (Kanzaki et al. 2022) is a one-dimensional reactive transport model built for enhanced weathering in "
+            "managed soils: water flow, gas diffusion, tilling and bioturbation, and particle size distributions. Its Fortran "
+            "source is public under the GNU GPL v3 at github.com/ese-laboratory/SCEPTER. Its readme says there is no support "
+            "outside joint collaborations.\n\n"
+            "**MIN3P** (University of British Columbia) simulates flow and reactive transport in variably saturated media in up "
+            "to three dimensions, with ion exchange and surface complexation. Its executable, examples and manual are sent "
+            "after a request form on min3p.com; the source code is not public.\n\n"
+            "See `docs/models.md` in the repository for what each adds over this column and how to start with them.")
 
 # ---------------------------------------------------------------- 5. Compare
 with tab_compare:

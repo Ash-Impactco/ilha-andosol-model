@@ -1,7 +1,8 @@
 # Sources
 
 Every number in the `data/` folder and every published value used in the code or the case study is
-listed here with where it came from. All sources were fetched and read on **10 December 2026**. No
+listed here with where it came from. Sources were fetched and read on **10 December 2026**, and those for the soil column and the
+research models on **11 December 2026**. No
 composition, limit, rate constant or other published value was written from memory. Reasoning and
 design choices that are the author's own are labelled as such where they appear, and the numeric
 choices are listed in section 7.
@@ -255,7 +256,9 @@ No private, unpublished or confidential data is used anywhere in this repository
 
 - Food and Agriculture Organization of the United Nations. Lecture notes on the major soils of the
   world, chapter on Andosols. https://www.fao.org/4/y1899e/y1899e06.htm
-- **How read**: the chapter page, in full. Two short passages are quoted.
+- **How read**: the chapter page, in full. Three short passages are quoted.
+- **Values taken**: bulk density of Andosols "typically less than 0.9 Mg/m3" (values down to 0.3
+  Mg/m3 are also reported). The soil column uses 0.8 g/cm3 as its default, inside that range.
 - **Reuse**: not confirmed. Short attributed quotations only.
 
 ### USGS_MCS_2025
@@ -276,14 +279,29 @@ No private, unpublished or confidential data is used anywhere in this repository
   source and is flagged as such in the case study.
 - **Reuse**: CC BY-SA 4.0. Only a figure is cited, with attribution.
 
-### Next-step models (named, not used)
+### Soil column constants (`rockcheck/column.py`)
+
+- Exchange constants (Gaines-Thomas) for Ca, Mg, Na, K, Al and AlOH, and the solubility of gibbsite
+  (log K 8.11 for Al(OH)3 + 3H+ = Al+3 + 3H2O), are those of `phreeqc.dat` as shipped in phreeqpython
+  1.6.2 (see "PHREEQC database" above). They were read from the database file on 11 December 2026
+  and are not copied into this repository.
+- The design values of the column (CEC, water content, background soil water, column depth and
+  dispersivity) are listed in section 7.
+
+### Research models (described in `docs/models.md`, not run)
 
 - SCEPTER: Kanzaki, Y., Zhang, S., Planavsky, N. J. and Reinhard, C. T. (2022). Soil Cycles of
   Elements simulator for Predicting TERrestrial regulation of greenhouse gases: SCEPTER v0.9.
-  Geoscientific Model Development 15:4959. CC BY. Code: https://github.com/lithos-erw/SCEPTER. The
-  licence of the code repository was **not confirmed** in this session.
-- MIN3P: https://www.min3p.com/ was fetched. **No licence text was found.** The licence has to be
-  checked with the developers before any use.
+  Geoscientific Model Development 15:4959. CC BY. The code address in the paper,
+  https://github.com/lithos-erw/SCEPTER, returned "not found" on 11 December 2026. The code is now at
+  https://github.com/ese-laboratory/SCEPTER. Its licence, read through the GitHub API on 11 December
+  2026, is the **GNU General Public License v3.0**. Its readme and default makefile were read in full.
+  Nothing from it is copied into RockCheck.
+- MIN3P: https://www.min3p.com/ and its pages "Contact & Download" (https://www.min3p.com/contact-us)
+  and "Current Work" (https://www.min3p.com/current-work), read in full on 11 December 2026. The site
+  describes the code and its development history, and offers the executable, examples and manual
+  through a request form. **No licence text is on the site**; the terms are said to come with the
+  download, which was not requested.
 
 ## 6. What could not be fetched
 
@@ -315,6 +333,7 @@ result they affect.
 | CIPW norm | 15% of the iron taken as ferric when FeO is not reported. |
 | Simulator | Geometric surface area of smooth spheres (roughness 1); shrinking sphere; aluminium and iron kept out of solution; no approach to equilibrium. |
 | Case study | Every scenario value (pH, CO2, temperature, rainfall, evapotranspiration, application rate, particle size) and the illustrative 1% accessory phase of density 4.5 g/cm3. |
+| Soil column | CEC 15 cmol(+)/kg; volumetric water content 0.5; background soil water Ca 0.10, Mg 0.05, K 0.02, Na 0.20 mmol/kg with chloride balancing the charge; column 50 cm in 20 layers; rock mixed into the top 10 cm; dispersivity 5 mm; diffusion coefficient 0.3e-9 m2/s; steady drainage in equal pulses; soil CO2 the same in every layer. The second case study pH, 4.6, is also a design value. |
 
 ## 8. Reuse summary
 

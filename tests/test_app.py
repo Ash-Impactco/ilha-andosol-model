@@ -21,7 +21,7 @@ def test_app_starts_without_errors():
     at = _run()
     assert not at.exception, [e.value for e in at.exception]
     assert not at.error, [e.value for e in at.error]
-    assert [t.label for t in at.tabs] == ["Feedstock check", "Sampling", "Traceability", "Weathering simulator", "Compare", "Report"]
+    assert [t.label for t in at.tabs] == ["Feedstock check", "Sampling", "Traceability", "Weathering simulator", "Soil column", "Compare", "Report"]
 
 
 @pytest.mark.parametrize("fid", ["basalt_bcr2", "dunite_dts1", "wollastonite_h2020"])
@@ -43,6 +43,15 @@ def test_simulation_button_gives_a_result():
     assert not at.exception, [e.value for e in at.exception]
     assert "simulation" in at.session_state
     assert at.session_state["simulation"].summary["CO2_uptake_kg_per_t_rock"] > 0
+
+
+def test_soil_column_button_gives_a_result():
+    at = _run(col_years=0.5)
+    [b for b in at.button if b.key == "col_run"][0].click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert not at.error, [e.value for e in at.error]
+    res = at.session_state["column"]
+    assert res.budget["released_eq_ha"] > 0
 
 
 def test_worked_custody_example_fills_the_table():

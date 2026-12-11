@@ -109,7 +109,8 @@ how non-carbonic acid enters the model.
 
 **D23. No soil buffering (no pH-stat mode).** A mode that holds the pH at the soil value was
 considered and left out for time. The model therefore understates the carbon penalty of acid soils.
-The case study shows the sensitivity to starting pH and says this plainly.
+The case study shows the sensitivity to starting pH and says this plainly. (The batch simulator
+still has no buffering; the soil column added later has it, as exchangeable aluminium, D39.)
 
 **D24. Carbonate minerals in the rock are not dissolved, and calcite is not allowed to form.** The
 calcite saturation index is reported and the app warns when it goes above zero.
@@ -172,13 +173,39 @@ repository's main branch, and shares no files with it. Before the push the commi
 message were checked with that repository's confidentiality scan, and GitHub's visibility setting was
 read and matched the owner's decision on record.
 
+**D39. A soil column inside RockCheck, built on PHREEQC TRANSPORT.** The owner asked why RockCheck
+had no depth pictures like those of the research models, and to look at SCEPTER and MIN3P. The
+batch simulator cannot say where the released cations go, which is the main question for an
+Andosol. A one-dimensional column in PHREEQC answers it with the engine already in use, so it needs
+no new dependency, runs in seconds, and shows its input file. It adds water flow, dispersion and a
+cation exchanger in every layer, with exchangeable aluminium set by gibbsite solubility as the
+soil's acid reserve. It is run with and without rock, as a field trial would be. Choices made: a
+fixed CEC (no pH-dependent charge); background soil water balanced on chloride, because balancing
+on sodium failed to converge when the needed sodium was close to zero; PHREEQC's default
+Runge-Kutta integrator for the rock kinetics, which gave the same result to six figures as CVODE in
+a quarter of the time. A test checks that the cation budget closes within 2%.
+
+**D40. SCEPTER and MIN3P were looked at, not installed.** SCEPTER's source is public under the GNU
+GPL v3 at a new address (the one in its paper no longer resolves). Building it needs a Fortran
+compiler and OpenBLAS, which are not on this machine, and its makefile has to be edited. Installing
+them through Homebrew is the owner's call, so it was left as a suggestion. MIN3P's executable is sent
+after a request form that asks for the requester's own details; only the owner can fill it in.
+`docs/models.md` records what each code does, how to get it and how to start. Because SCEPTER is
+GPL, none of its code may be copied into RockCheck, which is MIT; calling it as a separate program
+would be fine.
+
+**D41. The case study grew.** The soil column section adds about 600 words and three figures. With
+it the case study is beyond the 4 pages of the brief. The column result changes the main message for
+acid soils, so it was kept.
+
 ## Not done
 
 - **Not deployed.** The code is committed and pushed as a branch (D38). Nothing was deployed to
   Streamlit Community Cloud or anywhere else.
 - **Reaktoro fallback**: not implemented (D18).
-- **Soil buffering, cation exchange, secondary clays, carbonate precipitation, transport**: not
-  modelled (D23 to D25).
+- **Secondary clays, carbonate precipitation, pH-dependent charge, gas transport, plants**: not
+  modelled. Soil buffering, cation exchange and transport are in the soil column only (D39).
+- **SCEPTER and MIN3P**: described, not installed or run (D40).
 - **Basaltic glass kinetics**: not included (D15).
 - **A second independent PTE framework**: not included (D8).
 - **Particle size distribution in the simulator**: one diameter only (D20). The score accepts d50 and

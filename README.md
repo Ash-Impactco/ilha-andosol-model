@@ -48,6 +48,7 @@ print(sampling.gy_sample_mass(5.0, 0.05, fraction_of_interest=0.01, density_of_i
 | **Sampling** | Minimum sample mass and number of increments from Gy's formula |
 | **Traceability** | Sample IDs, a chain of custody table that exports to CSV, and a sheet of QR labels |
 | **Weathering simulator** | Batch dissolution in PHREEQC: Ca, Mg, alkalinity, pH, DIC and CO2 uptake over time |
+| **Soil column** | The rock in a 50 cm soil column with water flow and cation exchange: depth by time heat maps and a budget of where the released cations went |
 | **Compare** | Several feedstocks side by side |
 | **Report** | One PDF in the order a registry reviewer reads |
 
@@ -145,9 +146,29 @@ and carbonates, plant uptake, acids other than carbonic acid produced during the
 losses downstream, soil pH buffering, surface ageing, a particle size distribution, volcanic glass,
 slowing near equilibrium, aluminium and iron chemistry, and seasonal change.
 
-**Next steps for a serious model**: a reactive transport code built for this problem, such as
-SCEPTER (Kanzaki et al. 2022) or MIN3P. The licence of each has to be checked first; neither was
-confirmed while building RockCheck.
+### `column.py`: soil column
+
+The same rock and rate laws in a one-dimensional column of soil (PHREEQC TRANSPORT): 20 layers to
+50 cm, rock mixed into the top 10 cm, the year's drainage passing down in equal pulses with
+dispersion between layers. Every layer holds an exchanger sized from the cation exchange capacity,
+bulk density and water content, which starts in equilibrium with the soil water and so holds some
+aluminium (set by gibbsite solubility). Gibbsite and amorphous silica may precipitate. A control
+column without rock runs alongside, and the results are differences between the two.
+
+- Outputs for every layer and pulse: pH, alkalinity, DIC, cations, exchangeable Ca, Mg and Al, and
+  rock dissolved. The app and case study draw them as depth by time heat maps.
+- A budget of the base cation charge the rock released: held on the exchanger, in the soil water, or
+  drained out of the base. A test checks that the three add up to the release within 2%.
+- Design values, shown with every run: CEC 15 cmol(+)/kg, water content 0.5, background soil water.
+  Bulk density 0.8 g/cm3 follows FAO's description of Andosols. Exchange and gibbsite constants come
+  from `phreeqc.dat`.
+
+Not modelled: pH-dependent charge, unsaturated and preferential flow, gas transport (soil CO2 is
+fixed), plants, seasons, clays, carbonate precipitation, iron and surface complexation.
+
+**Research models.** [`docs/models.md`](docs/models.md) sets out the ladder from stoichiometry to
+research reactive transport codes, and how to get access to two of them: SCEPTER (source public under
+the GNU GPL v3) and MIN3P (executable sent on request).
 
 ### `report.py`: PDF report
 
@@ -167,8 +188,9 @@ scratch.
 The short version: the rock with the highest potential on paper (dunite) is not the fastest, and it
 fails the nickel limit by a factor of 24. The fastest (a wollastonite product) is a small industrial
 mineral. The local basalt is abundant and slow: under 1% of its potential in the first simulated
-year. And at the acid end of the scenario, part of the weathering is done by acids other than
-carbonic acid and captures no carbon.
+year. At the acid end of the scenario, part of the weathering is done by acids other than carbonic
+acid and captures no carbon. And in a soil column at pH 4.6, the cations every rock releases in two
+years go to replacing aluminium on the exchange sites: almost no alkalinity drains out.
 
 ## Limitations
 
@@ -176,7 +198,8 @@ carbonic acid and captures no carbon.
   that work, and it is not a monitoring, reporting and verification method.
 - **Upper bounds.** The CO2 potential is stoichiometry. The simulator is a closed beaker at laboratory
   rates with no soil in it. Real uptake is lower and slower.
-- **No soil.** No cation exchange, no pH buffering, no secondary minerals, no water flow, no biology.
+- **A simple soil.** Only the soil column has water flow, cation exchange and aluminium buffering, and
+  its soil is sized by design values. Neither model has biology, clays or seasons.
 - **No glass kinetics.** A rate law for basaltic glass could not be fetched, so none is included.
 - **Normative mineralogy is not measured mineralogy.**
 - **Limits are a yardstick, not legal advice.** The trace metal limits come from one EU regulation,
@@ -195,7 +218,7 @@ app/           the Streamlit app
 data/          public data files and SOURCES.md
 research/      the case study: text, notebook, figures, results
 tests/         unit tests, including hand-checked CO2 potential and Gy calculations
-docs/          screenshots
+docs/          models.md (from this tool to research models) and screenshots
 ```
 
 ## References
